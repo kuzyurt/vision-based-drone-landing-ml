@@ -131,17 +131,18 @@ p { margin: 0; }
 
 /* ---- cards */
 .cards { display: grid; gap: 28px; margin-top: 44px; }
-.cards.two { grid-template-columns: 1fr 1fr; }
+.cards.two { grid-template-columns: 1fr 1fr; align-items: stretch; }
 .card { margin: 0; background: var(--paper); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; }
 .card-media { position: relative; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; background: #e6ecee; }
 .worlds .card-media { aspect-ratio: 16 / 9; }
-.card-body { padding: 26px 28px 30px; display: grid; gap: 12px; }
+.card-body { padding: 26px 28px 30px; display: flex; flex-direction: column; gap: 12px; flex: 1; }
 .card-body p { color: var(--ink-soft); }
 .specs { margin: 6px 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: 14px 24px; }
 .specs div { border-top: 1px solid var(--line); padding-top: 10px; }
 .specs dt { font-size: .95rem; color: var(--ink-soft); }
 .specs dd { margin: 2px 0 0; font-weight: 600; font-size: 1.1rem; }
 .more { font-weight: 600; margin-top: 6px; }
+.card-body .more { margin-top: auto; }
 .more::after { content: ' →'; }
 .swap img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity .35s ease; }
 .swap img + img { opacity: 0; }
@@ -150,7 +151,7 @@ p { margin: 0; }
 	position: absolute; left: 16px; bottom: 16px; min-height: 42px; padding: 0 18px; border-radius: 9px; cursor: pointer;
 	font: 600 1rem var(--sans); color: #fff; background: var(--ink); border: 0;
 }
-.tag { justify-self: start; padding: 4px 12px; border-radius: 99px; font-size: .95rem; font-weight: 600; background: var(--accent-soft); color: var(--accent-ink); }
+.tag { justify-self: start; align-self: start; padding: 4px 12px; border-radius: 99px; font-size: .95rem; font-weight: 600; background: var(--accent-soft); color: var(--accent-ink); }
 .tag.test { background: #fdebd9; color: #8a3d18; }
 
 .rates { margin-top: 36px; display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid var(--line); border-radius: 16px; background: var(--paper); }
@@ -200,8 +201,8 @@ p { margin: 0; }
 .footer a { color: #fff; }
 
 /* ---- flight electronics */
-.shots { margin-top: 44px; display: grid; grid-template-columns: repeat(6, 1fr); gap: 24px; align-items: start; }
-.shot { grid-column: span 3; margin: 0; background: var(--paper); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
+.shots { margin-top: 44px; display: grid; grid-template-columns: repeat(6, 1fr); gap: 24px; }
+.shot { grid-column: span 3; margin: 0; background: var(--paper); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; }
 .shot.full { grid-column: 1 / -1; }
 .shot.third { grid-column: span 2; }
 .shot.wide { grid-column: span 4; }
@@ -209,10 +210,11 @@ p { margin: 0; }
 .shot.full img { aspect-ratio: 16 / 9; }
 .shot.half img { aspect-ratio: 3 / 2; }
 .shot.third img { aspect-ratio: 3 / 4; }
-.shot.wide img { aspect-ratio: 3 / 2; object-fit: contain; background: #fff; }
-.shot figcaption { padding: 18px 22px 20px; display: grid; gap: 6px; }
+.shot.wide img { aspect-ratio: 1500 / 950; object-fit: cover; background: #f5f4ef; }
+.shot figcaption { padding: 18px 22px 20px; display: grid; gap: 6px; flex: 1; }
 .shot figcaption b { font-size: 1.05rem; }
 .shot figcaption span { color: var(--ink-soft); font-size: .98rem; line-height: 1.45; }
+.shots + .more { display: inline-block; margin-top: 32px; }
 
 /* ---- reveal */
 .reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
