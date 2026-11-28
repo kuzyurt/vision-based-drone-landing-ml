@@ -4,7 +4,7 @@ sys.path.insert(0,str(Path(__file__).parent));import transport
 code="""
 from pathlib import Path
 import sys,inspect,json
-p=Path(__ROOT__);base=Path('/home/hxhshsh7gyg/vision-based-drone-landing-ml');sys.path.insert(0,str(base));sys.path.insert(0,str(base/'landing_training/outputs/domain_training_20261016T134939Z'))
+p=Path(__ROOT__);base=Path('/workspace/vision-based-drone-landing-ml');sys.path.insert(0,str(base));sys.path.insert(0,str(base/'landing_training/outputs/domain_training_20261016T134939Z'))
 import domain_visuals;print('VISUALS',inspect.getsource(domain_visuals))
 from landing_training.config import Scenario
 from dataclasses import fields

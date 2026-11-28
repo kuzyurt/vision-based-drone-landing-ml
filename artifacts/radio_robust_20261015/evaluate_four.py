@@ -12,7 +12,7 @@ from pathlib import Path
 import sys
 import time
 
-REPO = Path('/home/hxhshsh7gyg/vision-based-drone-landing-ml')
+REPO = Path('/workspace/vision-based-drone-landing-ml')
 BUNDLE = REPO / 'landing_training/outputs/radio_robust_20261015T190214Z/policy_bundle'
 _BARRIER = None
 

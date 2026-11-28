@@ -12,7 +12,7 @@ from pathlib import Path
 import sys
 import time
 
-REPO = Path('/home/hxhshsh7gyg/vision-based-drone-landing-ml')
+REPO = Path('/workspace/vision-based-drone-landing-ml')
 ROOT = Path(__file__).resolve().parent
 BUNDLE = Path(os.environ.get('DRONE_CANDIDATE_BUNDLE', str(ROOT / 'candidate_bundle')))
 _BARRIER = None

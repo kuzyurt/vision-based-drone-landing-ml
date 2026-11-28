@@ -2,7 +2,7 @@
 import os,json,shutil,subprocess,sys,time,traceback
 from pathlib import Path
 ROOT=Path(__file__).resolve().parent
-BASE=Path('/home/hxhshsh7gyg/vision-based-drone-landing-ml')
+BASE=Path('/workspace/vision-based-drone-landing-ml')
 PYTHON=BASE/'landing_training/.venv/bin/python'
 sys.path.insert(0,str(BASE))
 from landing_training.gate import file_hash

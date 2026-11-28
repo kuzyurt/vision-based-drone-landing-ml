@@ -1,6 +1,6 @@
 from pathlib import Path
 import json,numpy as np
-ROOT=Path('/home/hxhshsh7gyg/vision-based-drone-landing-ml/landing_training/outputs/target_discrimination_20261018T175843Z')
+ROOT=Path('/workspace/vision-based-drone-landing-ml/landing_training/outputs/target_discrimination_20261018T175843Z')
 for revision in ['v26b','v28']:
     ep=ROOT/'expert_fix_review_20261019'/revision/'E12';path=ep/'steps.jsonl';rows=[]
     for line in path.open():

@@ -3,7 +3,7 @@ import os
 os.environ.update(MUJOCO_GL='egl',OMP_NUM_THREADS='1',OPENBLAS_NUM_THREADS='1',MKL_NUM_THREADS='1',PYTHONDONTWRITEBYTECODE='1')
 from pathlib import Path
 import hashlib,json,shutil,sys,time
-BASE=Path('/home/hxhshsh7gyg/vision-based-drone-landing-ml')
+BASE=Path('/workspace/vision-based-drone-landing-ml')
 ROOT=BASE/'landing_training/outputs/landing_hardening_20261018T011610Z'
 PARENT=BASE/'landing_training/outputs/vision_first_fusion_20261017T184307Z/candidate'
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()

@@ -2,7 +2,7 @@
 from pathlib import Path
 import copy,datetime,hashlib,json,shutil,subprocess,sys
 
-BASE=Path('/home/hxhshsh7gyg/vision-based-drone-landing-ml')
+BASE=Path('/workspace/vision-based-drone-landing-ml')
 QUAL=BASE/'landing_training/outputs/observable_policy_20261016T203932Z'
 ROOT=BASE/'landing_training/outputs'/('radio_accuracy_sweep_'+datetime.datetime.now(datetime.timezone.utc).strftime('%Y%m%dT%H%M%SZ'))
 ROOT.mkdir()

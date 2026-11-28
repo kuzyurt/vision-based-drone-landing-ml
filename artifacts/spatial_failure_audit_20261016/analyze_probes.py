@@ -6,7 +6,7 @@ from pathlib import Path
 import h5py,numpy as np,torch
 from PIL import Image,ImageDraw,ImageFont
 
-BASE=Path('/home/hxhshsh7gyg/vision-based-drone-landing-ml')
+BASE=Path('/workspace/vision-based-drone-landing-ml')
 OLD=BASE/'landing_training/outputs/domain_training_20261016T134939Z'
 OUT=Path(__file__).resolve().parent
 sys.path.insert(0,str(BASE));sys.path.insert(0,str(OLD))

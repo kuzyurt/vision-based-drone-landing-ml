@@ -7,7 +7,7 @@ import numpy as np
 import mujoco
 from PIL import Image,ImageDraw,ImageFont
 
-BASE=Path('/home/hxhshsh7gyg/vision-based-drone-landing-ml');sys.path.insert(0,str(BASE))
+BASE=Path('/workspace/vision-based-drone-landing-ml');sys.path.insert(0,str(BASE))
 from landing_training import paths
 from landing_training.config import Scenario
 from landing_training.environment import Environment

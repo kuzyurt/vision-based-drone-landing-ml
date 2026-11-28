@@ -8,7 +8,7 @@ os.environ.update(MUJOCO_GL='egl',OMP_NUM_THREADS='1',OPENBLAS_NUM_THREADS='1',M
 from pathlib import Path
 import argparse,concurrent.futures,datetime,hashlib,json,math,multiprocessing,sys,time
 import numpy as np
-ROOT=Path(__file__).resolve().parent;BASE=Path('/home/hxhshsh7gyg/vision-based-drone-landing-ml')
+ROOT=Path(__file__).resolve().parent;BASE=Path('/workspace/vision-based-drone-landing-ml')
 sys.path.insert(0,str(BASE));sys.path.insert(0,str(BASE/'landing_training/outputs/domain_training_20261016T134939Z'))
 
 def sha(path):return hashlib.sha256(Path(path).read_bytes()).hexdigest()

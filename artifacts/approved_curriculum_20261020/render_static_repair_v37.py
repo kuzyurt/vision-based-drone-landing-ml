@@ -4,7 +4,7 @@ os.environ.update(MUJOCO_GL='egl',OMP_NUM_THREADS='1',OPENBLAS_NUM_THREADS='1',M
 from pathlib import Path
 import argparse,hashlib,json,math,sys,time
 import h5py,mujoco,numpy as np
-ROOT=Path(__file__).resolve().parent;OLD=ROOT.parent;BASE=Path('/home/hxhshsh7gyg/vision-based-drone-landing-ml');SRC=ROOT/'search_v35/sources'
+ROOT=Path(__file__).resolve().parent;OLD=ROOT.parent;BASE=Path('/workspace/vision-based-drone-landing-ml');SRC=ROOT/'search_v35/sources'
 sys.path.insert(0,str(BASE));sys.path.insert(0,str(SRC));sys.path.insert(0,str(BASE/'landing_training/outputs/domain_training_20261016T134939Z'))
 from landing_training import paths,environment,rendering
 from landing_training.config import Scenario

@@ -28,7 +28,7 @@ Open **http://127.0.0.1:8000/** to look at the page alone.
   for the whole length. The recording is silent, 1280x720 and about 23 MB; the
   site build still makes a 720p copy if a replacement is over the 25 MiB limit.
 - The hero film `assets/hero.mp4` is rendered from the game by
-  `tidewater-game/app/tools/hero/`; `assets/tidewater-landing.mp4` is the fallback.
+  `tidewater-game/app/tools/hero/`, with `assets/hero-poster.jpg` as poster fallback.
 
 ## Publish on Cloudflare Pages
 

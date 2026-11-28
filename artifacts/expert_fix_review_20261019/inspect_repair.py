@@ -1,6 +1,6 @@
 from pathlib import Path
 import argparse,json,os
-ROOT=Path(__file__).resolve().parents[3] if False else Path('/home/hxhshsh7gyg/vision-based-drone-landing-ml/landing_training/outputs/target_discrimination_20261018T175843Z')
+ROOT=Path(__file__).resolve().parents[3] if False else Path('/workspace/vision-based-drone-landing-ml/landing_training/outputs/target_discrimination_20261018T175843Z')
 p=argparse.ArgumentParser();p.add_argument('--revision',default='v26b');a=p.parse_args();out=ROOT/'expert_fix_review_20261019'/a.revision
 state=json.loads((out/'state.json').read_text());print(json.dumps(state,indent=2))
 for case in ['E01','E05','E12']:

@@ -6,7 +6,7 @@ import subprocess
 import sys
 import time
 
-ROOT = Path('/home/hxhshsh7gyg/vision-based-drone-landing-ml/landing_training/outputs/target_discrimination_20261018T175843Z/approved_curriculum_20261020')
+ROOT = Path('/workspace/vision-based-drone-landing-ml/landing_training/outputs/target_discrimination_20261018T175843Z/approved_curriculum_20261020')
 state_path = ROOT / 'pilot_audit_state.json'
 if state_path.exists():
     old = json.loads(state_path.read_text())

@@ -2,9 +2,9 @@
 from pathlib import Path
 import argparse,hashlib,json,subprocess,tarfile,time,os
 ROOT=Path(__file__).resolve().parent
-REMOTE='/home/hxhshsh7gyg/vision-based-drone-landing-ml/landing_training/outputs/observable_policy_20261016T203932Z'
-HOST='hxhshsh7gyg@34.87.180.165'
-OPTIONS=['-o','BatchMode=yes','-o','StrictHostKeyChecking=yes','-o','IdentitiesOnly=yes','-i','C:/Users/gamee/.ssh/id_ed25519']
+REMOTE=os.environ.get('AERODOCK_REMOTE_DIR','/workspace/vision-based-drone-landing-ml/landing_training/outputs/observable_policy_20261016T203932Z')
+HOST=os.environ.get('AERODOCK_VM_HOST','user@vm.example')
+OPTIONS=['-o','BatchMode=yes','-o','StrictHostKeyChecking=yes','-o','IdentitiesOnly=yes','-i',os.environ.get('AERODOCK_SSH_KEY',os.path.expanduser('~/.ssh/aerodock_vm'))]
 def sha(p):
     h=hashlib.sha256()
     with p.open('rb') as f:

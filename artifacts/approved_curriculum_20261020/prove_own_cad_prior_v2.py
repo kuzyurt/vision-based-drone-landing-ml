@@ -5,7 +5,7 @@ from pathlib import Path
 import hashlib,importlib,json,sys,time,types
 import mujoco,numpy as np
 from PIL import Image,ImageDraw
-ROOT=Path(__file__).resolve().parent;BASE=Path('/home/hxhshsh7gyg/vision-based-drone-landing-ml');SRC=ROOT/'search_v39/sources';PRIOR=ROOT/'own_cad_prior_v2';BUNDLE=ROOT.parents[1]/'landing_hardening_20261018T011610Z/candidate_r15';sys.path[:0]=[str(BASE),str(SRC)]
+ROOT=Path(__file__).resolve().parent;BASE=Path('/workspace/vision-based-drone-landing-ml');SRC=ROOT/'search_v39/sources';PRIOR=ROOT/'own_cad_prior_v2';BUNDLE=ROOT.parents[1]/'landing_hardening_20261018T011610Z/candidate_r15';sys.path[:0]=[str(BASE),str(SRC)]
 from landing_training import paths,environment,rendering
 from landing_training.config import Scenario
 from target_learning.label_renderer import install,identify_water

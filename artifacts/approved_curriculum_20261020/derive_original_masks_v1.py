@@ -2,7 +2,7 @@
 from pathlib import Path
 import collections,concurrent.futures,datetime as dt,hashlib,json,os,time
 import h5py,numpy as np
-ROOT=Path(__file__).resolve().parent;DATA=Path('/home/hxhshsh7gyg/vision-based-drone-landing-ml/landing_training/datasets/expert');OUT=ROOT/'original_masks/v1'
+ROOT=Path(__file__).resolve().parent;DATA=Path('/workspace/vision-based-drone-landing-ml/landing_training/datasets/expert');OUT=ROOT/'original_masks/v1'
 def sha(path):
     h=hashlib.sha256()
     with path.open('rb')as f:

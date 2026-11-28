@@ -5,7 +5,7 @@ import numpy as np
 from dataclasses import asdict
 
 ROOT=Path(__file__).resolve().parent
-BASE=Path('/home/hxhshsh7gyg/vision-based-drone-landing-ml')
+BASE=Path('/workspace/vision-based-drone-landing-ml')
 OLD=BASE/'landing_training/outputs/domain_training_20261016T134939Z'
 sys.path.insert(0,str(BASE));sys.path.insert(0,str(OLD))
 from landing_training import paths

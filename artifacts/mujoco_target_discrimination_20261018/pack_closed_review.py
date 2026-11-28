@@ -1,7 +1,7 @@
 """Closed-only audit/export with explicit ownership; never data admission."""
 from pathlib import Path
 import argparse,json,os,select,subprocess,sys
-ROOT=Path('/home/hxhshsh7gyg/vision-based-drone-landing-ml/landing_training/outputs/target_discrimination_20261018T175843Z')
+ROOT=Path('/workspace/vision-based-drone-landing-ml/landing_training/outputs/target_discrimination_20261018T175843Z')
 
 def main():
     p=argparse.ArgumentParser();p.add_argument('--revision',required=True);p.add_argument('--cases',nargs='+',required=True);a=p.parse_args();out=ROOT/'expert_fix_review_20261019'/a.revision

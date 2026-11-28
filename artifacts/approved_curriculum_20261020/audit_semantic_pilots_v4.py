@@ -13,7 +13,7 @@ import tempfile
 import h5py
 import numpy as np
 
-ROOT = Path('/home/hxhshsh7gyg/vision-based-drone-landing-ml/landing_training/outputs/target_discrimination_20261018T175843Z/approved_curriculum_20261020')
+ROOT = Path('/workspace/vision-based-drone-landing-ml/landing_training/outputs/target_discrimination_20261018T175843Z/approved_curriculum_20261020')
 PILOTS = ROOT / os.environ.get('AUDIT_PILOT_RELATIVE','semantic_pilots')
 IS_NEW='search_v33' in str(PILOTS)
 EXPECTED_ACTOR=hashlib.sha256((ROOT/'search_v33/sources/target_learning/expert_adapter_v33.py').read_bytes()).hexdigest()if IS_NEW else '7548f06f0a192a4090790135fa4d388117223a5ad8f4b0887f35991a99bcbacb'

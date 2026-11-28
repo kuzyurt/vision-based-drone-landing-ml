@@ -2,7 +2,7 @@
 from pathlib import Path
 import datetime,hashlib,json,os,signal,subprocess,sys,time
 import psutil
-ROOT=Path('/home/hxhshsh7gyg/vision-based-drone-landing-ml/landing_training/outputs/target_discrimination_20261018T175843Z')
+ROOT=Path('/workspace/vision-based-drone-landing-ml/landing_training/outputs/target_discrimination_20261018T175843Z')
 PILOT=ROOT/'expert_fix_review_20261019/v30';SRC=PILOT/'sources';OUT=ROOT/'expert_fix_review_20261019/v30_full'
 GiB=1024**3
 def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()

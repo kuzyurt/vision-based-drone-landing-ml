@@ -5,7 +5,7 @@ code="""
 from pathlib import Path
 import inspect,sys
 p=Path(__ROOT__);base=p.parents[2].parent.parent
-sys.path.insert(0,'/home/hxhshsh7gyg/vision-based-drone-landing-ml')
+sys.path.insert(0,'/workspace/vision-based-drone-landing-ml')
 from landing_training import paths,environment,rendering
 print('ENVINIT',inspect.getsource(environment.Environment.__init__));print('RENDERER',inspect.getsource(rendering.ReviewRenderer))
 print('TARGETFILES',[x.name for x in (p/'search_v35/sources/target_learning').glob('*.py')])

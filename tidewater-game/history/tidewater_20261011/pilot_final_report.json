@@ -69,7 +69,7 @@
         "bundle_sha256": "8531f4ed7da54d899e40e573b0ed672893da85b2e01137676c70ef5bd057a07f",
         "pose_checkpoint_sha256": "795825dec351fc894c9f95b6f9a44120c6f2e12f20c13ceda4e05d237443d42e"
       },
-      "summary_path": "/home/hxhshsh7gyg/vision-based-drone-landing-ml/landing_training/outputs/tidewater_20261011/pilot_v1/tidewater_static_bay/summary.json"
+      "summary_path": "/workspace/vision-based-drone-landing-ml/landing_training/outputs/tidewater_20261011/pilot_v1/tidewater_static_bay/summary.json"
     },
     {
       "name": "tidewater_moving_daylight",
@@ -107,7 +107,7 @@
         "bundle_sha256": "8531f4ed7da54d899e40e573b0ed672893da85b2e01137676c70ef5bd057a07f",
         "pose_checkpoint_sha256": "795825dec351fc894c9f95b6f9a44120c6f2e12f20c13ceda4e05d237443d42e"
       },
-      "summary_path": "/home/hxhshsh7gyg/vision-based-drone-landing-ml/landing_training/outputs/tidewater_20261011/pilot_v1/tidewater_moving_daylight/summary.json"
+      "summary_path": "/workspace/vision-based-drone-landing-ml/landing_training/outputs/tidewater_20261011/pilot_v1/tidewater_moving_daylight/summary.json"
     },
     {
       "name": "tidewater_windy_reef",
@@ -166,7 +166,7 @@
         "bundle_sha256": "8531f4ed7da54d899e40e573b0ed672893da85b2e01137676c70ef5bd057a07f",
         "pose_checkpoint_sha256": "795825dec351fc894c9f95b6f9a44120c6f2e12f20c13ceda4e05d237443d42e"
       },
-      "summary_path": "/home/hxhshsh7gyg/vision-based-drone-landing-ml/landing_training/outputs/tidewater_20261011/pilot_v1/tidewater_windy_reef/summary.json",
+      "summary_path": "/workspace/vision-based-drone-landing-ml/landing_training/outputs/tidewater_20261011/pilot_v1/tidewater_windy_reef/summary.json",
       "worker": {
         "runner_sha256": "25ce6b3dbbf39ffc8b212cb8d2f17a4a2446d1853ef993794ab2f209ada2dff1",
         "port": 5191,
@@ -239,7 +239,7 @@
         "bundle_sha256": "8531f4ed7da54d899e40e573b0ed672893da85b2e01137676c70ef5bd057a07f",
         "pose_checkpoint_sha256": "795825dec351fc894c9f95b6f9a44120c6f2e12f20c13ceda4e05d237443d42e"
       },
-      "summary_path": "/home/hxhshsh7gyg/vision-based-drone-landing-ml/landing_training/outputs/tidewater_20261011/pilot_v1/tidewater_far_village/summary.json",
+      "summary_path": "/workspace/vision-based-drone-landing-ml/landing_training/outputs/tidewater_20261011/pilot_v1/tidewater_far_village/summary.json",
       "worker": {
         "runner_sha256": "25ce6b3dbbf39ffc8b212cb8d2f17a4a2446d1853ef993794ab2f209ada2dff1",
         "port": 5192,

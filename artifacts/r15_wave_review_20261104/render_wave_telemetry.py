@@ -12,7 +12,7 @@ import sys
 import time
 
 HERE=Path(__file__).resolve().parent
-REPO=Path(r'D:\Dokumente\CODE_PROJEKTE\SMARTSYSTEMS\schiebel-drone-landing')
+REPO=HERE.parents[1]
 sys.path[:0]=[str(REPO),str(REPO/'artifacts/local_curriculum_20261020')]
 import local_paths
 import mujoco
@@ -28,7 +28,7 @@ from sim.server import C,D
 
 
 def main():
-    source=Path(r'D:\Dokumente\CODE_PROJEKTE\SMARTSYSTEMS\schiebel-drone-landing\benchmark\runs\comparison_20261024_qualified\r15-archived-export-67a80a63\waves-waves-moderate-gravel-r0');media=HERE/'video';media.mkdir(exist_ok=True)
+    source=REPO/'benchmark/runs/comparison_20261024_qualified/r15-archived-export-67a80a63/waves-waves-moderate-gravel-r0';media=HERE/'video';media.mkdir(exist_ok=True)
     rows=[json.loads(line) for line in (source/'steps.jsonl').read_text().splitlines()]
     result=read(source/'result.json');case=read(source/'case.json')
     assert sha(source/'steps.jsonl')==result['trace_sha256']

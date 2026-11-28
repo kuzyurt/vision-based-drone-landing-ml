@@ -7,8 +7,8 @@ import h5py
 import numpy as np
 from PIL import Image, ImageDraw
 
-BASE = Path('/home/hxhshsh7gyg/vision-based-drone-landing-ml/landing_training/outputs/target_discrimination_20261018T175843Z/approved_curriculum_20261020/semantic_pilots')
-OUT = Path('/home/hxhshsh7gyg/vision-based-drone-landing-ml/landing_training/outputs/target_discrimination_20261018T175843Z/approved_curriculum_20261020/search_diagnosis')
+BASE = Path('/workspace/vision-based-drone-landing-ml/landing_training/outputs/target_discrimination_20261018T175843Z/approved_curriculum_20261020/semantic_pilots')
+OUT = Path('/workspace/vision-based-drone-landing-ml/landing_training/outputs/target_discrimination_20261018T175843Z/approved_curriculum_20261020/search_diagnosis')
 NAMES = ('search_near', 'search_mid', 'search_far', 'search_distractors')
 
 

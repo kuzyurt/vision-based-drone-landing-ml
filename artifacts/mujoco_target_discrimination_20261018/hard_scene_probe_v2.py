@@ -6,7 +6,7 @@ from copy import deepcopy
 import json,math,sys,time,xml.etree.ElementTree as ET
 import mujoco,numpy as np,torch
 from PIL import Image,ImageDraw,ImageFont
-ROOT=Path(__file__).resolve().parent;BASE=Path('/home/hxhshsh7gyg/vision-based-drone-landing-ml')
+ROOT=Path(__file__).resolve().parent;BASE=Path('/workspace/vision-based-drone-landing-ml')
 sys.path.insert(0,str(BASE));sys.path.insert(0,str(BASE/'landing_training/outputs/domain_training_20261016T134939Z'))
 from landing_training import paths
 from landing_training import environment as env_module

@@ -7,7 +7,7 @@ from pathlib import Path
 import sys
 import time
 ROOT=Path(__file__).resolve().parent
-BASE=Path('/home/hxhshsh7gyg/vision-based-drone-landing-ml')
+BASE=Path('/workspace/vision-based-drone-landing-ml')
 sys.path.insert(0,str(BASE))
 
 def worker(i,pipe):

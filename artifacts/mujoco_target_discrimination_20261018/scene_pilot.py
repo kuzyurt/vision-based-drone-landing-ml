@@ -8,7 +8,7 @@ import mujoco
 from PIL import Image,ImageDraw,ImageFont
 
 ROOT=Path(__file__).resolve().parent
-BASE=Path('/home/hxhshsh7gyg/vision-based-drone-landing-ml')
+BASE=Path('/workspace/vision-based-drone-landing-ml')
 PARENT=BASE/'landing_training/outputs/landing_hardening_20261018T011610Z/candidate_r15'
 OLD=BASE/'landing_training/outputs/domain_training_20261016T134939Z'
 sys.path.insert(0,str(BASE));sys.path.insert(0,str(OLD))

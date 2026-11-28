@@ -1,6 +1,6 @@
 from pathlib import Path
 import datetime,hashlib,json,shutil
-BASE=Path('/home/hxhshsh7gyg/vision-based-drone-landing-ml')
+BASE=Path('/workspace/vision-based-drone-landing-ml')
 QUAL=BASE/'landing_training/outputs/observable_policy_20261016T203932Z'
 SWEEP=BASE/'landing_training/outputs/radio_accuracy_sweep_20261017T143452Z'
 ROOT=BASE/'landing_training/outputs'/('vision_first_fusion_'+datetime.datetime.now(datetime.timezone.utc).strftime('%Y%m%dT%H%M%SZ'))

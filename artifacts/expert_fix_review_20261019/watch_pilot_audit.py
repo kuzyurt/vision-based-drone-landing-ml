@@ -1,7 +1,7 @@
 """Event-driven closed-pilot audit/export; no simulation or admission."""
 from pathlib import Path
 import json,os,select,subprocess,sys
-ROOT=Path('/home/hxhshsh7gyg/vision-based-drone-landing-ml/landing_training/outputs/target_discrimination_20261018T175843Z');OUT=ROOT/'expert_fix_review_20261019/v26b'
+ROOT=Path('/workspace/vision-based-drone-landing-ml/landing_training/outputs/target_discrimination_20261018T175843Z');OUT=ROOT/'expert_fix_review_20261019/v26b'
 def save(**v):
     p=OUT/'packaging_state.json';tmp=p.with_suffix('.tmp');tmp.write_text(json.dumps(dict(pid=os.getpid(),training_eligible=False,**v),indent=2));tmp.replace(p)
 def main():

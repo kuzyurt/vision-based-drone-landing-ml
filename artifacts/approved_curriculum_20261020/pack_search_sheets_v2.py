@@ -4,8 +4,8 @@ import json
 import h5py
 from PIL import Image,ImageDraw
 
-ROOT=Path('/home/hxhshsh7gyg/vision-based-drone-landing-ml/landing_training/outputs/target_discrimination_20261018T175843Z/approved_curriculum_20261020/semantic_pilots')
-OUT=Path('/home/hxhshsh7gyg/vision-based-drone-landing-ml/landing_training/outputs/target_discrimination_20261018T175843Z/approved_curriculum_20261020/search_geometry_sheets_v2');OUT.mkdir(exist_ok=False)
+ROOT=Path('/workspace/vision-based-drone-landing-ml/landing_training/outputs/target_discrimination_20261018T175843Z/approved_curriculum_20261020/semantic_pilots')
+OUT=Path('/workspace/vision-based-drone-landing-ml/landing_training/outputs/target_discrimination_20261018T175843Z/approved_curriculum_20261020/search_geometry_sheets_v2');OUT.mkdir(exist_ok=False)
 
 def main():
   for name in ('search_near','search_mid','search_far','search_distractors'):

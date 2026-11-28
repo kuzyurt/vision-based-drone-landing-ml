@@ -5,7 +5,7 @@ import json
 import time
 import h5py
 
-BASE = Path('/home/hxhshsh7gyg/vision-based-drone-landing-ml/landing_training')
+BASE = Path('/workspace/vision-based-drone-landing-ml/landing_training')
 ROOT = Path(__file__).resolve().parent
 
 def main():

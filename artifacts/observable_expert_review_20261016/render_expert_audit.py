@@ -14,7 +14,7 @@ import h5py
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
-REPO = Path('/home/hxhshsh7gyg/vision-based-drone-landing-ml')
+REPO = Path('/workspace/vision-based-drone-landing-ml')
 SOURCE = REPO / 'landing_training/outputs/domain_training_20261016T134939Z'
 OUTPUT = Path(__file__).resolve().parent
 sys.path.insert(0, str(REPO))

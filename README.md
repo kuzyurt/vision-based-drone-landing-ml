@@ -77,7 +77,8 @@ from 122 m away, and from 15 m with the boat behind it.
 | `artifacts/`, `old/` | Frozen experiments and the previous benchmark, kept as evidence |
 
 The benchmark pins the simulator and policy source by path and hash, so those
-folders keep their names. `python -B tools/check_layout.py` verifies the pins on
-a working tree that also holds the untracked experiment files in `artifacts/`.
+folders keep their names. `python -B tools/check_layout.py` checks the tracked
+layout on a fresh clone; pass `--artifacts` when checking a working tree that
+also holds the untracked experiment binaries in `artifacts/`.
 
 [License](LICENSE)

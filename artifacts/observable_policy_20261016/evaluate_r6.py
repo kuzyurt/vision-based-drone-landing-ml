@@ -4,7 +4,7 @@ os.environ.update(MUJOCO_GL='egl',OMP_NUM_THREADS='1',OPENBLAS_NUM_THREADS='1',M
 import argparse,collections,concurrent.futures,copy,hashlib,json,multiprocessing,sys,threading,time,subprocess,shutil
 from pathlib import Path
 
-BASE=Path('/home/hxhshsh7gyg/vision-based-drone-landing-ml')
+BASE=Path('/workspace/vision-based-drone-landing-ml')
 OLD=BASE/'landing_training/outputs/domain_training_20261016T134939Z'
 ROOT=Path(__file__).resolve().parent
 sys.path.insert(0,str(BASE));sys.path.insert(0,str(OLD))

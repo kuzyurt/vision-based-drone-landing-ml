@@ -3,7 +3,7 @@ from pathlib import Path
 import argparse, collections, hashlib, json, math, statistics
 
 ROOT = Path(__file__).resolve().parent
-BASE = Path('/home/hxhshsh7gyg/vision-based-drone-landing-ml')
+BASE = Path('/workspace/vision-based-drone-landing-ml')
 PARENT = BASE/'landing_training/outputs/vision_first_fusion_20261017T184307Z/candidate'
 
 def sha(p):

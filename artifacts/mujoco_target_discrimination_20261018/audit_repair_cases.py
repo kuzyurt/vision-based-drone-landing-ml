@@ -3,7 +3,7 @@ from pathlib import Path
 import argparse,collections,hashlib,json,sys
 import h5py,numpy as np
 from PIL import Image,ImageDraw
-ROOT=Path('/home/hxhshsh7gyg/vision-based-drone-landing-ml/landing_training/outputs/target_discrimination_20261018T175843Z')
+ROOT=Path('/workspace/vision-based-drone-landing-ml/landing_training/outputs/target_discrimination_20261018T175843Z')
 sys.path.insert(0,str(ROOT))
 from collection_pipeline.capture_annotations import load_capture_index,join_delivered_frame
 def main():

@@ -1,6 +1,6 @@
 from pathlib import Path
 import hashlib,json
-ROOT=Path('/home/hxhshsh7gyg/vision-based-drone-landing-ml/landing_training/outputs/target_discrimination_20261018T175843Z')
+ROOT=Path('/workspace/vision-based-drone-landing-ml/landing_training/outputs/target_discrimination_20261018T175843Z')
 cases={'E01':'expert_visible_native_v18','E02':'expert_visible_native_v15_hard','E03':'expert_visible_native_v16','E04':'expert_visible_native_v17',
  'E05':'expert_visible_native_v15_recovery','E06':'expert_visible_native_v13c','E07':'expert_visible_native_v13b','E08':'expert_visible_native_v14',
  'E09':'expert_visible_native_v19_near_deck','E10':'expert_visible_native_v19_near_deck_tilt','E11':'expert_visible_native_v21_tilt','E12':'task_harness_development_v1/full_home'}

@@ -4,7 +4,7 @@ import copy,json,sys
 import h5py,numpy as np,torch
 
 ROOT=Path(__file__).resolve().parent
-BASE=Path('/home/hxhshsh7gyg/vision-based-drone-landing-ml')
+BASE=Path('/workspace/vision-based-drone-landing-ml')
 BUNDLE=ROOT/'bundle_spatial_r3'
 sys.path.insert(0,str(BASE));import landing_training
 landing_training.__path__.insert(0,str(BUNDLE/'code/landing_training'))

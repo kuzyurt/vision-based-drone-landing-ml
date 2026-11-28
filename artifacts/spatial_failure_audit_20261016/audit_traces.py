@@ -7,7 +7,7 @@ import math
 from pathlib import Path
 import numpy as np
 
-ROOT = Path('/home/hxhshsh7gyg/vision-based-drone-landing-ml/landing_training/outputs/domain_training_20261016T134939Z')
+ROOT = Path('/workspace/vision-based-drone-landing-ml/landing_training/outputs/domain_training_20261016T134939Z')
 OUT = Path(__file__).resolve().parent
 
 

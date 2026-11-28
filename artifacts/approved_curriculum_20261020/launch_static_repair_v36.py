@@ -1,7 +1,7 @@
 from pathlib import Path
 import inspect,json,subprocess,sys
 ROOT=Path(__file__).resolve().parent
-sys.path.insert(0,'/home/hxhshsh7gyg/vision-based-drone-landing-ml')
+sys.path.insert(0,'/workspace/vision-based-drone-landing-ml')
 from landing_training import paths,run_episode
 print('CAMERA_INTERFACE',run_episode.camera_image.__module__,inspect.signature(run_episode.camera_image),flush=True)
 assert not(ROOT/'static_repair_v36_launch.json').exists()

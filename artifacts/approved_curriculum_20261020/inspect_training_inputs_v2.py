@@ -1,6 +1,6 @@
 from pathlib import Path
 import json,h5py
-ROOT=Path(__file__).resolve().parent;BASE=ROOT.parents[3] if False else Path('/home/hxhshsh7gyg/vision-based-drone-landing-ml/landing_training')
+ROOT=Path(__file__).resolve().parent;BASE=ROOT.parents[3] if False else Path('/workspace/vision-based-drone-landing-ml/landing_training')
 m=json.loads((BASE/'datasets/expert/manifest.json').read_text())
 e=next(e for e in m['episodes']if e['role']=='training')
 with h5py.File(BASE/'datasets/expert'/e['path'],'r')as h:
