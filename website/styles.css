@@ -199,6 +199,21 @@ p { margin: 0; }
 .footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 32px; justify-content: space-between; }
 .footer a { color: #fff; }
 
+/* ---- flight electronics */
+.shots { margin-top: 44px; display: grid; grid-template-columns: repeat(6, 1fr); gap: 24px; align-items: start; }
+.shot { grid-column: span 3; margin: 0; background: var(--paper); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
+.shot.full { grid-column: 1 / -1; }
+.shot.third { grid-column: span 2; }
+.shot.wide { grid-column: span 4; }
+.shot img { display: block; width: 100%; object-fit: cover; background: #e9eff0; }
+.shot.full img { aspect-ratio: 16 / 9; }
+.shot.half img { aspect-ratio: 3 / 2; }
+.shot.third img { aspect-ratio: 3 / 4; }
+.shot.wide img { aspect-ratio: 3 / 2; object-fit: contain; background: #fff; }
+.shot figcaption { padding: 18px 22px 20px; display: grid; gap: 6px; }
+.shot figcaption b { font-size: 1.05rem; }
+.shot figcaption span { color: var(--ink-soft); font-size: .98rem; line-height: 1.45; }
+
 /* ---- reveal */
 .reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
 .reveal.in { opacity: 1; transform: none; }
@@ -234,6 +249,10 @@ p { margin: 0; }
 	.bar-row { grid-template-columns: 1fr auto; }
 	.bar-track { grid-column: 1 / -1; grid-row: 2; height: 30px; }
 	.story, .links-grid { grid-template-columns: 1fr; }
+	.shots { grid-template-columns: 1fr; }
+	.shot.full, .shot.half, .shot.third, .shot.wide { grid-column: 1 / -1; }
+	.shot.half img, .shot.wide img { aspect-ratio: 3 / 2; }
+	.shot.third img { aspect-ratio: 4 / 5; }
 	.arch-svg { min-width: 760px; }
 	.arch { overflow-x: auto; }
 	.arch-detail li { grid-template-columns: 1fr; gap: 2px; }
