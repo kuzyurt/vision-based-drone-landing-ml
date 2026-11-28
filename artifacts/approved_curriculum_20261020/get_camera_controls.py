@@ -3,7 +3,7 @@ import sys
 sys.path.insert(0,str(Path(__file__).parent));import transport
 code="""
 import sys,inspect
-sys.path.insert(0,'/home/hxhshsh7gyg/vision-based-drone-landing-ml')
+sys.path.insert(0,'/workspace/vision-based-drone-landing-ml')
 from landing_training import paths,environment
 print(inspect.getsource(environment.DronePhysics))
 """

@@ -1,5 +1,5 @@
 from pathlib import Path
-import hashlib,json,os,psutil
+import getpass,hashlib,json,os,psutil
 R=Path(__file__).parent;p=R/'queue_search_v46.py';s=p.read_text().replace('perception_training_v45','perception_training_v47').replace("'2.0'if name=='expired_memory'","'6.0'if name=='expired_memory'")
 assert "'6.0'if name=='expired_memory'"in s
 s=s.replace('    run_flights()',"""    try:
@@ -17,7 +17,7 @@ s=s.replace('    run_flights()',"""    try:
             try:
                 args=proc.info['cmdline']or[]
                 if args and Path(args[0]).name=='px4'and scope in ' '.join(args)and proc.info['ppid']==1:
-                    assert proc.info['username']=='hxhshsh7gyg';cleanup.append(proc.pid);proc.terminate()
+                    assert proc.info['username']==getpass.getuser();cleanup.append(proc.pid);proc.terminate()
             except psutil.NoSuchProcess:pass
         (OUT/'owned_orphan_cleanup.json').write_text(json.dumps(cleanup))""")
 compile(s,str(p),'exec');p.write_text(s)

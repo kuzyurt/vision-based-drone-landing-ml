@@ -5,7 +5,7 @@ import copy,hashlib,json,math,shutil,sys,time
 from pathlib import Path
 import h5py,numpy as np,torch
 
-BASE=Path('/home/hxhshsh7gyg/vision-based-drone-landing-ml')
+BASE=Path('/workspace/vision-based-drone-landing-ml')
 OLD=BASE/'landing_training/outputs/domain_training_20261016T134939Z'
 OUT=Path(__file__).resolve().parent
 BUNDLE=OUT/'candidate_center_only'

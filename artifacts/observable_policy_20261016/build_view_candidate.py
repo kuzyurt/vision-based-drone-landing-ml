@@ -3,7 +3,7 @@ from pathlib import Path
 import hashlib,json,shutil
 
 ROOT=Path(__file__).resolve().parent
-BASE=Path('/home/hxhshsh7gyg/vision-based-drone-landing-ml/landing_training/outputs')
+BASE=Path('/workspace/vision-based-drone-landing-ml/landing_training/outputs')
 PARENT=BASE/'spatial_failure_audit_20261016/candidate_center_only'
 
 

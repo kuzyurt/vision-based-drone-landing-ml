@@ -1,6 +1,6 @@
 from pathlib import Path
 import subprocess,sys
-ROOT=Path('/home/hxhshsh7gyg/vision-based-drone-landing-ml/landing_training/outputs/target_discrimination_20261018T175843Z')
+ROOT=Path('/workspace/vision-based-drone-landing-ml/landing_training/outputs/target_discrimination_20261018T175843Z')
 OUT=ROOT/'expert_fix_review_20261019/v31_full'
 assert not (OUT/'packager_launch.json').exists()
 with (OUT/'packager.log').open('x') as log:

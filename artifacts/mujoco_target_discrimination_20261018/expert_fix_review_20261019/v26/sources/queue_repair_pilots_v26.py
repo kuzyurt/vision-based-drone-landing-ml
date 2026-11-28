@@ -1,7 +1,7 @@
 """Small version-frozen expert review pilots; no collection/training/promotion."""
 from pathlib import Path
 import datetime,hashlib,json,os,signal,subprocess,sys,time
-ROOT=Path('/home/hxhshsh7gyg/vision-based-drone-landing-ml/landing_training/outputs/target_discrimination_20261018T175843Z')
+ROOT=Path('/workspace/vision-based-drone-landing-ml/landing_training/outputs/target_discrimination_20261018T175843Z')
 OUT=ROOT/'expert_fix_review_20261019/v26';SRC=OUT/'sources'
 def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 def save(**v):

@@ -5,7 +5,7 @@ import json,sys,time,hashlib,copy
 from pathlib import Path
 import numpy as np,h5py,torch
 from torch import nn
-ROOT=Path(__file__).resolve().parent;BASE=Path('/home/hxhshsh7gyg/vision-based-drone-landing-ml')
+ROOT=Path(__file__).resolve().parent;BASE=Path('/workspace/vision-based-drone-landing-ml')
 sys.path.insert(0,str(BASE));from landing_training.gate import file_hash
 from collect_domain import save
 

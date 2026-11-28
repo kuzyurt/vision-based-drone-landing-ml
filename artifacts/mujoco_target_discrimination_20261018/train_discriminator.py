@@ -6,7 +6,7 @@ import argparse,datetime,hashlib,importlib,json,math,sys,time,types
 import h5py,numpy as np,torch
 from torch.nn import functional as F
 from target_learning.discriminator import Discriminator,decode
-ROOT=Path(__file__).resolve().parent;BASE=Path('/home/hxhshsh7gyg/vision-based-drone-landing-ml')
+ROOT=Path(__file__).resolve().parent;BASE=Path('/workspace/vision-based-drone-landing-ml')
 BUNDLE=BASE/'landing_training/outputs/landing_hardening_20261018T011610Z/candidate_r15'
 sys.path.insert(0,str(BASE))
 

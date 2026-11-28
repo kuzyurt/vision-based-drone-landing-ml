@@ -5,7 +5,7 @@ from pathlib import Path
 import hashlib,importlib,json,sys,time,types
 import numpy as np,torch
 from PIL import Image
-ROOT=Path(__file__).resolve().parent;BASE=Path('/home/hxhshsh7gyg/vision-based-drone-landing-ml')
+ROOT=Path(__file__).resolve().parent;BASE=Path('/workspace/vision-based-drone-landing-ml')
 BUNDLE=BASE/'landing_training/outputs/landing_hardening_20261018T011610Z/candidate_r15'
 sys.path.insert(0,str(BASE))
 pkg=types.ModuleType('discrimination_baseline');pkg.__path__=[str(BUNDLE/'code/landing_training')];sys.modules[pkg.__name__]=pkg

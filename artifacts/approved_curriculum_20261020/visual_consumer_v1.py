@@ -44,4 +44,4 @@ def self_test(root,original):
     p2=p.detach().clone().requires_grad_();t2=target.clone();t2[1]=1e6;masked_center_loss(p2,t2,mask).backward();assert torch.equal(p2.grad,g)
     return dict(status='passed',rejected_cases=len(invalid),masked_target_changes_leave_loss_and_gradients_unchanged=True,valid_visual_targets_produce_gradient=True,action_imitation=False)
 if __name__=='__main__':
-    root=Path(__file__).resolve().parent;print(json.dumps(self_test(root,Path('/home/hxhshsh7gyg/vision-based-drone-landing-ml/landing_training/datasets/expert'))))
+    root=Path(__file__).resolve().parent;print(json.dumps(self_test(root,Path('/workspace/vision-based-drone-landing-ml/landing_training/datasets/expert'))))

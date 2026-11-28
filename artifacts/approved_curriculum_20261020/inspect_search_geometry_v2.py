@@ -4,7 +4,7 @@ import json,math
 import h5py
 import numpy as np
 
-ROOT=Path('/home/hxhshsh7gyg/vision-based-drone-landing-ml/landing_training/outputs/target_discrimination_20261018T175843Z/approved_curriculum_20261020/semantic_pilots')
+ROOT=Path('/workspace/vision-based-drone-landing-ml/landing_training/outputs/target_discrimination_20261018T175843Z/approved_curriculum_20261020/semantic_pilots')
 
 def length(points):
   return sum(float(np.linalg.norm(b[:2]-a[:2])) for a,b in zip(points,points[1:]))

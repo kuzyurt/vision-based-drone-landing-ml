@@ -1,7 +1,7 @@
 """Export only the closed replacement review evidence, never training data."""
 from pathlib import Path
 import hashlib,json,zipfile
-ROOT=Path('/home/hxhshsh7gyg/vision-based-drone-landing-ml/landing_training/outputs/target_discrimination_20261018T175843Z');BASE=ROOT/'expert_fix_review_20261019';DEST=BASE/'delivery_v31'
+ROOT=Path('/workspace/vision-based-drone-landing-ml/landing_training/outputs/target_discrimination_20261018T175843Z');BASE=ROOT/'expert_fix_review_20261019';DEST=BASE/'delivery_v31'
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 def main():
     assert not DEST.exists();DEST.mkdir()

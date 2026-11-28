@@ -1,6 +1,6 @@
 {
   "created_utc": "2026-10-25T19:19:41.171417+00:00",
-  "source": "D:\\Dokumente\\CODE_PROJEKTE\\SMARTSYSTEMS\\schiebel-drone-landing\\training_runs\\search_revision_20261025\\operations\\cheap_fixes_20261025\\handover\\latest.pt",
+  "source": "training_runs/search_revision_20261025/operations/cheap_fixes_20261025/handover/latest.pt",
   "source_sha256": "bfb99a56828c6cd26722f3c5c6f7952e07c95caf2b34dc8a4217bae0f337b634",
   "old_implementation": {
     "train_optimized.py": "7d3a5d8e6edc2f9ef245645fe852a9c958ffcdee8245f6f2f256250cf4c3d512",

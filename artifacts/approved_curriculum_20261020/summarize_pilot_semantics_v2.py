@@ -4,7 +4,7 @@ import json
 import h5py
 import numpy as np
 
-ROOT=Path('/home/hxhshsh7gyg/vision-based-drone-landing-ml/landing_training/outputs/target_discrimination_20261018T175843Z/approved_curriculum_20261020/semantic_pilots')
+ROOT=Path('/workspace/vision-based-drone-landing-ml/landing_training/outputs/target_discrimination_20261018T175843Z/approved_curriculum_20261020/semantic_pilots')
 NAMES=('visible_start','search_near','search_mid','search_far','search_distractors','yaw_resync','tilt_loss','learner_struggle')
 
 def main():

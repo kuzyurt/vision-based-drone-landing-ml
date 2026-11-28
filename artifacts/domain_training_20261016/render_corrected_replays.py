@@ -3,7 +3,7 @@ import os
 os.environ.update(MUJOCO_GL='egl',OMP_NUM_THREADS='1',OPENBLAS_NUM_THREADS='1',MKL_NUM_THREADS='1',PYTHONDONTWRITEBYTECODE='1')
 import json,sys,time,math,hashlib,concurrent.futures,multiprocessing,tarfile
 from pathlib import Path
-ROOT=Path(__file__).resolve().parent;BASE=Path('/home/hxhshsh7gyg/vision-based-drone-landing-ml')
+ROOT=Path(__file__).resolve().parent;BASE=Path('/workspace/vision-based-drone-landing-ml')
 sys.path.insert(0,str(BASE))
 from landing_training import paths
 from collect_domain import save

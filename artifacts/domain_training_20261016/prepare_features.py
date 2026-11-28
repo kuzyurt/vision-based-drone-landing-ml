@@ -9,7 +9,7 @@ import time
 import h5py
 import numpy as np
 import torch
-ROOT=Path(__file__).resolve().parent;BASE=Path('/home/hxhshsh7gyg/vision-based-drone-landing-ml')
+ROOT=Path(__file__).resolve().parent;BASE=Path('/workspace/vision-based-drone-landing-ml')
 sys.path.insert(0,str(BASE));import landing_training
 landing_training.__path__.append(str(ROOT/'policy_bundle/code/landing_training'))
 from landing_training.radio_robust_20261015.model import RadioRobustPoseModel

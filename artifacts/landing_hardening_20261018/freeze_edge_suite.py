@@ -3,7 +3,7 @@ from pathlib import Path
 import copy,hashlib,json
 import numpy as np
 ROOT=Path(__file__).resolve().parent
-BASE=Path('/home/hxhshsh7gyg/vision-based-drone-landing-ml')
+BASE=Path('/workspace/vision-based-drone-landing-ml')
 def main():
  source=json.loads((ROOT/'baseline_plan.json').read_text())['cases'][0]
  cases=[];safety=[]

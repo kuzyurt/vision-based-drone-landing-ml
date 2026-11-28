@@ -8,7 +8,7 @@ from pathlib import Path
 import hashlib,inspect,json,sys,time,xml.etree.ElementTree as ET
 import mujoco,numpy as np
 from PIL import Image,ImageDraw
-ROOT=Path(__file__).resolve().parent;OLD=ROOT.parent;BASE=Path('/home/hxhshsh7gyg/vision-based-drone-landing-ml');OUT=ROOT/'world_contract_v1'
+ROOT=Path(__file__).resolve().parent;OLD=ROOT.parent;BASE=Path('/workspace/vision-based-drone-landing-ml');OUT=ROOT/'world_contract_v1'
 sys.path.insert(0,str(BASE))
 from landing_training import paths
 from landing_training import environment,rendering

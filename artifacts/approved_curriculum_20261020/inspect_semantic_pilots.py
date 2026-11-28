@@ -5,7 +5,7 @@ import os
 import sys
 
 
-ROOT = Path('/home/hxhshsh7gyg/vision-based-drone-landing-ml/landing_training/outputs/target_discrimination_20261018T175843Z/approved_curriculum_20261020')
+ROOT = Path('/workspace/vision-based-drone-landing-ml/landing_training/outputs/target_discrimination_20261018T175843Z/approved_curriculum_20261020')
 PILOTS = ROOT / 'semantic_pilots'
 
 

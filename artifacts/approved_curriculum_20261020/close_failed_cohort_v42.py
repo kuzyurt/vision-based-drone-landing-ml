@@ -1,5 +1,5 @@
 from pathlib import Path
-import datetime,json,os
+import datetime,getpass,json,os
 import psutil
 ROOT=Path(__file__).resolve().parent;scope=str(ROOT/'search_v42/pilots')+'/';processes=[]
 for p in psutil.process_iter(['pid','ppid','username','cmdline']):
@@ -7,7 +7,7 @@ for p in psutil.process_iter(['pid','ppid','username','cmdline']):
         args=p.info['cmdline']or[];line=' '.join(args)
         if 'search_v42/sources/run_semantic_collection_v42.py'in line:raise RuntimeError('Native Python still active; do not clean its PX4')
         if args and Path(args[0]).name=='px4'and scope in line:
-            assert p.info['username']=='hxhshsh7gyg'and p.info['ppid']==1
+            assert p.info['username']==getpass.getuser()and p.info['ppid']==1
             processes.append(dict(pid=p.pid,cmdline=args));p.terminate()
     except psutil.NoSuchProcess:pass
 cases={}

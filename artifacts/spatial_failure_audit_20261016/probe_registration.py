@@ -5,7 +5,7 @@ import concurrent.futures,copy,hashlib,importlib,inspect,json,multiprocessing,sy
 from pathlib import Path
 import numpy as np
 
-BASE=Path('/home/hxhshsh7gyg/vision-based-drone-landing-ml')
+BASE=Path('/workspace/vision-based-drone-landing-ml')
 ROOT=BASE/'landing_training/outputs/domain_training_20261016T134939Z'
 OUT=Path(__file__).resolve().parent
 BUNDLE=ROOT/'candidate_bundle'

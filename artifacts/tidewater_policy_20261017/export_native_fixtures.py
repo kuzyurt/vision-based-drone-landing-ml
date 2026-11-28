@@ -5,7 +5,7 @@ import h5py
 import numpy as np
 import torch
 
-root=Path('/home/hxhshsh7gyg/vision-based-drone-landing-ml/landing_training/outputs/vision_first_fusion_20261017T184307Z')
+root=Path('/workspace/vision-based-drone-landing-ml/landing_training/outputs/vision_first_fusion_20261017T184307Z')
 out=root/'tidewater_browser_fixtures_20261017'
 out.mkdir(exist_ok=True)
 assert not any(out.iterdir()), 'Do not overwrite fixtures'

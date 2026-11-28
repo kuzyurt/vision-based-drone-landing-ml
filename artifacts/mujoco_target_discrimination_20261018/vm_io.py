@@ -1,12 +1,12 @@
 """Strict SSH transport for this experiment; no credential content is read."""
 from pathlib import Path
-import argparse, hashlib, json, shlex, subprocess, time,zipfile,tempfile
+import argparse, hashlib, json, os, shlex, subprocess, time,zipfile,tempfile
 
 HERE = Path(__file__).resolve().parent
-REMOTE = '/home/hxhshsh7gyg/vision-based-drone-landing-ml/landing_training/outputs/target_discrimination_20261018T175843Z'
-HOST = 'hxhshsh7gyg@34.87.180.165'
-OPTIONS = ['-o', 'BatchMode=yes', '-o', 'StrictHostKeyChecking=yes', '-o', 'IdentitiesOnly=yes', '-i', 'C:/Users/gamee/.ssh/id_ed25519']
-PYTHON = '/home/hxhshsh7gyg/vision-based-drone-landing-ml/landing_training/.venv/bin/python'
+REMOTE = os.environ.get('AERODOCK_REMOTE_DIR', '/workspace/vision-based-drone-landing-ml/landing_training/outputs/target_discrimination_20261018T175843Z')
+HOST = os.environ.get('AERODOCK_VM_HOST', 'user@vm.example')
+OPTIONS = ['-o', 'BatchMode=yes', '-o', 'StrictHostKeyChecking=yes', '-o', 'IdentitiesOnly=yes', '-i', os.environ.get('AERODOCK_SSH_KEY', os.path.expanduser('~/.ssh/aerodock_vm'))]
+PYTHON = os.environ.get('AERODOCK_REMOTE_PYTHON', '/workspace/vision-based-drone-landing-ml/landing_training/.venv/bin/python')
 
 def ssh(*args, **kwargs):
     return subprocess.run(['ssh', '-T', *OPTIONS, HOST, ' '.join(shlex.quote(str(a)) for a in args)], check=True, **kwargs)

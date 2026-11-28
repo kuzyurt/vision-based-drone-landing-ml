@@ -8,7 +8,7 @@ from torch.nn import functional as F
 from spatial_acquisition import SpatialAcquisition,encode_spatial,decode_spatial
 
 ROOT=Path(__file__).resolve().parent
-BASE=Path('/home/hxhshsh7gyg/vision-based-drone-landing-ml')
+BASE=Path('/workspace/vision-based-drone-landing-ml')
 OLD=BASE/'landing_training/outputs/domain_training_20261016T134939Z'
 OUT=ROOT/'spatial_acquisition_training'
 sys.path.insert(0,str(BASE))

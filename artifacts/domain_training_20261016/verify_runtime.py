@@ -6,7 +6,7 @@ from pathlib import Path
 import numpy as np
 import h5py,torch
 ROOT=Path(__file__).resolve().parent
-BASE=Path('/home/hxhshsh7gyg/vision-based-drone-landing-ml')
+BASE=Path('/workspace/vision-based-drone-landing-ml')
 sys.path.insert(0,str(BASE));import landing_training
 landing_training.__path__.append(str(ROOT/'policy_bundle/code/landing_training'))
 from landing_training.radio_robust_20261015.runtime import RadioRobustRuntime

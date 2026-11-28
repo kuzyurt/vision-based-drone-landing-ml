@@ -13,19 +13,21 @@ const onScroll = () => nav.classList.toggle( 'solid', window.scrollY > hero.offs
 window.addEventListener( 'scroll', onScroll, { passive: true } );
 onScroll();
 
-// ---- hero video: the cut hero film when present, otherwise the landing clip
+// ---- hero video: the cut hero film when present, otherwise optional fallback or poster
 const heroVideo = document.querySelector( '.hero-media' );
 if ( heroVideo ) {
 
-	const useFallback = () => {
+	if ( heroVideo.dataset.fallback ) {
 
-		heroVideo.onerror = null;
-		heroVideo.src = heroVideo.dataset.fallback;
-		heroVideo.play().catch( () => {} );
+		heroVideo.onerror = () => {
 
-	};
+			heroVideo.onerror = null;
+			heroVideo.src = heroVideo.dataset.fallback;
+			heroVideo.play().catch( () => {} );
 
-	heroVideo.onerror = useFallback;
+		};
+
+	}
 	heroVideo.src = heroVideo.dataset.src;
 	if ( matchMedia( '(prefers-reduced-motion: reduce)' ).matches ) heroVideo.removeAttribute( 'autoplay' );
 

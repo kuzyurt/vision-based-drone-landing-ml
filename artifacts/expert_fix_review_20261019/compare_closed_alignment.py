@@ -2,7 +2,7 @@ from pathlib import Path
 import argparse,json,math
 import h5py,numpy as np
 from PIL import Image,ImageDraw
-ROOT=Path('/home/hxhshsh7gyg/vision-based-drone-landing-ml/landing_training/outputs/target_discrimination_20261018T175843Z')
+ROOT=Path('/workspace/vision-based-drone-landing-ml/landing_training/outputs/target_discrimination_20261018T175843Z')
 def stats(ep):
     assert(ep/'preview_result.json').exists();rows=[json.loads(l)for l in(ep/'steps.jsonl').open()];chosen=[];resets=[]
     for r in rows:

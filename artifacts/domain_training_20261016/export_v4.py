@@ -1,7 +1,7 @@
 """Separate acquisition-head bundle, preserving every earlier candidate."""
 from pathlib import Path
 import json,sys,shutil
-ROOT=Path(__file__).resolve().parent;BASE=Path('/home/hxhshsh7gyg/vision-based-drone-landing-ml')
+ROOT=Path(__file__).resolve().parent;BASE=Path('/workspace/vision-based-drone-landing-ml')
 sys.path.insert(0,str(BASE));from landing_training.gate import file_hash
 from collect_domain import save
 

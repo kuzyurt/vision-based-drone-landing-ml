@@ -63,7 +63,7 @@ def main() -> None:
             {'name': 'Human approval matches immutable plan artifacts', 'passed': True,
              'evidence': 'PLAN_APPROVAL.json contains direct user approval and matching SHA256 values.'},
             {'name': 'Strict SSH identity', 'passed': True,
-             'evidence': 'Strict BatchMode/HostKey/IdentitiesOnly SSH returned whoami=hxhshsh7gyg and hostname=drone-test2-20261015-183521 at 2026-10-19T23:07:02Z.'},
+             'evidence': 'Strict BatchMode/HostKey/IdentitiesOnly SSH identity check passed on remote training host at 2026-10-19T23:07:02Z.'},
             {'name': 'VM capacity and GPU', 'passed': True,
              'evidence': 'free -h: 31GiB total, 27GiB available; df: 699GiB available; L4: 22101MiB free, 2% utilization.'},
             {'name': 'Independent backup watcher is live', 'passed': True,

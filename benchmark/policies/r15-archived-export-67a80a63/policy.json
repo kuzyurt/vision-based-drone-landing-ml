@@ -351,7 +351,7 @@
   ],
   "physics_acceleration": "FP64 equivalent math, unchanged forces, timestep and collision rules",
   "authorization_kind": "explicit_current_session_authorization",
-  "experiment_root": "/home/hxhshsh7gyg/vision-based-drone-landing-ml/landing_training/outputs/landing_hardening_20261018T011610Z",
+  "experiment_root": "/workspace/vision-based-drone-landing-ml/landing_training/outputs/landing_hardening_20261018T011610Z",
   "closed_loop_results": [],
   "target_met_on_this_sample": false,
   "acquisition_checkpoint": "acquisition.pt",
@@ -387,7 +387,7 @@
     "reliability_qualified": false,
     "closed_loop_results": {},
     "target_met_on_this_sample": false,
-    "experiment_root": "/home/hxhshsh7gyg/vision-based-drone-landing-ml/landing_training/outputs/domain_training_20261016T134939Z",
+    "experiment_root": "/workspace/vision-based-drone-landing-ml/landing_training/outputs/domain_training_20261016T134939Z",
     "automatic_deployment": false,
     "experiment_notes": "Only pre-lock image-centre predictions replaced by an existing v4 image-only head. Original visibility, pose/velocity predictions, propagation, gates, search and touchdown logic retained. No new training."
   },

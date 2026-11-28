@@ -55,9 +55,16 @@ def main() -> int:
     parser.add_argument(
         "--hash",
         action="store_true",
-        help="verify every pinned SHA-256 (slower; reads all pinned assets)",
+        help="verify every pinned SHA-256 present on disk (slower; reads all pinned assets)",
+    )
+    parser.add_argument(
+        "--artifacts",
+        action="store_true",
+        help="also require optional untracked experiment binaries referenced by runtime.json",
     )
     args = parser.parse_args()
+
+    tracked_files = set(tracked([]))
 
     errors: list[str] = []
     for relative in REQUIRED:
@@ -66,6 +73,7 @@ def main() -> int:
 
     runtime_file = ROOT / "benchmark/definition/runtime.json"
     counts: dict[str, int] = {}
+    optional_skipped = 0
     if not runtime_file.is_file():
         errors.append("missing benchmark/definition/runtime.json")
     else:
@@ -80,7 +88,11 @@ def main() -> int:
                     continue
                 path = ROOT / relative
                 if not path.is_file():
-                    errors.append(f"{group}: missing {relative}")
+                    is_tracked = (not tracked_files) or (relative in tracked_files)
+                    if is_tracked or args.artifacts:
+                        errors.append(f"{group}: missing {relative}")
+                    else:
+                        optional_skipped += 1
                     continue
                 expected = item.get("sha256")
                 if args.hash and expected and sha256(path) != expected:
@@ -114,6 +126,8 @@ def main() -> int:
     summary = ", ".join(f"{name}={count}" for name, count in counts.items())
     print("layout check: OK")
     print(f"  pinned receipts: {summary}")
+    if optional_skipped:
+        print(f"  optional untracked artifacts skipped: {optional_skipped} (pass --artifacts to require)")
     print("  pinned source and compatibility shim resolve")
     return 0
 

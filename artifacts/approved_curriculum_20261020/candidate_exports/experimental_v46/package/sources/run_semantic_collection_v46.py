@@ -8,7 +8,7 @@ os.environ.update(MUJOCO_GL='egl',OMP_NUM_THREADS='1',OPENBLAS_NUM_THREADS='1',M
 from pathlib import Path
 import argparse,copy,hashlib,json,math,sys,time,threading
 import h5py,mujoco,numpy as np,torch
-ROOT=Path(os.environ.get('TARGET_EXPERIMENT_ROOT',Path(__file__).resolve().parent));BASE=Path('/home/hxhshsh7gyg/vision-based-drone-landing-ml')
+ROOT=Path(os.environ.get('TARGET_EXPERIMENT_ROOT',Path(__file__).resolve().parent));BASE=Path('/workspace/vision-based-drone-landing-ml')
 OLD=BASE/'landing_training/outputs/landing_hardening_20261018T011610Z';BUNDLE=OLD/'candidate_r15'
 sys.path.insert(0,str(BASE));sys.path.insert(0,str(BASE/'landing_training/outputs/domain_training_20261016T134939Z'))
 sys.path.insert(0,str(OLD));sys.path.insert(0,str(OLD/'mission_helpers_v2'))

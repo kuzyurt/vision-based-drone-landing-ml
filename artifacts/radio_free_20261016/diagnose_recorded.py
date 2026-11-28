@@ -8,7 +8,7 @@ import numpy as np
 import torch
 
 root=Path(sys.argv[1]);bundle=root/'policy_bundle'
-base=Path('/home/hxhshsh7gyg/vision-based-drone-landing-ml')
+base=Path('/workspace/vision-based-drone-landing-ml')
 sys.path.insert(0,str(bundle/'code'))
 from landing_training.radio_robust_20261015.runtime import RadioRobustRuntime
 from landing_training.radio_robust_20261015.controller.visual_acquisition import paint_prior

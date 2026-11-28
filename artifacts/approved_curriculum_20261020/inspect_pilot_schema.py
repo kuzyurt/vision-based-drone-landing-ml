@@ -3,7 +3,7 @@ from pathlib import Path
 import json
 import h5py
 
-BASE = Path('/home/hxhshsh7gyg/vision-based-drone-landing-ml/landing_training/outputs/target_discrimination_20261018T175843Z/approved_curriculum_20261020/semantic_pilots')
+BASE = Path('/workspace/vision-based-drone-landing-ml/landing_training/outputs/target_discrimination_20261018T175843Z/approved_curriculum_20261020/semantic_pilots')
 
 
 def jsonl_sample(path):

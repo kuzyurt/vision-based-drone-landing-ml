@@ -25,8 +25,7 @@ realistic simulator uses the same frozen policy bundle, without training on its
 images.
 
 The preserved evidence is in the
-[montage report](../../artifacts/cinematic_20261011/CINEMATIC_MONTAGE.md),
-[montage audit](../../artifacts/cinematic_20261011/completion_audit_v2.json), and
+[montage report](../../artifacts/cinematic_20261011/CINEMATIC_MONTAGE.md) and
 [realistic-simulator pilot results](../../tidewater-game/history/tidewater_20261011/pilot_results.json).
 
 ## Provenance of the earlier landing recording
@@ -55,19 +54,21 @@ python -B docs/tools/build_current_figures.py
 node docs/tools/rasterize_svg.mjs
 ```
 
-Earlier R15 figures and the landing video:
+Earlier R15 architecture figures and the landing video:
 
 From the repository root, with Python 3, Pillow and FFmpeg installed:
 
 ```sh
-python -B docs/tools/build_readme_assets.py
+python -B docs/tools/build_readme_assets.py --detail-only
 python -B docs/tools/export_landing_demo.py
 ```
 
-Both scripts use CPU only; FFmpeg is limited to one thread. The benchmark image
-reads the completed `summary.json` in `benchmark/reports/2026-10-25/`.
-It does not rerun, rescore or modify the original benchmark. Original media,
-experiment bundles, data and checkpoints remain unchanged.
+Both scripts use CPU only; FFmpeg is limited to one thread. Current benchmark
+figures come from `docs/tools/build_current_figures.py` reading
+`benchmark/benchmark.json` and `benchmark/evidence/final/summary.json` (the
+earlier `benchmark/reports/2026-10-25/` report directory is no longer retained
+in the repository). Original media, experiment bundles, data and checkpoints
+remain unchanged.
 
 Architecture and benchmark figures have matching PNG and SVG exports. Their
 source references are the R15 runtime in

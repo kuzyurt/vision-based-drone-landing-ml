@@ -3,7 +3,7 @@ from pathlib import Path
 import collections,datetime as dt,hashlib,json,os,select,time
 import h5py,numpy as np
 from visual_consumer_v1 import SCHEMA,sha,validate_record,self_test
-ROOT=Path(__file__).resolve().parent;DATA=Path('/home/hxhshsh7gyg/vision-based-drone-landing-ml/landing_training/datasets/expert');OUT=ROOT/'original_rgb_admission/v1'
+ROOT=Path(__file__).resolve().parent;DATA=Path('/workspace/vision-based-drone-landing-ml/landing_training/datasets/expert');OUT=ROOT/'original_rgb_admission/v1'
 def wait_pid(pid):
     try:fd=os.pidfd_open(pid)
     except ProcessLookupError:return

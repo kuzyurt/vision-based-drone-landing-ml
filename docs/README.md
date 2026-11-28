@@ -8,4 +8,4 @@
 | [Realistic simulator](../tidewater-game/README.md) | Run the browser game and fly with the policy |
 | [Media](media/README.md) | Where each video and figure comes from, and how to rebuild it |
 
-Figure scripts are in `tools/`; they run no flights and load no models.
+Figure scripts are in `docs/tools/`; they run no flights and load no models.

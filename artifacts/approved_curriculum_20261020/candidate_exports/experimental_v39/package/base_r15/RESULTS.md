@@ -17,7 +17,7 @@ The packaged runtime loaded successfully with the entire beacon input omitted. A
 
 Bundle entry point: `landing_training.radio_robust_20261015.runtime.RadioRobustRuntime`. Include the bundle code directory on PYTHONPATH. Load calibration and slew limits from policy.json. Omitting the beacon key is supported. Own PX4 telemetry, image timing and gimbal encoders are still required. Explicit mission authorization is needed to allow touchdown with unknown dock status (`allow_visual_landing=True`). This is separate from positional-input availability.
 
-VM experiment: /home/hxhshsh7gyg/vision-based-drone-landing-ml/landing_training/outputs/radio_robust_20261015T190214Z
+VM experiment: /workspace/vision-based-drone-landing-ml/landing_training/outputs/radio_robust_20261015T190214Z
 
 Code branch: codex/radio-robust-20261015
 

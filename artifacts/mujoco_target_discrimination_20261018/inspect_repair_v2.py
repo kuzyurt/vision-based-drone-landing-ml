@@ -1,6 +1,6 @@
 from pathlib import Path
 import argparse,json
-ROOT=Path('/home/hxhshsh7gyg/vision-based-drone-landing-ml/landing_training/outputs/target_discrimination_20261018T175843Z')
+ROOT=Path('/workspace/vision-based-drone-landing-ml/landing_training/outputs/target_discrimination_20261018T175843Z')
 p=argparse.ArgumentParser();p.add_argument('--revision',default='v28');a=p.parse_args();out=ROOT/'expert_fix_review_20261019'/a.revision
 state=json.loads((out/'state.json').read_text());print(json.dumps({k:v for k,v in state.items()if k!='results'}))
 if(out/'runtime_probe.json').exists():

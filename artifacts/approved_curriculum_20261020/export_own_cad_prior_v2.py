@@ -2,7 +2,7 @@
 from pathlib import Path
 import hashlib,json,sys
 import mujoco,numpy as np
-ROOT=Path(__file__).resolve().parent;OUT=ROOT/'own_cad_prior_v2';sys.path.insert(0,'/home/hxhshsh7gyg/vision-based-drone-landing-ml')
+ROOT=Path(__file__).resolve().parent;OUT=ROOT/'own_cad_prior_v2';sys.path.insert(0,'/workspace/vision-based-drone-landing-ml')
 from landing_training import paths,environment
 def main():
     OUT.mkdir(exist_ok=False);proof=json.loads((ROOT/'world_contract_v1/proof.json').read_text());cache=proof['models']['hard'];assert hashlib.sha256(Path(cache['mjb']).read_bytes()).hexdigest()==cache['sha256'];m=mujoco.MjModel.from_binary_path(cache['mjb']);d=mujoco.MjData(m);mujoco.mj_forward(m,d);root=m.body('drone_base_link').id;origin=d.xpos[root];rotation=d.xmat[root].reshape(3,3);v0=[];e1=[];e2=[];lo=[];hi=[];offsets=[0];records=[]

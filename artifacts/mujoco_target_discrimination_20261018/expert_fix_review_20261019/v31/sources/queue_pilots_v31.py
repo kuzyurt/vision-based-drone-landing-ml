@@ -1,6 +1,6 @@
 from pathlib import Path
 import datetime,hashlib,json,os,signal,subprocess,sys,time
-ROOT=Path('/home/hxhshsh7gyg/vision-based-drone-landing-ml/landing_training/outputs/target_discrimination_20261018T175843Z');OUT=ROOT/'expert_fix_review_20261019/v31';SRC=OUT/'sources'
+ROOT=Path('/workspace/vision-based-drone-landing-ml/landing_training/outputs/target_discrimination_20261018T175843Z');OUT=ROOT/'expert_fix_review_20261019/v31';SRC=OUT/'sources'
 def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 def save(**v):
     p=OUT/'state.json';tmp=p.with_suffix('.tmp');tmp.write_text(json.dumps(dict(pid=os.getpid(),utc=datetime.datetime.now(datetime.timezone.utc).isoformat(),training_eligible=False,**v),indent=2));tmp.replace(p)

@@ -1,5 +1,5 @@
 from pathlib import Path
-import json, base64, subprocess
+import json, base64, os, subprocess
 
 r = Path(__file__).resolve().parent
 preview = r / 'water_fix_preview'
@@ -20,7 +20,7 @@ s = s.replace("'-r','25','-an'", "'-r','25','-t','10','-an'")
 files = {name: base64.b64encode((r / 'tidewater/src' / name).read_bytes()).decode() for name in ['landing/PhysicsWaves.js', 'ocean/WaterSurface.js', 'ocean/WaterQuery.js']}
 payload = base64.b64encode(json.dumps(files).encode()).decode()
 remote = '''import pathlib,base64,json,shutil
-root=pathlib.Path('/home/hxhshsh7gyg/vision-based-drone-landing-ml/landing_training/.vendor/tidewater/src')
+root=pathlib.Path.home()/'vision-based-drone-landing-ml/landing_training/.vendor/tidewater/src'
 backup=root.parent/'water_fix_originals_20261011'
 files=json.loads(base64.b64decode('PAYLOAD'))
 for name,data in files.items():
@@ -41,6 +41,6 @@ for p in (root/'landing').glob('*Bridge.js'):
   p.write_text(adjusted)
 print('VM shared-water fix installed; originals preserved')
 '''.replace('PAYLOAD', payload)
-cmd = ['ssh','-T','-o','BatchMode=yes','-o','StrictHostKeyChecking=yes','-o','IdentitiesOnly=yes','-o','ConnectTimeout=10','-i','C:/Users/gamee/.ssh/id_ed25519','hxhshsh7gyg@34.56.177.55','python3 -']
+cmd = ['ssh','-T','-o','BatchMode=yes','-o','StrictHostKeyChecking=yes','-o','IdentitiesOnly=yes','-o','ConnectTimeout=10','-i',os.environ.get('AERODOCK_SSH_KEY',os.path.expanduser('~/.ssh/aerodock_vm')),os.environ.get('AERODOCK_VM_HOST','user@vm.example'),'python3 -']
 subprocess.run(cmd, input=remote.encode(), check=True, timeout=30)
 print('10-second preview prepared', flush=True)

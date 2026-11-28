@@ -9,7 +9,7 @@ from pathlib import Path
 import argparse,copy,hashlib,json,sys,time
 import h5py,numpy as np,torch
 from target_learning.expert_adapter_v28 import IdentityExpert
-ROOT=Path(os.environ.get('TARGET_EXPERIMENT_ROOT',Path(__file__).resolve().parent));BASE=Path('/home/hxhshsh7gyg/vision-based-drone-landing-ml')
+ROOT=Path(os.environ.get('TARGET_EXPERIMENT_ROOT',Path(__file__).resolve().parent));BASE=Path('/workspace/vision-based-drone-landing-ml')
 OLD=BASE/'landing_training/outputs/landing_hardening_20261018T011610Z'
 
 def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
