@@ -4000,9 +4000,9 @@
    "name": "drone_BatteryScrews",
    "anchor": "drone_Body005",
    "url": "/landing/detail/battery_screws.bin",
-   "vertex_count": 8544,
-   "index_count": 8544,
-   "sha256": "d3994701f58872c7ad5e2c9a2ebb4072700a133ec636824bf046611e3f2a146b",
+   "vertex_count": 14112,
+   "index_count": 14112,
+   "sha256": "d014bdc7bfceae07ef346e9d4a673ee1c7b45f6cdaa0047b068329c5792f1bda",
    "material": {
     "name": "battery_cradle_steel",
     "rgba": [
@@ -4015,6 +4015,1141 @@
     "metalness": 0.9
    },
    "note": "battery cradle screwed to the top plate; see tools/battery_cradle.py"
+  },
+  {
+   "name": "fe_000",
+   "anchor": "drone_Body002",
+   "url": "/landing/detail/fe_000.bin",
+   "vertex_count": 1032,
+   "index_count": 6252,
+   "sha256": "e53bd5e3eee2bb2e39e5c06befa1f859ba542502eaa43b920d06e2eca10fc2dc",
+   "source": "flight_electronics",
+   "material": {
+    "name": "fe_000",
+    "rgba": [
+     0.74,
+     0.75,
+     0.77,
+     1.0
+    ],
+    "roughness": 0.35,
+    "metalness": 0.8
+   },
+   "note": "Gimbal camera in colour (flight_electronics/mechanical; operator view only)"
+  },
+  {
+   "name": "fe_001",
+   "anchor": "drone_Body004",
+   "url": "/landing/detail/fe_001.bin",
+   "vertex_count": 943,
+   "index_count": 5646,
+   "sha256": "3c780a582aa3d57e2e7b323e17f7637f681633402ccd44e2dc5e2b5346baf46d",
+   "source": "flight_electronics",
+   "material": {
+    "name": "fe_001",
+    "rgba": [
+     0.03,
+     0.05,
+     0.09,
+     1.0
+    ],
+    "roughness": 0.06,
+    "metalness": 0.5
+   },
+   "note": "Gimbal camera in colour (flight_electronics/mechanical; operator view only)"
+  },
+  {
+   "name": "fe_002",
+   "anchor": "drone_Body005",
+   "url": "/landing/detail/fe_002.bin",
+   "vertex_count": 5023,
+   "index_count": 8571,
+   "sha256": "50af0b0ee639ad7a231464bf48649cd0a9694756b3003c181b0c7caab2f45c03",
+   "source": "flight_electronics",
+   "material": {
+    "name": "fe_002",
+    "rgba": [
+     0.04,
+     0.26,
+     0.13,
+     1.0
+    ],
+    "roughness": 0.42,
+    "metalness": 0.0
+   },
+   "note": "FE-1 case and stack (flight_electronics/mechanical; operator view only)"
+  },
+  {
+   "name": "fe_003",
+   "anchor": "drone_Body005",
+   "url": "/landing/detail/fe_003.bin",
+   "vertex_count": 24,
+   "index_count": 36,
+   "sha256": "452bb9564f27ddce514e6ae0671fbe4f928b55cb502fe3468979a6523e8a5807",
+   "source": "flight_electronics",
+   "material": {
+    "name": "fe_003",
+    "rgba": [
+     0.04,
+     0.32,
+     0.18,
+     1.0
+    ],
+    "roughness": 0.5,
+    "metalness": 0.0
+   },
+   "note": "FE-1 case and stack (flight_electronics/mechanical; operator view only)"
+  },
+  {
+   "name": "fe_004",
+   "anchor": "drone_Body005",
+   "url": "/landing/detail/fe_004.bin",
+   "vertex_count": 1248,
+   "index_count": 3780,
+   "sha256": "82b8273d219f02156ea6c646e09ac42cd23b0e2d987549908fade01a725a1fc1",
+   "source": "flight_electronics",
+   "material": {
+    "name": "fe_004",
+    "rgba": [
+     0.05,
+     0.22,
+     0.14,
+     1.0
+    ],
+    "roughness": 0.55,
+    "metalness": 0.0
+   },
+   "note": "FE-1 case and stack (flight_electronics/mechanical; operator view only)"
+  },
+  {
+   "name": "fe_005",
+   "anchor": "drone_Body005",
+   "url": "/landing/detail/fe_005.bin",
+   "vertex_count": 96,
+   "index_count": 144,
+   "sha256": "dd2178932f1c6e7069a9e4087c074673037a9fb16bf5200478e22e25f68128c4",
+   "source": "flight_electronics",
+   "material": {
+    "name": "fe_005",
+    "rgba": [
+     0.05,
+     0.25,
+     0.12,
+     1.0
+    ],
+    "roughness": 0.5,
+    "metalness": 0.0
+   },
+   "note": "Power (flight_electronics/mechanical; operator view only)"
+  },
+  {
+   "name": "fe_006",
+   "anchor": "drone_Body005",
+   "url": "/landing/detail/fe_006.bin",
+   "vertex_count": 48,
+   "index_count": 72,
+   "sha256": "74772d860843c04c04c07b3c7405ef25dc6926351e7093ad3991671b807757b7",
+   "source": "flight_electronics",
+   "material": {
+    "name": "fe_006",
+    "rgba": [
+     0.06,
+     0.06,
+     0.07,
+     1.0
+    ],
+    "roughness": 0.55,
+    "metalness": 0.0
+   },
+   "note": "FE-1 case and stack (flight_electronics/mechanical; operator view only)"
+  },
+  {
+   "name": "fe_007",
+   "anchor": "drone_Body005",
+   "url": "/landing/detail/fe_007.bin",
+   "vertex_count": 84776,
+   "index_count": 269772,
+   "sha256": "46dae83ae52f41d5fa0e7eca1c80f47c220aec2bfc711aa0af655f6814004e4a",
+   "source": "flight_electronics",
+   "material": {
+    "name": "fe_007",
+    "rgba": [
+     0.07,
+     0.07,
+     0.08,
+     1.0
+    ],
+    "roughness": 0.6,
+    "metalness": 0.0
+   },
+   "note": "FE-1 case and stack (flight_electronics/mechanical; operator view only)"
+  },
+  {
+   "name": "fe_008",
+   "anchor": "drone_Body005",
+   "url": "/landing/detail/fe_008.bin",
+   "vertex_count": 24,
+   "index_count": 36,
+   "sha256": "257635e15dbea713ff9a40ab3719f6de9bb11578a0a59fe76e9959e2297c7865",
+   "source": "flight_electronics",
+   "material": {
+    "name": "fe_008",
+    "rgba": [
+     0.08,
+     0.08,
+     0.09,
+     1.0
+    ],
+    "roughness": 0.55,
+    "metalness": 0.0
+   },
+   "note": "FE-1 case and stack (flight_electronics/mechanical; operator view only)"
+  },
+  {
+   "name": "fe_009",
+   "anchor": "drone_Body005",
+   "url": "/landing/detail/fe_009.bin",
+   "vertex_count": 408,
+   "index_count": 984,
+   "sha256": "fc2b3cd1bd34aa78d2251d3db07ca993db4047336f8376f04e6f890df47b610f",
+   "source": "flight_electronics",
+   "material": {
+    "name": "fe_009",
+    "rgba": [
+     0.08,
+     0.08,
+     0.09,
+     1.0
+    ],
+    "roughness": 0.6,
+    "metalness": 0.0
+   },
+   "note": "Flight controller (flight_electronics/mechanical; operator view only)"
+  },
+  {
+   "name": "fe_010",
+   "anchor": "drone_Body005",
+   "url": "/landing/detail/fe_010.bin",
+   "vertex_count": 24,
+   "index_count": 36,
+   "sha256": "5f8929d85e88b56d0f8d27ccdbca3abe9d0fa7f9327d902e93e8839c7452eb6b",
+   "source": "flight_electronics",
+   "material": {
+    "name": "fe_010",
+    "rgba": [
+     0.08,
+     0.1,
+     0.12,
+     1.0
+    ],
+    "roughness": 0.5,
+    "metalness": 0.0
+   },
+   "note": "FE-1 case and stack (flight_electronics/mechanical; operator view only)"
+  },
+  {
+   "name": "fe_011",
+   "anchor": "drone_Body005",
+   "url": "/landing/detail/fe_011.bin",
+   "vertex_count": 768,
+   "index_count": 2256,
+   "sha256": "1d9c53b10bb0e2cbdb1ed8399bd6f98ab2a46c978251a3a6f24dfc53a0e592ff",
+   "source": "flight_electronics",
+   "material": {
+    "name": "fe_011",
+    "rgba": [
+     0.08,
+     0.32,
+     0.78,
+     1.0
+    ],
+    "roughness": 0.25,
+    "metalness": 0.0
+   },
+   "note": "Power (flight_electronics/mechanical; operator view only)"
+  },
+  {
+   "name": "fe_012",
+   "anchor": "drone_Body005",
+   "url": "/landing/detail/fe_012.bin",
+   "vertex_count": 1186,
+   "index_count": 6168,
+   "sha256": "4e613f00a9bb5534b672f1b480302d96e0865ffa41495a1cf3685e9f106c8192",
+   "source": "flight_electronics",
+   "material": {
+    "name": "fe_012",
+    "rgba": [
+     0.09,
+     0.3,
+     0.78,
+     1.0
+    ],
+    "roughness": 0.5,
+    "metalness": 0.0
+   },
+   "note": "FE-1 case and stack (flight_electronics/mechanical; operator view only)"
+  },
+  {
+   "name": "fe_013",
+   "anchor": "drone_Body005",
+   "url": "/landing/detail/fe_013.bin",
+   "vertex_count": 2464,
+   "index_count": 7380,
+   "sha256": "8f813c80bb4bff60ef81dc68ced518b3a347c846f05623b4a338dbf0b018a499",
+   "source": "flight_electronics",
+   "material": {
+    "name": "fe_013",
+    "rgba": [
+     0.1,
+     0.1,
+     0.11,
+     1.0
+    ],
+    "roughness": 0.45,
+    "metalness": 0.6
+   },
+   "note": "FE-1 case and stack (flight_electronics/mechanical; operator view only)"
+  },
+  {
+   "name": "fe_014",
+   "anchor": "drone_Body005",
+   "url": "/landing/detail/fe_014.bin",
+   "vertex_count": 420,
+   "index_count": 924,
+   "sha256": "2414cf42766301c539a4aeb6bfb70a10fe5d21382ac4bdb70c8351c62cca34a0",
+   "source": "flight_electronics",
+   "material": {
+    "name": "fe_014",
+    "rgba": [
+     0.12,
+     0.12,
+     0.13,
+     1.0
+    ],
+    "roughness": 0.55,
+    "metalness": 0.0
+   },
+   "note": "FE-1 case and stack (flight_electronics/mechanical; operator view only)"
+  },
+  {
+   "name": "fe_015",
+   "anchor": "drone_Body005",
+   "url": "/landing/detail/fe_015.bin",
+   "vertex_count": 612,
+   "index_count": 3312,
+   "sha256": "2da79be683d54bce19ed294a89825c0e3b904f2596a261091bb9ee57b8d19602",
+   "source": "flight_electronics",
+   "material": {
+    "name": "fe_015",
+    "rgba": [
+     0.12,
+     0.12,
+     0.13,
+     1.0
+    ],
+    "roughness": 0.5,
+    "metalness": 0.0
+   },
+   "note": "Flight controller (flight_electronics/mechanical; operator view only)"
+  },
+  {
+   "name": "fe_016",
+   "anchor": "drone_Body005",
+   "url": "/landing/detail/fe_016.bin",
+   "vertex_count": 316,
+   "index_count": 864,
+   "sha256": "ffbb4a19a47ee55c129362e799175e2fc23a2e068c6078a2226b198385a61c15",
+   "source": "flight_electronics",
+   "material": {
+    "name": "fe_016",
+    "rgba": [
+     0.12,
+     0.12,
+     0.13,
+     1.0
+    ],
+    "roughness": 0.4,
+    "metalness": 0.6
+   },
+   "note": "Camera interface (flight_electronics/mechanical; operator view only)"
+  },
+  {
+   "name": "fe_017",
+   "anchor": "drone_Body005",
+   "url": "/landing/detail/fe_017.bin",
+   "vertex_count": 24,
+   "index_count": 36,
+   "sha256": "1f9a24ab409da1f3d93aec8fa9ec5b81c17517df26a24c3faa90a2b25901e8ab",
+   "source": "flight_electronics",
+   "material": {
+    "name": "fe_017",
+    "rgba": [
+     0.16,
+     0.16,
+     0.17,
+     1.0
+    ],
+    "roughness": 0.55,
+    "metalness": 0.0
+   },
+   "note": "FE-1 case and stack (flight_electronics/mechanical; operator view only)"
+  },
+  {
+   "name": "fe_018",
+   "anchor": "drone_Body005",
+   "url": "/landing/detail/fe_018.bin",
+   "vertex_count": 15099,
+   "index_count": 67332,
+   "sha256": "900787f5f903db88c51dd1a77c8268a87f27ecc4695a199aa8ce6e2478fdda1b",
+   "source": "flight_electronics",
+   "material": {
+    "name": "fe_018",
+    "rgba": [
+     0.16,
+     0.16,
+     0.17,
+     1.0
+    ],
+    "roughness": 0.4,
+    "metalness": 0.8
+   },
+   "note": "FE-1 case and stack (flight_electronics/mechanical; operator view only)"
+  },
+  {
+   "name": "fe_019",
+   "anchor": "drone_Body005",
+   "url": "/landing/detail/fe_019.bin",
+   "vertex_count": 10568,
+   "index_count": 31470,
+   "sha256": "df0af8e0facd85c939f9f6d7836c61fce52863589de91b33a3e32217a6591b21",
+   "source": "flight_electronics",
+   "material": {
+    "name": "fe_019",
+    "rgba": [
+     0.2,
+     0.22,
+     0.25,
+     1.0
+    ],
+    "roughness": 0.7,
+    "metalness": 0.0
+   },
+   "note": "Flight controller (flight_electronics/mechanical; operator view only)"
+  },
+  {
+   "name": "fe_020",
+   "anchor": "drone_Body005",
+   "url": "/landing/detail/fe_020.bin",
+   "vertex_count": 24,
+   "index_count": 36,
+   "sha256": "ed9f50459370d754031ff9d89869186347531ab2b5a6880f06454368c321271d",
+   "source": "flight_electronics",
+   "material": {
+    "name": "fe_020",
+    "rgba": [
+     0.25,
+     0.85,
+     0.35,
+     1.0
+    ],
+    "roughness": 0.3,
+    "metalness": 0.0
+   },
+   "note": "FE-1 case and stack (flight_electronics/mechanical; operator view only)"
+  },
+  {
+   "name": "fe_021",
+   "anchor": "drone_Body005",
+   "url": "/landing/detail/fe_021.bin",
+   "vertex_count": 864,
+   "index_count": 4116,
+   "sha256": "44b565f8a2ab40e9aee9fc192d5abfffa51f5392d759db905ade661ef23bc200",
+   "source": "flight_electronics",
+   "material": {
+    "name": "fe_021",
+    "rgba": [
+     0.3,
+     0.31,
+     0.34,
+     1.0
+    ],
+    "roughness": 0.35,
+    "metalness": 0.85
+   },
+   "note": "Flight controller (flight_electronics/mechanical; operator view only)"
+  },
+  {
+   "name": "fe_022",
+   "anchor": "drone_Body005",
+   "url": "/landing/detail/fe_022.bin",
+   "vertex_count": 1552,
+   "index_count": 8571,
+   "sha256": "ecda09f5cc0d7d9ee82c9ef5171cbc67ec847d7b0bb272daeb24e23c25e0f8c2",
+   "source": "flight_electronics",
+   "material": {
+    "name": "fe_022",
+    "rgba": [
+     0.35,
+     0.36,
+     0.38,
+     1.0
+    ],
+    "roughness": 0.6,
+    "metalness": 0.0
+   },
+   "note": "FE-1 case and stack (flight_electronics/mechanical; operator view only)"
+  },
+  {
+   "name": "fe_023",
+   "anchor": "drone_Body005",
+   "url": "/landing/detail/fe_023.bin",
+   "vertex_count": 4321,
+   "index_count": 7242,
+   "sha256": "87c34498d0070645100849e6741bbb3b1b6b86d77c00bca5f50a71540d709f82",
+   "source": "flight_electronics",
+   "material": {
+    "name": "fe_023",
+    "rgba": [
+     0.36,
+     0.33,
+     0.22,
+     1.0
+    ],
+    "roughness": 0.8,
+    "metalness": 0.0
+   },
+   "note": "FE-1 case and stack (flight_electronics/mechanical; operator view only)"
+  },
+  {
+   "name": "fe_024",
+   "anchor": "drone_Body005",
+   "url": "/landing/detail/fe_024.bin",
+   "vertex_count": 72,
+   "index_count": 108,
+   "sha256": "0883524ba538e91f34df5e609f7a7e1da6618e0d130e48d2661eacff87069098",
+   "source": "flight_electronics",
+   "material": {
+    "name": "fe_024",
+    "rgba": [
+     0.45,
+     0.55,
+     0.75,
+     1.0
+    ],
+    "roughness": 0.8,
+    "metalness": 0.0
+   },
+   "note": "FE-1 case and stack (flight_electronics/mechanical; operator view only)"
+  },
+  {
+   "name": "fe_025",
+   "anchor": "drone_Body005",
+   "url": "/landing/detail/fe_025.bin",
+   "vertex_count": 26924,
+   "index_count": 66528,
+   "sha256": "e4b5183cfeba57005e5403ca21fdc2d8a6ce0890ded3bc5274442a9b95a8ee11",
+   "source": "flight_electronics",
+   "material": {
+    "name": "fe_025",
+    "rgba": [
+     0.502,
+     0.502,
+     0.502,
+     1.0
+    ],
+    "roughness": 0.6,
+    "metalness": 0.0
+   },
+   "note": "FE-1 case and stack (flight_electronics/mechanical; operator view only)"
+  },
+  {
+   "name": "fe_026",
+   "anchor": "drone_Body005",
+   "url": "/landing/detail/fe_026.bin",
+   "vertex_count": 8712,
+   "index_count": 25272,
+   "sha256": "e35e3c5e524fed31e2a8b6c1b75aa830c4683f9993e955a2b0fea2af9befa5ef",
+   "source": "flight_electronics",
+   "material": {
+    "name": "fe_026",
+    "rgba": [
+     0.72,
+     0.73,
+     0.75,
+     1.0
+    ],
+    "roughness": 0.35,
+    "metalness": 0.9
+   },
+   "note": "Flight controller (flight_electronics/mechanical; operator view only)"
+  },
+  {
+   "name": "fe_027",
+   "anchor": "drone_Body005",
+   "url": "/landing/detail/fe_027.bin",
+   "vertex_count": 9797,
+   "index_count": 28692,
+   "sha256": "a53f9f6ab7e45c311f8c5b1a0f446a11314e642b04ec7d9d3d2e30a53734673e",
+   "source": "flight_electronics",
+   "material": {
+    "name": "fe_027",
+    "rgba": [
+     0.78,
+     0.1,
+     0.1,
+     1.0
+    ],
+    "roughness": 0.6,
+    "metalness": 0.0
+   },
+   "note": "Flight controller (flight_electronics/mechanical; operator view only)"
+  },
+  {
+   "name": "fe_028",
+   "anchor": "drone_Body005",
+   "url": "/landing/detail/fe_028.bin",
+   "vertex_count": 2923,
+   "index_count": 9525,
+   "sha256": "52c1bdab7e4212545c82fe1ba0c07764426c18ecdc6f5fac8f0c28bcbc6f9918",
+   "source": "flight_electronics",
+   "material": {
+    "name": "fe_028",
+    "rgba": [
+     0.78,
+     0.79,
+     0.81,
+     1.0
+    ],
+    "roughness": 0.32,
+    "metalness": 0.9
+   },
+   "note": "FE-1 case and stack (flight_electronics/mechanical; operator view only)"
+  },
+  {
+   "name": "fe_029",
+   "anchor": "drone_Body005",
+   "url": "/landing/detail/fe_029.bin",
+   "vertex_count": 7128,
+   "index_count": 42240,
+   "sha256": "23c27acd8b7dec30090cf08f30e880cb4b4e19a55415111842a30057fd169bf3",
+   "source": "flight_electronics",
+   "material": {
+    "name": "fe_029",
+    "rgba": [
+     0.8,
+     0.81,
+     0.83,
+     1.0
+    ],
+    "roughness": 0.3,
+    "metalness": 0.9
+   },
+   "note": "Wiring (flight_electronics/mechanical; operator view only)"
+  },
+  {
+   "name": "fe_030",
+   "anchor": "drone_Body005",
+   "url": "/landing/detail/fe_030.bin",
+   "vertex_count": 3264,
+   "index_count": 9408,
+   "sha256": "3e36448e0ed6d7f0ad3ed16222344535cb06d57e61f357435e37329acd3805ff",
+   "source": "flight_electronics",
+   "material": {
+    "name": "fe_030",
+    "rgba": [
+     0.85,
+     0.7,
+     0.3,
+     1.0
+    ],
+    "roughness": 0.35,
+    "metalness": 0.9
+   },
+   "note": "FE-1 case and stack (flight_electronics/mechanical; operator view only)"
+  },
+  {
+   "name": "fe_031",
+   "anchor": "drone_Body005",
+   "url": "/landing/detail/fe_031.bin",
+   "vertex_count": 24,
+   "index_count": 36,
+   "sha256": "a5483fc075aa45a3102576e674e7945c8910137d441f38304f83f8c763ff749c",
+   "source": "flight_electronics",
+   "material": {
+    "name": "fe_031",
+    "rgba": [
+     0.85,
+     0.85,
+     0.85,
+     1.0
+    ],
+    "roughness": 0.55,
+    "metalness": 0.0
+   },
+   "note": "FE-1 case and stack (flight_electronics/mechanical; operator view only)"
+  },
+  {
+   "name": "fe_032",
+   "anchor": "drone_Body005",
+   "url": "/landing/detail/fe_032.bin",
+   "vertex_count": 5176,
+   "index_count": 9237,
+   "sha256": "81e48561da23069a129c0b2e36bd6327e8838bceb9f49aa1471e2d94ecc38591",
+   "source": "flight_electronics",
+   "material": {
+    "name": "fe_032",
+    "rgba": [
+     0.85,
+     0.86,
+     0.88,
+     1.0
+    ],
+    "roughness": 0.7,
+    "metalness": 0.0
+   },
+   "note": "FE-1 case and stack (flight_electronics/mechanical; operator view only)"
+  },
+  {
+   "name": "fe_033",
+   "anchor": "drone_Body005",
+   "url": "/landing/detail/fe_033.bin",
+   "vertex_count": 48,
+   "index_count": 84,
+   "sha256": "fccde1ccb32b9423837b17d998079a815570705e17412fe9e9b73cdba8ddf5ed",
+   "source": "flight_electronics",
+   "material": {
+    "name": "fe_033",
+    "rgba": [
+     0.85,
+     0.88,
+     0.92,
+     1.0
+    ],
+    "roughness": 0.15,
+    "metalness": 0.0
+   },
+   "note": "FE-1 case and stack (flight_electronics/mechanical; operator view only)"
+  },
+  {
+   "name": "fe_034",
+   "anchor": "drone_Body005",
+   "url": "/landing/detail/fe_034.bin",
+   "vertex_count": 6496,
+   "index_count": 19584,
+   "sha256": "2de87ee65240a63a4442b3e7fe20a6dcb8be4976c47d5ce6f8b248d5621cdf22",
+   "source": "flight_electronics",
+   "material": {
+    "name": "fe_034",
+    "rgba": [
+     0.86,
+     0.42,
+     0.08,
+     1.0
+    ],
+    "roughness": 0.6,
+    "metalness": 0.0
+   },
+   "note": "FE-1 case and stack (flight_electronics/mechanical; operator view only)"
+  },
+  {
+   "name": "fe_035",
+   "anchor": "drone_Body005",
+   "url": "/landing/detail/fe_035.bin",
+   "vertex_count": 336,
+   "index_count": 504,
+   "sha256": "f07476c3f4a61eb134f5bc17969704753bd94bedd7083e3d47ef4ecde13fb850",
+   "source": "flight_electronics",
+   "material": {
+    "name": "fe_035",
+    "rgba": [
+     0.86,
+     0.69,
+     0.34,
+     1.0
+    ],
+    "roughness": 0.3,
+    "metalness": 1.0
+   },
+   "note": "Power (flight_electronics/mechanical; operator view only)"
+  },
+  {
+   "name": "fe_036",
+   "anchor": "drone_Body005",
+   "url": "/landing/detail/fe_036.bin",
+   "vertex_count": 3748,
+   "index_count": 8892,
+   "sha256": "fd3987175e0b500541f344d6f6ac7d22f70712066020d3c82a6f52dc02fb133b",
+   "source": "flight_electronics",
+   "material": {
+    "name": "fe_036",
+    "rgba": [
+     0.92,
+     0.92,
+     0.92,
+     1.0
+    ],
+    "roughness": 0.5,
+    "metalness": 0.0
+   },
+   "note": "FE-1 case and stack (flight_electronics/mechanical; operator view only)"
+  },
+  {
+   "name": "fe_037",
+   "anchor": "drone_Body005",
+   "url": "/landing/detail/fe_037.bin",
+   "vertex_count": 11136,
+   "index_count": 23640,
+   "sha256": "932fcef03b763053cc3367bfaa3533ac8984e8b96e34749e6777b19ff0bd2dd1",
+   "source": "flight_electronics",
+   "material": {
+    "name": "fe_037",
+    "rgba": [
+     0.93,
+     0.74,
+     0.32,
+     1.0
+    ],
+    "roughness": 0.25,
+    "metalness": 1.0
+   },
+   "note": "FE-1 case and stack (flight_electronics/mechanical; operator view only)"
+  },
+  {
+   "name": "fe_038",
+   "anchor": "drone_Body005",
+   "url": "/landing/detail/fe_038.bin",
+   "vertex_count": 8832,
+   "index_count": 15972,
+   "sha256": "8e471656ef0d0915d74997bb740606dc6a697da609854ff3a08883d7ba1a3917",
+   "source": "flight_electronics",
+   "material": {
+    "name": "fe_038",
+    "rgba": [
+     0.93,
+     0.93,
+     0.94,
+     1.0
+    ],
+    "roughness": 0.7,
+    "metalness": 0.0
+   },
+   "note": "FE-1 case and stack (flight_electronics/mechanical; operator view only)"
+  },
+  {
+   "name": "fe_039",
+   "anchor": "drone_Body005",
+   "url": "/landing/detail/fe_039.bin",
+   "vertex_count": 144,
+   "index_count": 216,
+   "sha256": "c3f8dbbb6911640573f01b216b4732db62ab51efff2026557239b273693ad6ac",
+   "source": "flight_electronics",
+   "material": {
+    "name": "fe_039",
+    "rgba": [
+     0.95,
+     0.85,
+     0.25,
+     1.0
+    ],
+    "roughness": 0.9,
+    "metalness": 0.0
+   },
+   "note": "Flight controller (flight_electronics/mechanical; operator view only)"
+  },
+  {
+   "name": "fe_040",
+   "anchor": "drone_Body005",
+   "url": "/landing/detail/fe_040.bin",
+   "vertex_count": 2604,
+   "index_count": 7152,
+   "sha256": "9f93f2a1d48c30d8123742eff6c9f27d91d88c4f3f58603b15e50f592ee6a0e3",
+   "source": "flight_electronics",
+   "material": {
+    "name": "fe_040",
+    "rgba": [
+     0.97,
+     0.76,
+     0.12,
+     1.0
+    ],
+    "roughness": 0.55,
+    "metalness": 0.0
+   },
+   "note": "FE-1 case and stack (flight_electronics/mechanical; operator view only)"
+  },
+  {
+   "name": "fe_041",
+   "anchor": "drone_Body005",
+   "url": "/landing/detail/fe_041.bin",
+   "vertex_count": 24,
+   "index_count": 36,
+   "sha256": "2234701ebbf264d8cd795bc54ee4e6fb3f8a6f470fff186d24c4ae955826c0de",
+   "source": "flight_electronics",
+   "material": {
+    "name": "fe_041",
+    "rgba": [
+     0.98,
+     0.62,
+     0.15,
+     1.0
+    ],
+    "roughness": 0.3,
+    "metalness": 0.0
+   },
+   "note": "FE-1 case and stack (flight_electronics/mechanical; operator view only)"
+  },
+  {
+   "name": "fe_042",
+   "anchor": "drone_CombinedShell",
+   "url": "/landing/detail/fe_042.bin",
+   "vertex_count": 2203,
+   "index_count": 11460,
+   "sha256": "23586a15d0a3ebc88a47620eb8c110ba7e68f47974c14c487e762160a3db1ad9",
+   "source": "flight_electronics",
+   "material": {
+    "name": "fe_042",
+    "rgba": [
+     0.06,
+     0.06,
+     0.07,
+     1.0
+    ],
+    "roughness": 0.5,
+    "metalness": 0.2
+   },
+   "note": "Gimbal camera in colour (flight_electronics/mechanical; operator view only)"
+  },
+  {
+   "name": "fe_043",
+   "anchor": "drone_CombinedShell",
+   "url": "/landing/detail/fe_043.bin",
+   "vertex_count": 6094,
+   "index_count": 30906,
+   "sha256": "a7962e39c45b63c084121d8e8ad5f8315aeeaca73532037ddd5e7aaebc0945e9",
+   "source": "flight_electronics",
+   "material": {
+    "name": "fe_043",
+    "rgba": [
+     0.17,
+     0.18,
+     0.2,
+     1.0
+    ],
+    "roughness": 0.45,
+    "metalness": 0.3
+   },
+   "note": "Gimbal camera in colour (flight_electronics/mechanical; operator view only)"
+  },
+  {
+   "name": "fe_044",
+   "anchor": "drone_LinkGroup006__Compound001",
+   "url": "/landing/detail/fe_044.bin",
+   "vertex_count": 2470,
+   "index_count": 14796,
+   "sha256": "fb3dc8cbfab26a611aa21857154963c9a47c65d431bc51ad21d995d924b3a868",
+   "source": "flight_electronics",
+   "material": {
+    "name": "fe_044",
+    "rgba": [
+     0.07,
+     0.07,
+     0.08,
+     1.0
+    ],
+    "roughness": 0.5,
+    "metalness": 0.2
+   },
+   "note": "Gimbal camera in colour (flight_electronics/mechanical; operator view only)"
+  },
+  {
+   "name": "fe_045",
+   "anchor": "drone_LinkGroup006__Compound001",
+   "url": "/landing/detail/fe_045.bin",
+   "vertex_count": 771,
+   "index_count": 4938,
+   "sha256": "13add01c970be8183e47cbb8978e3e081ae418c9124b62a06a8a2b6d2babf7c6",
+   "source": "flight_electronics",
+   "material": {
+    "name": "fe_045",
+    "rgba": [
+     0.1,
+     0.1,
+     0.11,
+     1.0
+    ],
+    "roughness": 0.5,
+    "metalness": 0.3
+   },
+   "note": "Gimbal camera in colour (flight_electronics/mechanical; operator view only)"
+  },
+  {
+   "name": "fe_046",
+   "anchor": "drone_LinkGroup006__Compound001",
+   "url": "/landing/detail/fe_046.bin",
+   "vertex_count": 10666,
+   "index_count": 64308,
+   "sha256": "671e14b650ef43582aa788bebc387c8db76a95247349c875bc72a126fc50764f",
+   "source": "flight_electronics",
+   "material": {
+    "name": "fe_046",
+    "rgba": [
+     0.16,
+     0.33,
+     0.62,
+     1.0
+    ],
+    "roughness": 0.35,
+    "metalness": 0.6
+   },
+   "note": "Gimbal camera in colour (flight_electronics/mechanical; operator view only)"
+  },
+  {
+   "name": "fe_047",
+   "anchor": "drone_LinkGroup006__Compound001",
+   "url": "/landing/detail/fe_047.bin",
+   "vertex_count": 2455,
+   "index_count": 14676,
+   "sha256": "71131a08ecbf450254dacb5f075ed3c0939ecbd8279753143c14bd1ad5316818",
+   "source": "flight_electronics",
+   "material": {
+    "name": "fe_047",
+    "rgba": [
+     0.95,
+     0.45,
+     0.1,
+     1.0
+    ],
+    "roughness": 0.7,
+    "metalness": 0.0
+   },
+   "note": "Gimbal camera in colour (flight_electronics/mechanical; operator view only)"
+  },
+  {
+   "name": "fe_048",
+   "anchor": "drone_Shell003",
+   "url": "/landing/detail/fe_048.bin",
+   "vertex_count": 6402,
+   "index_count": 34932,
+   "sha256": "d50beb824c20e0bb155d49c8dbf8391e57208650d7f87a25e4d36b65efeb02c3",
+   "source": "flight_electronics",
+   "material": {
+    "name": "fe_048",
+    "rgba": [
+     0.7,
+     0.71,
+     0.73,
+     1.0
+    ],
+    "roughness": 0.4,
+    "metalness": 0.1
+   },
+   "note": "Gimbal camera in colour (flight_electronics/mechanical; operator view only)"
+  },
+  {
+   "name": "fe_049",
+   "anchor": "drone_Solid051",
+   "url": "/landing/detail/fe_049.bin",
+   "vertex_count": 7268,
+   "index_count": 48963,
+   "sha256": "f51909a54bb85ee8a4a8a6e664b3e10d9d063368218cb4b9dcb72e1f67869658",
+   "source": "flight_electronics",
+   "material": {
+    "name": "fe_049",
+    "rgba": [
+     0.06,
+     0.06,
+     0.07,
+     1.0
+    ],
+    "roughness": 0.6399999856948853,
+    "metalness": 0.0
+   },
+   "note": "Smooth propeller (flight_electronics/mechanical; operator view only)"
+  },
+  {
+   "name": "fe_050",
+   "anchor": "drone_Solid052",
+   "url": "/landing/detail/fe_050.bin",
+   "vertex_count": 7265,
+   "index_count": 48948,
+   "sha256": "e4c8814390f5358612684fe977786c77ff1d3cc5d02860bd33a9f1b9bb12f3f1",
+   "source": "flight_electronics",
+   "material": {
+    "name": "fe_050",
+    "rgba": [
+     0.06,
+     0.06,
+     0.07,
+     1.0
+    ],
+    "roughness": 0.6399999856948853,
+    "metalness": 0.0
+   },
+   "note": "Smooth propeller (flight_electronics/mechanical; operator view only)"
+  },
+  {
+   "name": "fe_051",
+   "anchor": "drone_Solid053",
+   "url": "/landing/detail/fe_051.bin",
+   "vertex_count": 7272,
+   "index_count": 48996,
+   "sha256": "0526e4aa191aa9c377f11ccdf540b8845f0f5fa4bf0e410b30efdfd8d0d41212",
+   "source": "flight_electronics",
+   "material": {
+    "name": "fe_051",
+    "rgba": [
+     0.06,
+     0.06,
+     0.07,
+     1.0
+    ],
+    "roughness": 0.6399999856948853,
+    "metalness": 0.0
+   },
+   "note": "Smooth propeller (flight_electronics/mechanical; operator view only)"
+  },
+  {
+   "name": "fe_052",
+   "anchor": "drone_Solid054",
+   "url": "/landing/detail/fe_052.bin",
+   "vertex_count": 7273,
+   "index_count": 48975,
+   "sha256": "9c2daf9cfc895f53abb30b63a6cd92444a66311406e79cdd9da4c295249d5cd9",
+   "source": "flight_electronics",
+   "material": {
+    "name": "fe_052",
+    "rgba": [
+     0.06,
+     0.06,
+     0.07,
+     1.0
+    ],
+    "roughness": 0.6399999856948853,
+    "metalness": 0.0
+   },
+   "note": "Smooth propeller (flight_electronics/mechanical; operator view only)"
   }
- ]
+ ],
+ "operator_hidden": {
+  "prefixes": [
+   "drone_LinkGroup015",
+   "drone_xiao_esp32s3_v3_with_pins",
+   "drone_LinkGroup005__Link069",
+   "drone_LinkGroup005__Link070",
+   "drone_LinkGroup005__Solid037",
+   "drone_LinkGroup005__Solid038",
+   "drone_LinkGroup005__Solid039",
+   "drone_LinkGroup005__Solid041",
+   "drone_Body002",
+   "drone_Body004",
+   "drone_CombinedShell",
+   "drone_LinkGroup006__Compound001",
+   "drone_Shell003",
+   "drone_Solid051",
+   "drone_Solid052",
+   "drone_Solid053",
+   "drone_Solid054"
+  ],
+  "note": "Operator view only; the drone camera keeps the trained scene. Hidden: the Khadas Edge2 and the old XIAO ESP32S3 + SX1262 (replaced by the FE-1 carrier and the Orange Pi 5), the Intel-camera bracket (removed for the case), the grey gimbal meshes (shown as coloured pieces) and the faceted propellers (shown as smooth blades fitted to them)."
+ }
 }

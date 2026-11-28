@@ -1,0 +1,128 @@
+{
+  "frame_mass_g_petg": 66.7,
+  "lid_mass_g_petg": 17.4,
+  "clamp_halves_mass_g_petg": 15.3,
+  "frame_outer_mm": [
+    106.0,
+    68.0,
+    45.8
+  ],
+  "clamp_bolts_frame_mm": [
+    [
+      11.0,
+      12.0
+    ],
+    [
+      29.0,
+      12.0
+    ],
+    [
+      11.0,
+      50.0
+    ],
+    [
+      29.0,
+      50.0
+    ],
+    [
+      71.0,
+      12.0
+    ],
+    [
+      89.0,
+      12.0
+    ],
+    [
+      71.0,
+      50.0
+    ],
+    [
+      89.0,
+      50.0
+    ]
+  ],
+  "frame_to_drone": {
+    "rotation": [
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        -1
+      ]
+    ],
+    "translation": [
+      -143.0,
+      50.0,
+      95.25
+    ]
+  },
+  "orange_pi_underside_z": 10.0,
+  "carrier_underside_z": 29.2,
+  "wall_top_z": 43.8,
+  "hardware": [
+    "8x M3x18 socket head screw + 8x M3 nut (4 rail clamps of 2 printed halves; remove the Intel-camera bracket first)",
+    "4x M2.5 heat-set insert, OD 3.5-4 mm, 4 mm long (in the Orange Pi bosses)",
+    "4x M2.5 male-female hex standoff, 18 mm body, 6 mm thread (clamps the Orange Pi, carries the carrier)",
+    "4x M2.5 male-female hex standoff, 10 mm body, 6 mm thread (on the carrier, carry the lid)",
+    "4x M2.5x6 button head screw (lid)",
+    "Aluminium heatsink 35 x 35 x 10 mm with 0.5 mm thermal pad (RK3588S and RAM)",
+    "26-way ribbon cable, about 70 mm, with two 2x13 IDC sockets, pin 1 to pin 1",
+    "SMA bulkhead (6.6 mm hole) with 100 mm U.FL pigtail for the LoRa antenna"
+  ],
+  "fit": {
+    "opi Ethernet RJ45": 0.0,
+    "opi USB 2.0 x2": 0.0,
+    "opi USB 3.0": 0.0,
+    "opi USB-C power": 0.0,
+    "opi USB-C 3.0 / DP": 0.0,
+    "opi HDMI": 0.0,
+    "opi Audio jack": 0.0,
+    "opi microSD": 0.0,
+    "opi Power key": 0.0,
+    "carrier J5 (TELEM2 JST-GH)": 0.0,
+    "carrier J4 (GCU JST-GH)": 0.0,
+    "carrier J3 (camera XT30)": 0.0,
+    "carrier J1 (battery XT30)": 0.0,
+    "opi board": 0.0,
+    "carrier board": 0.0,
+    "parts touching frame or lid": {},
+    "cables touching parts": {},
+    "gap_opi_top_to_carrier_mm": 2.2,
+    "gap_heatsink_to_carrier_mm": 6.5,
+    "gap_carrier_parts_to_lid_mm": 3.0,
+    "gap_ribbon_to_lid_mm": 1.55
+  },
+  "drone": {
+    "min_distance_mm": {
+      "GB70-M3-38": 6.88,
+      "GB70-M3-003": 7.96,
+      "ZSLM-M3-FALAN": 6.96,
+      "ZSLM-M3-FALAN001": 5.92,
+      "GB70-M3-001": 6.87,
+      "GB70-M3-002": 7.88,
+      "ZSLM-M3-FALAN002": 5.94,
+      "ZSLM-M3-FALAN003": 6.97,
+      "HUAN-GUIJIAO": 2.8
+    },
+    "antenna_and_cables_min_distance_mm": {
+      "drone_Body002#all": 5.8,
+      "drone_CombinedShell#rest": 48.1
+    },
+    "not_checked": {
+      "Khadas Edge2": "removed (no longer carried)",
+      "Intel-camera bracket": "removed (unused)",
+      "CARBON-FIBER-TUBE300": "payload rail, held by the clamps",
+      "CARBON-FIBER-TUBE301": "payload rail, held by the clamps"
+    },
+    "drone_model": "tidewater-game/app/public/landing (game drone, detailed meshes)"
+  }
+}

@@ -1,0 +1,4605 @@
+{
+ "units": "mm",
+ "up": "+z",
+ "frame_to_drone": {
+  "rotation": [
+   [
+    0,
+    1,
+    0
+   ],
+   [
+    1,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    -1
+   ]
+  ],
+  "translation": [
+   -143.0,
+   50.0,
+   95.25
+  ]
+ },
+ "groups": [
+  "Case",
+  "Orange Pi 5",
+  "Cooling",
+  "Carrier",
+  "Hardware",
+  "Cables",
+  "Flight controller",
+  "Power",
+  "Camera interface",
+  "Wiring",
+  "Drone"
+ ],
+ "parts": [
+  {
+   "id": "case-frame",
+   "label": "Frame",
+   "group": "Case",
+   "explode": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "PETG, print base down",
+   "file": "stack.glb",
+   "triangles": 13312,
+   "bbox_mm": [
+    [
+     -3.0,
+     -3.0,
+     0.0
+    ],
+    [
+     103.0,
+     65.0,
+     43.8
+    ]
+   ],
+   "size_mm": [
+    106.0,
+    68.0,
+    43.8
+   ]
+  },
+  {
+   "id": "case-lid",
+   "label": "Lid",
+   "group": "Case",
+   "explode": [
+    0.0,
+    0.0,
+    112.0
+   ],
+   "note": "PETG, print plate down",
+   "file": "stack.glb",
+   "triangles": 7698,
+   "bbox_mm": [
+    [
+     -3.0,
+     -3.0,
+     36.1
+    ],
+    [
+     103.0,
+     65.0,
+     45.8
+    ]
+   ],
+   "size_mm": [
+    106.0,
+    68.0,
+    9.7
+   ]
+  },
+  {
+   "id": "clamp-1-upper",
+   "label": "Rail clamp 1 (upper half)",
+   "group": "Case",
+   "explode": [
+    0.0,
+    0.0,
+    -18.0
+   ],
+   "note": "",
+   "file": "stack.glb",
+   "triangles": 816,
+   "bbox_mm": [
+    [
+     7.0,
+     6.0,
+     -6.5
+    ],
+    [
+     33.0,
+     18.0,
+     0.0
+    ]
+   ],
+   "size_mm": [
+    26.0,
+    12.0,
+    6.5
+   ]
+  },
+  {
+   "id": "clamp-1-lower",
+   "label": "Rail clamp 1 (lower half)",
+   "group": "Case",
+   "explode": [
+    0.0,
+    0.0,
+    -40.0
+   ],
+   "note": "",
+   "file": "stack.glb",
+   "triangles": 816,
+   "bbox_mm": [
+    [
+     7.0,
+     6.0,
+     -13.5
+    ],
+    [
+     33.0,
+     18.0,
+     -7.0
+    ]
+   ],
+   "size_mm": [
+    26.0,
+    12.0,
+    6.5
+   ]
+  },
+  {
+   "id": "clamp-2-upper",
+   "label": "Rail clamp 2 (upper half)",
+   "group": "Case",
+   "explode": [
+    0.0,
+    0.0,
+    -18.0
+   ],
+   "note": "",
+   "file": "stack.glb",
+   "triangles": 816,
+   "bbox_mm": [
+    [
+     7.0,
+     44.0,
+     -6.5
+    ],
+    [
+     33.0,
+     56.0,
+     0.0
+    ]
+   ],
+   "size_mm": [
+    26.0,
+    12.0,
+    6.5
+   ]
+  },
+  {
+   "id": "clamp-2-lower",
+   "label": "Rail clamp 2 (lower half)",
+   "group": "Case",
+   "explode": [
+    0.0,
+    0.0,
+    -40.0
+   ],
+   "note": "",
+   "file": "stack.glb",
+   "triangles": 816,
+   "bbox_mm": [
+    [
+     7.0,
+     44.0,
+     -13.5
+    ],
+    [
+     33.0,
+     56.0,
+     -7.0
+    ]
+   ],
+   "size_mm": [
+    26.0,
+    12.0,
+    6.5
+   ]
+  },
+  {
+   "id": "clamp-3-upper",
+   "label": "Rail clamp 3 (upper half)",
+   "group": "Case",
+   "explode": [
+    0.0,
+    0.0,
+    -18.0
+   ],
+   "note": "",
+   "file": "stack.glb",
+   "triangles": 816,
+   "bbox_mm": [
+    [
+     67.0,
+     6.0,
+     -6.5
+    ],
+    [
+     93.0,
+     18.0,
+     0.0
+    ]
+   ],
+   "size_mm": [
+    26.0,
+    12.0,
+    6.5
+   ]
+  },
+  {
+   "id": "clamp-3-lower",
+   "label": "Rail clamp 3 (lower half)",
+   "group": "Case",
+   "explode": [
+    0.0,
+    0.0,
+    -40.0
+   ],
+   "note": "",
+   "file": "stack.glb",
+   "triangles": 816,
+   "bbox_mm": [
+    [
+     67.0,
+     6.0,
+     -13.5
+    ],
+    [
+     93.0,
+     18.0,
+     -7.0
+    ]
+   ],
+   "size_mm": [
+    26.0,
+    12.0,
+    6.5
+   ]
+  },
+  {
+   "id": "clamp-4-upper",
+   "label": "Rail clamp 4 (upper half)",
+   "group": "Case",
+   "explode": [
+    0.0,
+    0.0,
+    -18.0
+   ],
+   "note": "",
+   "file": "stack.glb",
+   "triangles": 816,
+   "bbox_mm": [
+    [
+     67.0,
+     44.0,
+     -6.5
+    ],
+    [
+     93.0,
+     56.0,
+     0.0
+    ]
+   ],
+   "size_mm": [
+    26.0,
+    12.0,
+    6.5
+   ]
+  },
+  {
+   "id": "clamp-4-lower",
+   "label": "Rail clamp 4 (lower half)",
+   "group": "Case",
+   "explode": [
+    0.0,
+    0.0,
+    -40.0
+   ],
+   "note": "",
+   "file": "stack.glb",
+   "triangles": 816,
+   "bbox_mm": [
+    [
+     67.0,
+     44.0,
+     -13.5
+    ],
+    [
+     93.0,
+     56.0,
+     -7.0
+    ]
+   ],
+   "size_mm": [
+    26.0,
+    12.0,
+    6.5
+   ]
+  },
+  {
+   "id": "hw-m3-screws",
+   "label": "M3 x 18 clamp screws",
+   "group": "Case",
+   "explode": [
+    0.0,
+    0.0,
+    -62.0
+   ],
+   "note": "",
+   "file": "stack.glb",
+   "triangles": 3232,
+   "bbox_mm": [
+    [
+     8.26,
+     9.25,
+     -16.5
+    ],
+    [
+     91.75,
+     52.75,
+     4.5
+    ]
+   ],
+   "size_mm": [
+    83.5,
+    43.5,
+    21.0
+   ]
+  },
+  {
+   "id": "hw-standoffs-18",
+   "label": "Standoffs M2.5 x 18",
+   "group": "Hardware",
+   "explode": [
+    0.0,
+    0.0,
+    65.0
+   ],
+   "note": "",
+   "file": "stack.glb",
+   "triangles": 896,
+   "bbox_mm": [
+    [
+     0.11,
+     0.5,
+     5.2
+    ],
+    [
+     99.89,
+     61.5,
+     29.2
+    ]
+   ],
+   "size_mm": [
+    99.8,
+    61.0,
+    24.0
+   ]
+  },
+  {
+   "id": "hw-standoffs-10",
+   "label": "Standoffs M2.5 x 10",
+   "group": "Hardware",
+   "explode": [
+    0.0,
+    0.0,
+    100.0
+   ],
+   "note": "",
+   "file": "stack.glb",
+   "triangles": 896,
+   "bbox_mm": [
+    [
+     0.11,
+     0.5,
+     24.8
+    ],
+    [
+     99.89,
+     61.5,
+     40.8
+    ]
+   ],
+   "size_mm": [
+    99.8,
+    61.0,
+    16.0
+   ]
+  },
+  {
+   "id": "hw-lid-screws",
+   "label": "M2.5 x 6 lid screws",
+   "group": "Hardware",
+   "explode": [
+    0.0,
+    0.0,
+    128.0
+   ],
+   "note": "",
+   "file": "stack.glb",
+   "triangles": 6920,
+   "bbox_mm": [
+    [
+     0.65,
+     0.65,
+     38.3
+    ],
+    [
+     99.35,
+     61.35,
+     45.7
+    ]
+   ],
+   "size_mm": [
+    98.7,
+    60.7,
+    7.4
+   ]
+  },
+  {
+   "id": "opi-orange-pi-5-pcb",
+   "label": "Orange Pi 5 PCB",
+   "group": "Orange Pi 5",
+   "explode": [
+    0.0,
+    0.0,
+    45.0
+   ],
+   "note": "",
+   "file": "stack.glb",
+   "triangles": 1260,
+   "bbox_mm": [
+    [
+     -0.0,
+     0.1,
+     10.0
+    ],
+    [
+     100.0,
+     61.9,
+     11.2
+    ]
+   ],
+   "size_mm": [
+    100.0,
+    61.8,
+    1.2
+   ]
+  },
+  {
+   "id": "opi-ethernet-rj45",
+   "label": "Ethernet RJ45",
+   "group": "Orange Pi 5",
+   "explode": [
+    0.0,
+    0.0,
+    45.0
+   ],
+   "note": "",
+   "file": "stack.glb",
+   "triangles": 280,
+   "bbox_mm": [
+    [
+     -2.05,
+     26.4,
+     9.7
+    ],
+    [
+     19.0,
+     42.4,
+     25.0
+    ]
+   ],
+   "size_mm": [
+    21.0,
+    16.0,
+    15.3
+   ]
+  },
+  {
+   "id": "opi-usb-2-0-x2",
+   "label": "USB 2.0 x2",
+   "group": "Orange Pi 5",
+   "explode": [
+    0.0,
+    0.0,
+    45.0
+   ],
+   "note": "",
+   "file": "stack.glb",
+   "triangles": 240,
+   "bbox_mm": [
+    [
+     -2.0,
+     8.4,
+     11.2
+    ],
+    [
+     15.5,
+     21.4,
+     27.0
+    ]
+   ],
+   "size_mm": [
+    17.5,
+    13.0,
+    15.8
+   ]
+  },
+  {
+   "id": "opi-usb-3-0",
+   "label": "USB 3.0",
+   "group": "Orange Pi 5",
+   "explode": [
+    0.0,
+    0.0,
+    45.0
+   ],
+   "note": "",
+   "file": "stack.glb",
+   "triangles": 116,
+   "bbox_mm": [
+    [
+     -2.0,
+     47.9,
+     11.2
+    ],
+    [
+     12.0,
+     53.9,
+     25.0
+    ]
+   ],
+   "size_mm": [
+    14.0,
+    6.0,
+    13.8
+   ]
+  },
+  {
+   "id": "opi-usb-c-power",
+   "label": "USB-C power",
+   "group": "Orange Pi 5",
+   "explode": [
+    0.0,
+    0.0,
+    45.0
+   ],
+   "note": "",
+   "file": "stack.glb",
+   "triangles": 940,
+   "bbox_mm": [
+    [
+     84.03,
+     55.1,
+     11.2
+    ],
+    [
+     92.97,
+     63.1,
+     14.46
+    ]
+   ],
+   "size_mm": [
+    8.9,
+    8.0,
+    3.3
+   ]
+  },
+  {
+   "id": "opi-usb-c-3-0-dp",
+   "label": "USB-C 3.0 / DP",
+   "group": "Orange Pi 5",
+   "explode": [
+    0.0,
+    0.0,
+    45.0
+   ],
+   "note": "",
+   "file": "stack.glb",
+   "triangles": 940,
+   "bbox_mm": [
+    [
+     40.53,
+     55.1,
+     11.2
+    ],
+    [
+     49.47,
+     63.1,
+     14.46
+    ]
+   ],
+   "size_mm": [
+    8.9,
+    8.0,
+    3.3
+   ]
+  },
+  {
+   "id": "opi-hdmi",
+   "label": "HDMI",
+   "group": "Orange Pi 5",
+   "explode": [
+    0.0,
+    0.0,
+    45.0
+   ],
+   "note": "",
+   "file": "stack.glb",
+   "triangles": 328,
+   "bbox_mm": [
+    [
+     54.8,
+     52.9,
+     9.8
+    ],
+    [
+     70.2,
+     64.9,
+     17.12
+    ]
+   ],
+   "size_mm": [
+    15.4,
+    12.0,
+    7.3
+   ]
+  },
+  {
+   "id": "opi-audio-jack",
+   "label": "Audio jack",
+   "group": "Orange Pi 5",
+   "explode": [
+    0.0,
+    0.0,
+    45.0
+   ],
+   "note": "",
+   "file": "stack.glb",
+   "triangles": 864,
+   "bbox_mm": [
+    [
+     75.0,
+     49.7,
+     11.2
+    ],
+    [
+     81.3,
+     64.2,
+     16.4
+    ]
+   ],
+   "size_mm": [
+    6.3,
+    14.5,
+    5.2
+   ]
+  },
+  {
+   "id": "opi-microsd",
+   "label": "microSD",
+   "group": "Orange Pi 5",
+   "explode": [
+    0.0,
+    0.0,
+    45.0
+   ],
+   "note": "",
+   "file": "stack.glb",
+   "triangles": 156,
+   "bbox_mm": [
+    [
+     85.0,
+     7.6,
+     11.2
+    ],
+    [
+     102.4,
+     22.6,
+     13.2
+    ]
+   ],
+   "size_mm": [
+    17.4,
+    15.0,
+    2.0
+   ]
+  },
+  {
+   "id": "opi-m-2-m-key",
+   "label": "M.2 M-key",
+   "group": "Orange Pi 5",
+   "explode": [
+    0.0,
+    0.0,
+    45.0
+   ],
+   "note": "",
+   "file": "stack.glb",
+   "triangles": 60,
+   "bbox_mm": [
+    [
+     18.5,
+     40.1,
+     6.8
+    ],
+    [
+     40.5,
+     48.1,
+     10.0
+    ]
+   ],
+   "size_mm": [
+    22.0,
+    8.0,
+    3.2
+   ]
+  },
+  {
+   "id": "opi-26-pin-header",
+   "label": "26-pin header",
+   "group": "Orange Pi 5",
+   "explode": [
+    0.0,
+    0.0,
+    45.0
+   ],
+   "note": "",
+   "file": "stack.glb",
+   "triangles": 340,
+   "bbox_mm": [
+    [
+     56.99,
+     0.56,
+     8.4
+    ],
+    [
+     90.01,
+     5.64,
+     19.7
+    ]
+   ],
+   "size_mm": [
+    33.0,
+    5.1,
+    11.3
+   ]
+  },
+  {
+   "id": "opi-debug-uart",
+   "label": "Debug UART",
+   "group": "Orange Pi 5",
+   "explode": [
+    0.0,
+    0.0,
+    45.0
+   ],
+   "note": "",
+   "file": "stack.glb",
+   "triangles": 64,
+   "bbox_mm": [
+    [
+     44.34,
+     0.58,
+     8.4
+    ],
+    [
+     51.96,
+     3.12,
+     19.7
+    ]
+   ],
+   "size_mm": [
+    7.6,
+    2.5,
+    11.3
+   ]
+  },
+  {
+   "id": "opi-chips-and-parts",
+   "label": "Chips and parts",
+   "group": "Orange Pi 5",
+   "explode": [
+    0.0,
+    0.0,
+    45.0
+   ],
+   "note": "",
+   "file": "stack.glb",
+   "triangles": 368,
+   "bbox_mm": [
+    [
+     7.0,
+     11.4,
+     7.8
+    ],
+    [
+     99.0,
+     61.9,
+     15.7
+    ]
+   ],
+   "size_mm": [
+    92.0,
+    50.5,
+    7.9
+   ]
+  },
+  {
+   "id": "cooling-heatsink",
+   "label": "Heatsink 35 x 35 x 10 mm",
+   "group": "Cooling",
+   "explode": [
+    0.0,
+    0.0,
+    45.0
+   ],
+   "note": "",
+   "file": "stack.glb",
+   "triangles": 2460,
+   "bbox_mm": [
+    [
+     33.2,
+     14.4,
+     12.7
+    ],
+    [
+     68.2,
+     49.4,
+     22.7
+    ]
+   ],
+   "size_mm": [
+    35.0,
+    35.0,
+    10.0
+   ]
+  },
+  {
+   "id": "cooling-pad",
+   "label": "Thermal pad",
+   "group": "Cooling",
+   "explode": [
+    0.0,
+    0.0,
+    45.0
+   ],
+   "note": "",
+   "file": "stack.glb",
+   "triangles": 36,
+   "bbox_mm": [
+    [
+     46.0,
+     14.4,
+     12.2
+    ],
+    [
+     68.2,
+     40.4,
+     12.7
+    ]
+   ],
+   "size_mm": [
+    22.2,
+    26.0,
+    0.5
+   ]
+  },
+  {
+   "id": "carrier-pcb",
+   "label": "FE-1 carrier PCB",
+   "group": "Carrier",
+   "explode": [
+    0.0,
+    0.0,
+    80.0
+   ],
+   "note": "100 x 62 mm, 2 layers, KiCad export",
+   "file": "stack.glb",
+   "triangles": 86960,
+   "bbox_mm": [
+    [
+     -0.0,
+     0.0,
+     29.11
+    ],
+    [
+     100.0,
+     62.0,
+     30.85
+    ]
+   ],
+   "size_mm": [
+    100.0,
+    62.0,
+    1.7
+   ]
+  },
+  {
+   "id": "carrier-r9",
+   "label": "R9",
+   "group": "Carrier",
+   "explode": [
+    0.0,
+    0.0,
+    80.0
+   ],
+   "note": "",
+   "file": "stack.glb",
+   "triangles": 244,
+   "bbox_mm": [
+    [
+     64.1,
+     38.7,
+     30.79
+    ],
+    [
+     64.9,
+     40.3,
+     31.24
+    ]
+   ],
+   "size_mm": [
+    0.8,
+    1.6,
+    0.4
+   ]
+  },
+  {
+   "id": "carrier-d3",
+   "label": "D3",
+   "group": "Carrier",
+   "explode": [
+    0.0,
+    0.0,
+    80.0
+   ],
+   "note": "",
+   "file": "stack.glb",
+   "triangles": 212,
+   "bbox_mm": [
+    [
+     45.0,
+     43.55,
+     30.79
+    ],
+    [
+     53.0,
+     49.45,
+     33.1
+    ]
+   ],
+   "size_mm": [
+    8.0,
+    5.9,
+    2.3
+   ]
+  },
+  {
+   "id": "carrier-r6",
+   "label": "R6",
+   "group": "Carrier",
+   "explode": [
+    0.0,
+    0.0,
+    80.0
+   ],
+   "note": "",
+   "file": "stack.glb",
+   "triangles": 244,
+   "bbox_mm": [
+    [
+     39.3,
+     44.6,
+     30.79
+    ],
+    [
+     40.9,
+     45.4,
+     31.24
+    ]
+   ],
+   "size_mm": [
+    1.6,
+    0.8,
+    0.4
+   ]
+  },
+  {
+   "id": "carrier-c2",
+   "label": "C2",
+   "group": "Carrier",
+   "explode": [
+    0.0,
+    0.0,
+    80.0
+   ],
+   "note": "",
+   "file": "stack.glb",
+   "triangles": 284,
+   "bbox_mm": [
+    [
+     28.9,
+     56.7,
+     30.79
+    ],
+    [
+     32.1,
+     58.3,
+     32.39
+    ]
+   ],
+   "size_mm": [
+    3.2,
+    1.6,
+    1.6
+   ]
+  },
+  {
+   "id": "carrier-d2",
+   "label": "D2",
+   "group": "Carrier",
+   "explode": [
+    0.0,
+    0.0,
+    80.0
+   ],
+   "note": "",
+   "file": "stack.glb",
+   "triangles": 212,
+   "bbox_mm": [
+    [
+     14.22,
+     48.35,
+     30.79
+    ],
+    [
+     17.78,
+     53.65,
+     32.95
+    ]
+   ],
+   "size_mm": [
+    3.6,
+    5.3,
+    2.2
+   ]
+  },
+  {
+   "id": "carrier-c5",
+   "label": "C5",
+   "group": "Carrier",
+   "explode": [
+    0.0,
+    0.0,
+    80.0
+   ],
+   "note": "",
+   "file": "stack.glb",
+   "triangles": 284,
+   "bbox_mm": [
+    [
+     59.25,
+     54.9,
+     30.79
+    ],
+    [
+     61.75,
+     58.1,
+     33.29
+    ]
+   ],
+   "size_mm": [
+    2.5,
+    3.2,
+    2.5
+   ]
+  },
+  {
+   "id": "carrier-r15",
+   "label": "R15",
+   "group": "Carrier",
+   "explode": [
+    0.0,
+    0.0,
+    80.0
+   ],
+   "note": "",
+   "file": "stack.glb",
+   "triangles": 244,
+   "bbox_mm": [
+    [
+     76.6,
+     52.2,
+     30.79
+    ],
+    [
+     77.4,
+     53.8,
+     31.24
+    ]
+   ],
+   "size_mm": [
+    0.8,
+    1.6,
+    0.4
+   ]
+  },
+  {
+   "id": "carrier-r5",
+   "label": "R5",
+   "group": "Carrier",
+   "explode": [
+    0.0,
+    0.0,
+    80.0
+   ],
+   "note": "",
+   "file": "stack.glb",
+   "triangles": 244,
+   "bbox_mm": [
+    [
+     39.3,
+     48.2,
+     30.79
+    ],
+    [
+     40.9,
+     49.0,
+     31.24
+    ]
+   ],
+   "size_mm": [
+    1.6,
+    0.8,
+    0.4
+   ]
+  },
+  {
+   "id": "carrier-c15",
+   "label": "C15",
+   "group": "Carrier",
+   "explode": [
+    0.0,
+    0.0,
+    80.0
+   ],
+   "note": "",
+   "file": "stack.glb",
+   "triangles": 284,
+   "bbox_mm": [
+    [
+     68.25,
+     28.9,
+     30.79
+    ],
+    [
+     70.75,
+     32.1,
+     33.29
+    ]
+   ],
+   "size_mm": [
+    2.5,
+    3.2,
+    2.5
+   ]
+  },
+  {
+   "id": "carrier-c8",
+   "label": "C8",
+   "group": "Carrier",
+   "explode": [
+    0.0,
+    0.0,
+    80.0
+   ],
+   "note": "",
+   "file": "stack.glb",
+   "triangles": 236,
+   "bbox_mm": [
+    [
+     34.5,
+     41.0,
+     30.79
+    ],
+    [
+     36.1,
+     41.8,
+     31.59
+    ]
+   ],
+   "size_mm": [
+    1.6,
+    0.8,
+    0.8
+   ]
+  },
+  {
+   "id": "carrier-d7",
+   "label": "D7",
+   "group": "Carrier",
+   "explode": [
+    0.0,
+    0.0,
+    80.0
+   ],
+   "note": "",
+   "file": "stack.glb",
+   "triangles": 212,
+   "bbox_mm": [
+    [
+     54.5,
+     21.05,
+     30.79
+    ],
+    [
+     62.5,
+     26.95,
+     33.1
+    ]
+   ],
+   "size_mm": [
+    8.0,
+    5.9,
+    2.3
+   ]
+  },
+  {
+   "id": "carrier-c16",
+   "label": "C16",
+   "group": "Carrier",
+   "explode": [
+    0.0,
+    0.0,
+    80.0
+   ],
+   "note": "",
+   "file": "stack.glb",
+   "triangles": 284,
+   "bbox_mm": [
+    [
+     72.25,
+     28.9,
+     30.79
+    ],
+    [
+     74.75,
+     32.1,
+     33.29
+    ]
+   ],
+   "size_mm": [
+    2.5,
+    3.2,
+    2.5
+   ]
+  },
+  {
+   "id": "carrier-r13",
+   "label": "R13",
+   "group": "Carrier",
+   "explode": [
+    0.0,
+    0.0,
+    80.0
+   ],
+   "note": "",
+   "file": "stack.glb",
+   "triangles": 244,
+   "bbox_mm": [
+    [
+     93.6,
+     22.7,
+     30.79
+    ],
+    [
+     94.4,
+     24.3,
+     31.24
+    ]
+   ],
+   "size_mm": [
+    0.8,
+    1.6,
+    0.4
+   ]
+  },
+  {
+   "id": "carrier-r17",
+   "label": "R17",
+   "group": "Carrier",
+   "explode": [
+    0.0,
+    0.0,
+    80.0
+   ],
+   "note": "",
+   "file": "stack.glb",
+   "triangles": 244,
+   "bbox_mm": [
+    [
+     77.2,
+     45.6,
+     30.79
+    ],
+    [
+     78.8,
+     46.4,
+     31.24
+    ]
+   ],
+   "size_mm": [
+    1.6,
+    0.8,
+    0.4
+   ]
+  },
+  {
+   "id": "carrier-j5",
+   "label": "J5",
+   "group": "Carrier",
+   "explode": [
+    0.0,
+    0.0,
+    80.0
+   ],
+   "note": "",
+   "file": "stack.glb",
+   "triangles": 988,
+   "bbox_mm": [
+    [
+     77.12,
+     55.82,
+     30.79
+    ],
+    [
+     87.88,
+     60.77,
+     35.04
+    ]
+   ],
+   "size_mm": [
+    10.8,
+    5.0,
+    4.2
+   ]
+  },
+  {
+   "id": "carrier-r16",
+   "label": "R16",
+   "group": "Carrier",
+   "explode": [
+    0.0,
+    0.0,
+    80.0
+   ],
+   "note": "",
+   "file": "stack.glb",
+   "triangles": 244,
+   "bbox_mm": [
+    [
+     72.2,
+     45.6,
+     30.79
+    ],
+    [
+     73.8,
+     46.4,
+     31.24
+    ]
+   ],
+   "size_mm": [
+    1.6,
+    0.8,
+    0.4
+   ]
+  },
+  {
+   "id": "carrier-r8",
+   "label": "R8",
+   "group": "Carrier",
+   "explode": [
+    0.0,
+    0.0,
+    80.0
+   ],
+   "note": "",
+   "file": "stack.glb",
+   "triangles": 244,
+   "bbox_mm": [
+    [
+     50.8,
+     31.2,
+     30.79
+    ],
+    [
+     52.4,
+     32.0,
+     31.24
+    ]
+   ],
+   "size_mm": [
+    1.6,
+    0.8,
+    0.4
+   ]
+  },
+  {
+   "id": "carrier-c19",
+   "label": "C19",
+   "group": "Carrier",
+   "explode": [
+    0.0,
+    0.0,
+    80.0
+   ],
+   "note": "",
+   "file": "stack.glb",
+   "triangles": 236,
+   "bbox_mm": [
+    [
+     64.7,
+     30.6,
+     30.79
+    ],
+    [
+     66.3,
+     31.4,
+     31.59
+    ]
+   ],
+   "size_mm": [
+    1.6,
+    0.8,
+    0.8
+   ]
+  },
+  {
+   "id": "carrier-d5",
+   "label": "D5",
+   "group": "Carrier",
+   "explode": [
+    0.0,
+    0.0,
+    80.0
+   ],
+   "note": "",
+   "file": "stack.glb",
+   "triangles": 264,
+   "bbox_mm": [
+    [
+     72.2,
+     43.1,
+     30.79
+    ],
+    [
+     73.8,
+     43.9,
+     31.89
+    ]
+   ],
+   "size_mm": [
+    1.6,
+    0.8,
+    1.1
+   ]
+  },
+  {
+   "id": "carrier-c12",
+   "label": "C12",
+   "group": "Carrier",
+   "explode": [
+    0.0,
+    0.0,
+    80.0
+   ],
+   "note": "",
+   "file": "stack.glb",
+   "triangles": 284,
+   "bbox_mm": [
+    [
+     44.25,
+     26.9,
+     30.79
+    ],
+    [
+     46.75,
+     30.1,
+     33.29
+    ]
+   ],
+   "size_mm": [
+    2.5,
+    3.2,
+    2.5
+   ]
+  },
+  {
+   "id": "carrier-c18",
+   "label": "C18",
+   "group": "Carrier",
+   "explode": [
+    0.0,
+    0.0,
+    80.0
+   ],
+   "note": "",
+   "file": "stack.glb",
+   "triangles": 284,
+   "bbox_mm": [
+    [
+     64.75,
+     24.9,
+     30.79
+    ],
+    [
+     67.25,
+     28.1,
+     33.29
+    ]
+   ],
+   "size_mm": [
+    2.5,
+    3.2,
+    2.5
+   ]
+  },
+  {
+   "id": "carrier-d4",
+   "label": "D4",
+   "group": "Carrier",
+   "explode": [
+    0.0,
+    0.0,
+    80.0
+   ],
+   "note": "",
+   "file": "stack.glb",
+   "triangles": 212,
+   "bbox_mm": [
+    [
+     48.65,
+     14.5,
+     30.79
+    ],
+    [
+     51.35,
+     19.5,
+     33.01
+    ]
+   ],
+   "size_mm": [
+    2.7,
+    5.0,
+    2.2
+   ]
+  },
+  {
+   "id": "carrier-r12",
+   "label": "R12",
+   "group": "Carrier",
+   "explode": [
+    0.0,
+    0.0,
+    80.0
+   ],
+   "note": "",
+   "file": "stack.glb",
+   "triangles": 244,
+   "bbox_mm": [
+    [
+     91.1,
+     22.7,
+     30.79
+    ],
+    [
+     91.9,
+     24.3,
+     31.24
+    ]
+   ],
+   "size_mm": [
+    0.8,
+    1.6,
+    0.4
+   ]
+  },
+  {
+   "id": "carrier-d1",
+   "label": "D1",
+   "group": "Carrier",
+   "explode": [
+    0.0,
+    0.0,
+    80.0
+   ],
+   "note": "",
+   "file": "stack.glb",
+   "triangles": 340,
+   "bbox_mm": [
+    [
+     27.6,
+     27.2,
+     30.79
+    ],
+    [
+     31.4,
+     28.8,
+     32.06
+    ]
+   ],
+   "size_mm": [
+    3.8,
+    1.6,
+    1.3
+   ]
+  },
+  {
+   "id": "carrier-l1",
+   "label": "L1",
+   "group": "Carrier",
+   "explode": [
+    0.0,
+    0.0,
+    80.0
+   ],
+   "note": "",
+   "file": "stack.glb",
+   "triangles": 360,
+   "bbox_mm": [
+    [
+     48.65,
+     51.5,
+     30.79
+    ],
+    [
+     56.35,
+     59.5,
+     37.8
+    ]
+   ],
+   "size_mm": [
+    7.7,
+    8.0,
+    7.0
+   ]
+  },
+  {
+   "id": "carrier-u1",
+   "label": "U1",
+   "group": "Carrier",
+   "explode": [
+    0.0,
+    0.0,
+    80.0
+   ],
+   "note": "",
+   "file": "stack.glb",
+   "triangles": 1196,
+   "bbox_mm": [
+    [
+     35.85,
+     51.55,
+     30.79
+    ],
+    [
+     42.15,
+     56.45,
+     31.89
+    ]
+   ],
+   "size_mm": [
+    6.3,
+    4.9,
+    1.1
+   ]
+  },
+  {
+   "id": "carrier-r10",
+   "label": "R10",
+   "group": "Carrier",
+   "explode": [
+    0.0,
+    0.0,
+    80.0
+   ],
+   "note": "",
+   "file": "stack.glb",
+   "triangles": 244,
+   "bbox_mm": [
+    [
+     64.2,
+     35.1,
+     30.79
+    ],
+    [
+     65.8,
+     35.9,
+     31.24
+    ]
+   ],
+   "size_mm": [
+    1.6,
+    0.8,
+    0.4
+   ]
+  },
+  {
+   "id": "carrier-c7",
+   "label": "C7",
+   "group": "Carrier",
+   "explode": [
+    0.0,
+    0.0,
+    80.0
+   ],
+   "note": "",
+   "file": "stack.glb",
+   "triangles": 284,
+   "bbox_mm": [
+    [
+     67.25,
+     54.9,
+     30.79
+    ],
+    [
+     69.75,
+     58.1,
+     33.29
+    ]
+   ],
+   "size_mm": [
+    2.5,
+    3.2,
+    2.5
+   ]
+  },
+  {
+   "id": "carrier-c17",
+   "label": "C17",
+   "group": "Carrier",
+   "explode": [
+    0.0,
+    0.0,
+    80.0
+   ],
+   "note": "",
+   "file": "stack.glb",
+   "triangles": 284,
+   "bbox_mm": [
+    [
+     76.25,
+     28.9,
+     30.79
+    ],
+    [
+     78.75,
+     32.1,
+     33.29
+    ]
+   ],
+   "size_mm": [
+    2.5,
+    3.2,
+    2.5
+   ]
+  },
+  {
+   "id": "carrier-c6",
+   "label": "C6",
+   "group": "Carrier",
+   "explode": [
+    0.0,
+    0.0,
+    80.0
+   ],
+   "note": "",
+   "file": "stack.glb",
+   "triangles": 284,
+   "bbox_mm": [
+    [
+     63.25,
+     54.9,
+     30.79
+    ],
+    [
+     65.75,
+     58.1,
+     33.29
+    ]
+   ],
+   "size_mm": [
+    2.5,
+    3.2,
+    2.5
+   ]
+  },
+  {
+   "id": "carrier-r11",
+   "label": "R11",
+   "group": "Carrier",
+   "explode": [
+    0.0,
+    0.0,
+    80.0
+   ],
+   "note": "",
+   "file": "stack.glb",
+   "triangles": 244,
+   "bbox_mm": [
+    [
+     60.7,
+     30.6,
+     30.79
+    ],
+    [
+     62.3,
+     31.4,
+     31.24
+    ]
+   ],
+   "size_mm": [
+    1.6,
+    0.8,
+    0.4
+   ]
+  },
+  {
+   "id": "carrier-r7",
+   "label": "R7",
+   "group": "Carrier",
+   "explode": [
+    0.0,
+    0.0,
+    80.0
+   ],
+   "note": "",
+   "file": "stack.glb",
+   "triangles": 244,
+   "bbox_mm": [
+    [
+     34.5,
+     44.6,
+     30.79
+    ],
+    [
+     36.1,
+     45.4,
+     31.24
+    ]
+   ],
+   "size_mm": [
+    1.6,
+    0.8,
+    0.4
+   ]
+  },
+  {
+   "id": "carrier-r18",
+   "label": "R18",
+   "group": "Carrier",
+   "explode": [
+    0.0,
+    0.0,
+    80.0
+   ],
+   "note": "",
+   "file": "stack.glb",
+   "triangles": 244,
+   "bbox_mm": [
+    [
+     60.2,
+     41.1,
+     30.79
+    ],
+    [
+     61.8,
+     41.9,
+     31.24
+    ]
+   ],
+   "size_mm": [
+    1.6,
+    0.8,
+    0.4
+   ]
+  },
+  {
+   "id": "carrier-r4",
+   "label": "R4",
+   "group": "Carrier",
+   "explode": [
+    0.0,
+    0.0,
+    80.0
+   ],
+   "note": "",
+   "file": "stack.glb",
+   "triangles": 244,
+   "bbox_mm": [
+    [
+     34.5,
+     48.2,
+     30.79
+    ],
+    [
+     36.1,
+     49.0,
+     31.24
+    ]
+   ],
+   "size_mm": [
+    1.6,
+    0.8,
+    0.4
+   ]
+  },
+  {
+   "id": "carrier-c3",
+   "label": "C3",
+   "group": "Carrier",
+   "explode": [
+    0.0,
+    0.0,
+    80.0
+   ],
+   "note": "",
+   "file": "stack.glb",
+   "triangles": 284,
+   "bbox_mm": [
+    [
+     28.9,
+     52.7,
+     30.79
+    ],
+    [
+     32.1,
+     54.3,
+     32.39
+    ]
+   ],
+   "size_mm": [
+    3.2,
+    1.6,
+    1.6
+   ]
+  },
+  {
+   "id": "carrier-c14",
+   "label": "C14",
+   "group": "Carrier",
+   "explode": [
+    0.0,
+    0.0,
+    80.0
+   ],
+   "note": "",
+   "file": "stack.glb",
+   "triangles": 236,
+   "bbox_mm": [
+    [
+     50.6,
+     36.7,
+     30.79
+    ],
+    [
+     51.4,
+     38.3,
+     31.59
+    ]
+   ],
+   "size_mm": [
+    0.8,
+    1.6,
+    0.8
+   ]
+  },
+  {
+   "id": "carrier-r3",
+   "label": "R3",
+   "group": "Carrier",
+   "explode": [
+    0.0,
+    0.0,
+    80.0
+   ],
+   "note": "",
+   "file": "stack.glb",
+   "triangles": 244,
+   "bbox_mm": [
+    [
+     29.7,
+     44.6,
+     30.79
+    ],
+    [
+     31.3,
+     45.4,
+     31.24
+    ]
+   ],
+   "size_mm": [
+    1.6,
+    0.8,
+    0.4
+   ]
+  },
+  {
+   "id": "carrier-c9",
+   "label": "C9",
+   "group": "Carrier",
+   "explode": [
+    0.0,
+    0.0,
+    80.0
+   ],
+   "note": "",
+   "file": "stack.glb",
+   "triangles": 236,
+   "bbox_mm": [
+    [
+     39.3,
+     41.0,
+     30.79
+    ],
+    [
+     40.9,
+     41.8,
+     31.59
+    ]
+   ],
+   "size_mm": [
+    1.6,
+    0.8,
+    0.8
+   ]
+  },
+  {
+   "id": "carrier-c4",
+   "label": "C4",
+   "group": "Carrier",
+   "explode": [
+    0.0,
+    0.0,
+    80.0
+   ],
+   "note": "",
+   "file": "stack.glb",
+   "triangles": 236,
+   "bbox_mm": [
+    [
+     43.7,
+     58.6,
+     30.79
+    ],
+    [
+     45.3,
+     59.4,
+     31.59
+    ]
+   ],
+   "size_mm": [
+    1.6,
+    0.8,
+    0.8
+   ]
+  },
+  {
+   "id": "carrier-d6",
+   "label": "D6",
+   "group": "Carrier",
+   "explode": [
+    0.0,
+    0.0,
+    80.0
+   ],
+   "note": "",
+   "file": "stack.glb",
+   "triangles": 264,
+   "bbox_mm": [
+    [
+     77.2,
+     43.1,
+     30.79
+    ],
+    [
+     78.8,
+     43.9,
+     31.89
+    ]
+   ],
+   "size_mm": [
+    1.6,
+    0.8,
+    1.1
+   ]
+  },
+  {
+   "id": "carrier-u2",
+   "label": "U2",
+   "group": "Carrier",
+   "explode": [
+    0.0,
+    0.0,
+    80.0
+   ],
+   "note": "",
+   "file": "stack.glb",
+   "triangles": 1988,
+   "bbox_mm": [
+    [
+     53.8,
+     33.5,
+     30.79
+    ],
+    [
+     60.2,
+     38.5,
+     32.0
+    ]
+   ],
+   "size_mm": [
+    6.4,
+    5.0,
+    1.2
+   ]
+  },
+  {
+   "id": "carrier-c1",
+   "label": "C1",
+   "group": "Carrier",
+   "explode": [
+    0.0,
+    0.0,
+    80.0
+   ],
+   "note": "",
+   "file": "stack.glb",
+   "triangles": 1860,
+   "bbox_mm": [
+    [
+     3.25,
+     47.35,
+     30.79
+    ],
+    [
+     12.75,
+     55.65,
+     40.79
+    ]
+   ],
+   "size_mm": [
+    9.5,
+    8.3,
+    10.0
+   ]
+  },
+  {
+   "id": "carrier-j4",
+   "label": "J4",
+   "group": "Carrier",
+   "explode": [
+    0.0,
+    0.0,
+    80.0
+   ],
+   "note": "",
+   "file": "stack.glb",
+   "triangles": 756,
+   "bbox_mm": [
+    [
+     94.13,
+     11.38,
+     30.79
+    ],
+    [
+     99.08,
+     19.62,
+     35.04
+    ]
+   ],
+   "size_mm": [
+    5.0,
+    8.2,
+    4.2
+   ]
+  },
+  {
+   "id": "carrier-r1",
+   "label": "R1",
+   "group": "Carrier",
+   "explode": [
+    0.0,
+    0.0,
+    80.0
+   ],
+   "note": "",
+   "file": "stack.glb",
+   "triangles": 244,
+   "bbox_mm": [
+    [
+     28.7,
+     30.6,
+     30.79
+    ],
+    [
+     30.3,
+     31.4,
+     31.24
+    ]
+   ],
+   "size_mm": [
+    1.6,
+    0.8,
+    0.4
+   ]
+  },
+  {
+   "id": "carrier-c10",
+   "label": "C10",
+   "group": "Carrier",
+   "explode": [
+    0.0,
+    0.0,
+    80.0
+   ],
+   "note": "",
+   "file": "stack.glb",
+   "triangles": 1860,
+   "bbox_mm": [
+    [
+     32.25,
+     17.25,
+     30.79
+    ],
+    [
+     41.75,
+     25.55,
+     40.79
+    ]
+   ],
+   "size_mm": [
+    9.5,
+    8.3,
+    10.0
+   ]
+  },
+  {
+   "id": "carrier-l3",
+   "label": "L3",
+   "group": "Carrier",
+   "explode": [
+    0.0,
+    0.0,
+    80.0
+   ],
+   "note": "",
+   "file": "stack.glb",
+   "triangles": 360,
+   "bbox_mm": [
+    [
+     41.75,
+     32.0,
+     30.79
+    ],
+    [
+     49.45,
+     40.0,
+     37.8
+    ]
+   ],
+   "size_mm": [
+    7.7,
+    8.0,
+    7.0
+   ]
+  },
+  {
+   "id": "carrier-l2",
+   "label": "L2",
+   "group": "Carrier",
+   "explode": [
+    0.0,
+    0.0,
+    80.0
+   ],
+   "note": "",
+   "file": "stack.glb",
+   "triangles": 360,
+   "bbox_mm": [
+    [
+     31.26,
+     32.16,
+     30.79
+    ],
+    [
+     36.74,
+     37.84,
+     33.9
+    ]
+   ],
+   "size_mm": [
+    5.5,
+    5.7,
+    3.1
+   ]
+  },
+  {
+   "id": "carrier-c11",
+   "label": "C11",
+   "group": "Carrier",
+   "explode": [
+    0.0,
+    0.0,
+    80.0
+   ],
+   "note": "",
+   "file": "stack.glb",
+   "triangles": 284,
+   "bbox_mm": [
+    [
+     40.25,
+     26.9,
+     30.79
+    ],
+    [
+     42.75,
+     30.1,
+     33.29
+    ]
+   ],
+   "size_mm": [
+    2.5,
+    3.2,
+    2.5
+   ]
+  },
+  {
+   "id": "carrier-r2",
+   "label": "R2",
+   "group": "Carrier",
+   "explode": [
+    0.0,
+    0.0,
+    80.0
+   ],
+   "note": "",
+   "file": "stack.glb",
+   "triangles": 244,
+   "bbox_mm": [
+    [
+     29.7,
+     48.2,
+     30.79
+    ],
+    [
+     31.3,
+     49.0,
+     31.24
+    ]
+   ],
+   "size_mm": [
+    1.6,
+    0.8,
+    0.4
+   ]
+  },
+  {
+   "id": "carrier-r14",
+   "label": "R14",
+   "group": "Carrier",
+   "explode": [
+    0.0,
+    0.0,
+    80.0
+   ],
+   "note": "",
+   "file": "stack.glb",
+   "triangles": 244,
+   "bbox_mm": [
+    [
+     74.1,
+     52.2,
+     30.79
+    ],
+    [
+     74.9,
+     53.8,
+     31.24
+    ]
+   ],
+   "size_mm": [
+    0.8,
+    1.6,
+    0.4
+   ]
+  },
+  {
+   "id": "carrier-j2",
+   "label": "J2",
+   "group": "Carrier",
+   "explode": [
+    0.0,
+    0.0,
+    80.0
+   ],
+   "note": "",
+   "file": "stack.glb",
+   "triangles": 1564,
+   "bbox_mm": [
+    [
+     57.13,
+     10.83,
+     27.79
+    ],
+    [
+     90.15,
+     15.91,
+     39.33
+    ]
+   ],
+   "size_mm": [
+    33.0,
+    5.1,
+    11.5
+   ]
+  },
+  {
+   "id": "carrier-c20",
+   "label": "C20",
+   "group": "Carrier",
+   "explode": [
+    0.0,
+    0.0,
+    80.0
+   ],
+   "note": "",
+   "file": "stack.glb",
+   "triangles": 236,
+   "bbox_mm": [
+    [
+     60.7,
+     28.3,
+     30.79
+    ],
+    [
+     62.3,
+     29.1,
+     31.59
+    ]
+   ],
+   "size_mm": [
+    1.6,
+    0.8,
+    0.8
+   ]
+  },
+  {
+   "id": "carrier-c13",
+   "label": "C13",
+   "group": "Carrier",
+   "explode": [
+    0.0,
+    0.0,
+    80.0
+   ],
+   "note": "",
+   "file": "stack.glb",
+   "triangles": 236,
+   "bbox_mm": [
+    [
+     50.8,
+     28.6,
+     30.79
+    ],
+    [
+     52.4,
+     29.4,
+     31.59
+    ]
+   ],
+   "size_mm": [
+    1.6,
+    0.8,
+    0.8
+   ]
+  },
+  {
+   "id": "carrier-j1",
+   "label": "J1 battery XT30",
+   "group": "Carrier",
+   "explode": [
+    0.0,
+    0.0,
+    80.0
+   ],
+   "note": "",
+   "file": "stack.glb",
+   "triangles": 908,
+   "bbox_mm": [
+    [
+     -0.14,
+     28.4,
+     29.2
+    ],
+    [
+     14.8,
+     38.6,
+     39.4
+    ]
+   ],
+   "size_mm": [
+    14.9,
+    10.2,
+    10.2
+   ]
+  },
+  {
+   "id": "carrier-j3",
+   "label": "J3 camera XT30",
+   "group": "Carrier",
+   "explode": [
+    0.0,
+    0.0,
+    80.0
+   ],
+   "note": "",
+   "file": "stack.glb",
+   "triangles": 908,
+   "bbox_mm": [
+    [
+     88.2,
+     32.4,
+     29.2
+    ],
+    [
+     104.09,
+     42.6,
+     39.4
+    ]
+   ],
+   "size_mm": [
+    15.9,
+    10.2,
+    10.2
+   ]
+  },
+  {
+   "id": "carrier-u3",
+   "label": "U3 XIAO ESP32S3 + Wio-SX1262",
+   "group": "Carrier",
+   "explode": [
+    0.0,
+    0.0,
+    80.0
+   ],
+   "note": "",
+   "file": "stack.glb",
+   "triangles": 1212,
+   "bbox_mm": [
+    [
+     11.6,
+     1.2,
+     30.8
+    ],
+    [
+     29.4,
+     22.6,
+     38.4
+    ]
+   ],
+   "size_mm": [
+    17.8,
+    21.4,
+    7.6
+   ]
+  },
+  {
+   "id": "cable-ethernet-cable",
+   "label": "Ethernet cable",
+   "group": "Cables",
+   "explode": [
+    -30.0,
+    0.0,
+    45.0
+   ],
+   "note": "",
+   "file": "stack.glb",
+   "triangles": 344,
+   "bbox_mm": [
+    [
+     -12.0,
+     28.2,
+     13.4
+    ],
+    [
+     12.0,
+     40.6,
+     21.7
+    ]
+   ],
+   "size_mm": [
+    24.0,
+    12.4,
+    8.3
+   ]
+  },
+  {
+   "id": "cable-ethernet-cable-stub",
+   "label": "Ethernet cable stub",
+   "group": "Cables",
+   "explode": [
+    -30.0,
+    0.0,
+    45.0
+   ],
+   "note": "stub",
+   "file": "stack.glb",
+   "triangles": 200,
+   "bbox_mm": [
+    [
+     -24.0,
+     31.4,
+     14.0
+    ],
+    [
+     -12.0,
+     37.39,
+     20.0
+    ]
+   ],
+   "size_mm": [
+    12.0,
+    6.0,
+    6.0
+   ]
+  },
+  {
+   "id": "cable-j1-cable",
+   "label": "J1 cable",
+   "group": "Cables",
+   "explode": [
+    -30.0,
+    0.0,
+    80.0
+   ],
+   "note": "",
+   "file": "stack.glb",
+   "triangles": 44,
+   "bbox_mm": [
+    [
+     -16.14,
+     28.0,
+     32.1
+    ],
+    [
+     -0.14,
+     39.0,
+     38.1
+    ]
+   ],
+   "size_mm": [
+    16.0,
+    11.0,
+    6.0
+   ]
+  },
+  {
+   "id": "cable-j1-cable-stub",
+   "label": "J1 cable stub",
+   "group": "Cables",
+   "explode": [
+    -30.0,
+    0.0,
+    80.0
+   ],
+   "note": "stub",
+   "file": "stack.glb",
+   "triangles": 400,
+   "bbox_mm": [
+    [
+     -26.14,
+     29.55,
+     33.65
+    ],
+    [
+     -16.14,
+     37.45,
+     36.55
+    ]
+   ],
+   "size_mm": [
+    10.0,
+    7.9,
+    2.9
+   ]
+  },
+  {
+   "id": "cable-j3-cable",
+   "label": "J3 cable",
+   "group": "Cables",
+   "explode": [
+    30.0,
+    0.0,
+    80.0
+   ],
+   "note": "",
+   "file": "stack.glb",
+   "triangles": 44,
+   "bbox_mm": [
+    [
+     104.09,
+     32.0,
+     32.1
+    ],
+    [
+     120.09,
+     43.0,
+     38.1
+    ]
+   ],
+   "size_mm": [
+    16.0,
+    11.0,
+    6.0
+   ]
+  },
+  {
+   "id": "cable-j3-cable-stub",
+   "label": "J3 cable stub",
+   "group": "Cables",
+   "explode": [
+    30.0,
+    0.0,
+    80.0
+   ],
+   "note": "stub",
+   "file": "stack.glb",
+   "triangles": 400,
+   "bbox_mm": [
+    [
+     120.09,
+     33.55,
+     33.65
+    ],
+    [
+     130.09,
+     41.45,
+     36.55
+    ]
+   ],
+   "size_mm": [
+    10.0,
+    7.9,
+    2.9
+   ]
+  },
+  {
+   "id": "cable-j4-cable",
+   "label": "J4 cable",
+   "group": "Cables",
+   "explode": [
+    30.0,
+    0.0,
+    80.0
+   ],
+   "note": "",
+   "file": "stack.glb",
+   "triangles": 28,
+   "bbox_mm": [
+    [
+     100.0,
+     10.88,
+     31.2
+    ],
+    [
+     104.3,
+     20.12,
+     35.4
+    ]
+   ],
+   "size_mm": [
+    4.3,
+    9.2,
+    4.2
+   ]
+  },
+  {
+   "id": "cable-j4-cable-stub",
+   "label": "J4 cable stub",
+   "group": "Cables",
+   "explode": [
+    30.0,
+    0.0,
+    80.0
+   ],
+   "note": "stub",
+   "file": "stack.glb",
+   "triangles": 3936,
+   "bbox_mm": [
+    [
+     104.3,
+     11.93,
+     32.35
+    ],
+    [
+     112.88,
+     35.5,
+     33.25
+    ]
+   ],
+   "size_mm": [
+    8.6,
+    23.6,
+    0.9
+   ]
+  },
+  {
+   "id": "cable-j5-cable",
+   "label": "J5 cable",
+   "group": "Cables",
+   "explode": [
+    0.0,
+    30.0,
+    80.0
+   ],
+   "note": "",
+   "file": "stack.glb",
+   "triangles": 28,
+   "bbox_mm": [
+    [
+     79.12,
+     62.0,
+     31.2
+    ],
+    [
+     85.88,
+     66.3,
+     35.4
+    ]
+   ],
+   "size_mm": [
+    6.8,
+    4.3,
+    4.2
+   ]
+  },
+  {
+   "id": "cable-j5-cable-stub",
+   "label": "J5 cable stub",
+   "group": "Cables",
+   "explode": [
+    0.0,
+    30.0,
+    80.0
+   ],
+   "note": "stub",
+   "file": "stack.glb",
+   "triangles": 2624,
+   "bbox_mm": [
+    [
+     80.17,
+     66.3,
+     32.35
+    ],
+    [
+     102.5,
+     73.62,
+     33.25
+    ]
+   ],
+   "size_mm": [
+    22.3,
+    7.3,
+    0.9
+   ]
+  },
+  {
+   "id": "cable-ribbon-cable",
+   "label": "Ribbon cable",
+   "group": "Cables",
+   "explode": [
+    0.0,
+    0.0,
+    62.0
+   ],
+   "note": "",
+   "file": "stack.glb",
+   "triangles": 100,
+   "bbox_mm": [
+    [
+     54.5,
+     0.1,
+     13.7
+    ],
+    [
+     92.65,
+     16.35,
+     42.25
+    ]
+   ],
+   "size_mm": [
+    38.2,
+    16.3,
+    28.6
+   ]
+  },
+  {
+   "id": "cable-sma",
+   "label": "SMA bulkhead",
+   "group": "Cables",
+   "explode": [
+    0.0,
+    0.0,
+    80.0
+   ],
+   "note": "",
+   "file": "stack.glb",
+   "triangles": 1264,
+   "bbox_mm": [
+    [
+     38.38,
+     -8.6,
+     32.8
+    ],
+    [
+     47.62,
+     1.4,
+     40.8
+    ]
+   ],
+   "size_mm": [
+    9.2,
+    10.0,
+    8.0
+   ]
+  },
+  {
+   "id": "cable-antenna-lead",
+   "label": "U.FL pigtail",
+   "group": "Cables",
+   "explode": [
+    0.0,
+    0.0,
+    80.0
+   ],
+   "note": "",
+   "file": "stack.glb",
+   "triangles": 6954,
+   "bbox_mm": [
+    [
+     13.77,
+     1.07,
+     36.21
+    ],
+    [
+     43.6,
+     19.81,
+     43.08
+    ]
+   ],
+   "size_mm": [
+    29.8,
+    18.7,
+    6.9
+   ]
+  },
+  {
+   "id": "cable-antenna",
+   "label": "868 MHz antenna (86 mm whip)",
+   "group": "Cables",
+   "explode": [
+    0.0,
+    0.0,
+    80.0
+   ],
+   "note": "",
+   "file": "stack.glb",
+   "triangles": 2547,
+   "bbox_mm": [
+    [
+     38.38,
+     -18.4,
+     32.8
+    ],
+    [
+     47.62,
+     -5.3,
+     130.2
+    ]
+   ],
+   "size_mm": [
+    9.2,
+    13.1,
+    97.4
+   ]
+  },
+  {
+   "id": "drone-plates",
+   "label": "Plates",
+   "group": "Drone",
+   "explode": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "file": "drone.glb",
+   "triangles": 68982,
+   "bbox_mm": [
+    [
+     -91.36,
+     28.14,
+     86.69
+    ],
+    [
+     112.0,
+     171.86,
+     147.0
+    ]
+   ],
+   "size_mm": [
+    203.4,
+    143.7,
+    60.3
+   ]
+  },
+  {
+   "id": "drone-arms-and-motor-mounts",
+   "label": "Arms and motor mounts",
+   "group": "Drone",
+   "explode": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "file": "drone.glb",
+   "triangles": 176334,
+   "bbox_mm": [
+    [
+     -219.67,
+     -100.17,
+     -97.28
+    ],
+    [
+     180.67,
+     300.17,
+     147.14
+    ]
+   ],
+   "size_mm": [
+    400.3,
+    400.3,
+    244.4
+   ]
+  },
+  {
+   "id": "drone-landing-gear",
+   "label": "Landing gear",
+   "group": "Drone",
+   "explode": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "file": "drone.glb",
+   "triangles": 41632,
+   "bbox_mm": [
+    [
+     -146.5,
+     -29.46,
+     -100.28
+    ],
+    [
+     107.5,
+     229.45,
+     109.33
+    ]
+   ],
+   "size_mm": [
+    254.0,
+    258.9,
+    209.6
+   ]
+  },
+  {
+   "id": "drone-screws-and-spacers",
+   "label": "Screws and spacers",
+   "group": "Drone",
+   "explode": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "file": "drone.glb",
+   "triangles": 311864,
+   "bbox_mm": [
+    [
+     -218.46,
+     -98.96,
+     -88.71
+    ],
+    [
+     179.46,
+     298.96,
+     149.74
+    ]
+   ],
+   "size_mm": [
+    397.9,
+    397.9,
+    238.5
+   ]
+  },
+  {
+   "id": "drone-motors",
+   "label": "Motors",
+   "group": "Drone",
+   "explode": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "file": "drone.glb",
+   "triangles": 31616,
+   "bbox_mm": [
+    [
+     -211.21,
+     -91.71,
+     127.1
+    ],
+    [
+     172.21,
+     291.71,
+     178.5
+    ]
+   ],
+   "size_mm": [
+    383.4,
+    383.4,
+    51.4
+   ]
+  },
+  {
+   "id": "drone-payload-rails",
+   "label": "Payload rails",
+   "group": "Drone",
+   "explode": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "file": "drone.glb",
+   "triangles": 17944,
+   "bbox_mm": [
+    [
+     -139.5,
+     60.32,
+     92.24
+    ],
+    [
+     110.5,
+     139.78,
+     111.76
+    ]
+   ],
+   "size_mm": [
+    250.0,
+    79.5,
+    19.5
+   ]
+  },
+  {
+   "id": "drone-gps-mast",
+   "label": "GPS mast",
+   "group": "Drone",
+   "explode": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "file": "drone.glb",
+   "triangles": 11864,
+   "bbox_mm": [
+    [
+     64.62,
+     85.12,
+     89.0
+    ],
+    [
+     94.38,
+     114.88,
+     222.0
+    ]
+   ],
+   "size_mm": [
+    29.8,
+    29.8,
+    133.0
+   ]
+  },
+  {
+   "id": "drone-electronics-and-other",
+   "label": "Electronics and other",
+   "group": "Drone",
+   "explode": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "file": "drone.glb",
+   "triangles": 15304,
+   "bbox_mm": [
+    [
+     -37.0,
+     46.7,
+     90.6
+    ],
+    [
+     19.75,
+     117.5,
+     127.45
+    ]
+   ],
+   "size_mm": [
+    56.8,
+    70.8,
+    36.8
+   ]
+  },
+  {
+   "id": "drone-battery-and-cradle",
+   "label": "Battery and cradle",
+   "group": "Drone",
+   "explode": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "file": "drone.glb",
+   "triangles": 5356,
+   "bbox_mm": [
+    [
+     -75.15,
+     59.5,
+     140.6
+    ],
+    [
+     35.05,
+     140.5,
+     192.77
+    ]
+   ],
+   "size_mm": [
+    110.2,
+    81.0,
+    52.2
+   ]
+  },
+  {
+   "id": "drone-gimbal-camera",
+   "label": "Gimbal camera",
+   "group": "Drone",
+   "explode": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "file": "drone.glb",
+   "triangles": 62638,
+   "bbox_mm": [
+    [
+     -69.88,
+     45.5,
+     -40.15
+    ],
+    [
+     30.12,
+     154.5,
+     84.69
+    ]
+   ],
+   "size_mm": [
+    100.0,
+    109.0,
+    124.8
+   ]
+  },
+  {
+   "id": "drone-propellers",
+   "label": "Propellers",
+   "group": "Drone",
+   "explode": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "file": "drone.glb",
+   "triangles": 65294,
+   "bbox_mm": [
+    [
+     -322.72,
+     -87.16,
+     169.38
+    ],
+    [
+     284.2,
+     286.7,
+     178.58
+    ]
+   ],
+   "size_mm": [
+    606.9,
+    373.9,
+    9.2
+   ]
+  },
+  {
+   "id": "fc-tray",
+   "label": "Flight controller tray (printed)",
+   "group": "Flight controller",
+   "explode": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "file": "drone.glb",
+   "triangles": 4268,
+   "bbox_mm": [
+    [
+     -72.5,
+     139.61,
+     147.0
+    ],
+    [
+     31.89,
+     190.0,
+     171.4
+    ]
+   ],
+   "size_mm": [
+    104.4,
+    50.4,
+    24.4
+   ]
+  },
+  {
+   "id": "fc-lid",
+   "label": "Flight controller lid (printed)",
+   "group": "Flight controller",
+   "explode": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "file": "drone.glb",
+   "triangles": 1504,
+   "bbox_mm": [
+    [
+     -72.0,
+     142.5,
+     171.4
+    ],
+    [
+     31.4,
+     189.5,
+     174.4
+    ]
+   ],
+   "size_mm": [
+    103.4,
+    47.0,
+    3.0
+   ]
+  },
+  {
+   "id": "fc-pixhawk",
+   "label": "Holybro Pixhawk 6C",
+   "group": "Flight controller",
+   "explode": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "file": "drone.glb",
+   "triangles": 3628,
+   "bbox_mm": [
+    [
+     -62.4,
+     143.5,
+     154.0
+    ],
+    [
+     23.4,
+     188.0,
+     171.4
+    ]
+   ],
+   "size_mm": [
+    85.8,
+    44.5,
+    17.4
+   ]
+  },
+  {
+   "id": "gps-module",
+   "label": "GPS / compass module",
+   "group": "Flight controller",
+   "explode": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "file": "drone.glb",
+   "triangles": 1464,
+   "bbox_mm": [
+    [
+     54.5,
+     75.07,
+     221.5
+    ],
+    [
+     104.5,
+     124.93,
+     236.1
+    ]
+   ],
+   "size_mm": [
+    50.0,
+    49.9,
+    14.6
+   ]
+  },
+  {
+   "id": "charge-bracket",
+   "label": "Charge socket bracket (printed)",
+   "group": "Power",
+   "explode": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "file": "drone.glb",
+   "triangles": 1412,
+   "bbox_mm": [
+    [
+     -38.5,
+     26.5,
+     147.0
+    ],
+    [
+     -0.5,
+     59.3,
+     170.0
+    ]
+   ],
+   "size_mm": [
+    38.0,
+    32.8,
+    23.0
+   ]
+  },
+  {
+   "id": "esc-tray-rear",
+   "label": "ESC tray, rear (printed)",
+   "group": "Power",
+   "explode": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "file": "drone.glb",
+   "triangles": 1714,
+   "bbox_mm": [
+    [
+     -57.0,
+     58.0,
+     117.0
+    ],
+    [
+     -38.5,
+     142.0,
+     121.5
+    ]
+   ],
+   "size_mm": [
+    18.5,
+    84.0,
+    4.5
+   ]
+  },
+  {
+   "id": "esc-tray-front",
+   "label": "ESC tray, front (printed)",
+   "group": "Power",
+   "explode": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "file": "drone.glb",
+   "triangles": 1592,
+   "bbox_mm": [
+    [
+     -0.5,
+     62.0,
+     117.0
+    ],
+    [
+     23.0,
+     138.0,
+     121.5
+    ]
+   ],
+   "size_mm": [
+    23.5,
+    76.0,
+    4.5
+   ]
+  },
+  {
+   "id": "esc-rear-left",
+   "label": "ESC rear-left (20 A)",
+   "group": "Power",
+   "explode": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "file": "drone.glb",
+   "triangles": 200,
+   "bbox_mm": [
+    [
+     -55.0,
+     60.0,
+     119.5
+    ],
+    [
+     -42.0,
+     86.0,
+     124.0
+    ]
+   ],
+   "size_mm": [
+    13.0,
+    26.0,
+    4.5
+   ]
+  },
+  {
+   "id": "esc-rear-right",
+   "label": "ESC rear-right (20 A)",
+   "group": "Power",
+   "explode": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "file": "drone.glb",
+   "triangles": 200,
+   "bbox_mm": [
+    [
+     -55.0,
+     114.0,
+     119.5
+    ],
+    [
+     -42.0,
+     140.0,
+     124.0
+    ]
+   ],
+   "size_mm": [
+    13.0,
+    26.0,
+    4.5
+   ]
+  },
+  {
+   "id": "esc-front-left",
+   "label": "ESC front-left (20 A)",
+   "group": "Power",
+   "explode": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "file": "drone.glb",
+   "triangles": 200,
+   "bbox_mm": [
+    [
+     8.0,
+     62.0,
+     119.5
+    ],
+    [
+     21.0,
+     88.0,
+     124.0
+    ]
+   ],
+   "size_mm": [
+    13.0,
+    26.0,
+    4.5
+   ]
+  },
+  {
+   "id": "esc-front-right",
+   "label": "ESC front-right (20 A)",
+   "group": "Power",
+   "explode": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "file": "drone.glb",
+   "triangles": 200,
+   "bbox_mm": [
+    [
+     8.0,
+     112.0,
+     119.5
+    ],
+    [
+     21.0,
+     138.0,
+     124.0
+    ]
+   ],
+   "size_mm": [
+    13.0,
+    26.0,
+    4.5
+   ]
+  },
+  {
+   "id": "esc-ties",
+   "label": "ESC cable ties",
+   "group": "Power",
+   "explode": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "file": "drone.glb",
+   "triangles": 4608,
+   "bbox_mm": [
+    [
+     -58.64,
+     66.5,
+     115.36
+    ],
+    [
+     24.64,
+     133.5,
+     125.64
+    ]
+   ],
+   "size_mm": [
+    83.3,
+    67.0,
+    10.3
+   ]
+  },
+  {
+   "id": "battery-gland",
+   "label": "Battery cable gland",
+   "group": "Power",
+   "explode": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "file": "drone.glb",
+   "triangles": 188,
+   "bbox_mm": [
+    [
+     13.0,
+     59.0,
+     160.5
+    ],
+    [
+     21.5,
+     64.5,
+     169.5
+    ]
+   ],
+   "size_mm": [
+    8.5,
+    5.5,
+    9.0
+   ]
+  },
+  {
+   "id": "pm06-pads",
+   "label": "PM06 pads (battery, ESCs, power out)",
+   "group": "Power",
+   "explode": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "file": "drone.glb",
+   "triangles": 168,
+   "bbox_mm": [
+    [
+     -31.0,
+     83.5,
+     123.2
+    ],
+    [
+     -7.7,
+     116.5,
+     123.3
+    ]
+   ],
+   "size_mm": [
+    23.3,
+    33.0,
+    0.1
+   ]
+  },
+  {
+   "id": "gcu",
+   "label": "D-80Pro GCU (size assumed) and strap",
+   "group": "Camera interface",
+   "explode": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "file": "drone.glb",
+   "triangles": 768,
+   "bbox_mm": [
+    [
+     -75.0,
+     78.4,
+     76.6
+    ],
+    [
+     -48.6,
+     121.6,
+     94.6
+    ]
+   ],
+   "size_mm": [
+    26.4,
+    43.2,
+    18.0
+   ]
+  },
+  {
+   "id": "camera-connector",
+   "label": "Gimbal plug (on the camera connector)",
+   "group": "Camera interface",
+   "explode": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "file": "drone.glb",
+   "triangles": 376,
+   "bbox_mm": [
+    [
+     -49.4,
+     90.8,
+     77.6
+    ],
+    [
+     -41.4,
+     107.6,
+     82.8
+    ]
+   ],
+   "size_mm": [
+    8.0,
+    16.8,
+    5.2
+   ]
+  },
+  {
+   "id": "hardware",
+   "label": "Screws, nuts, washers, inserts",
+   "group": "Flight controller",
+   "explode": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "file": "drone.glb",
+   "triangles": 28152,
+   "bbox_mm": [
+    [
+     -70.35,
+     22.9,
+     110.5
+    ],
+    [
+     29.75,
+     187.84,
+     174.55
+    ]
+   ],
+   "size_mm": [
+    100.1,
+    164.9,
+    64.1
+   ]
+  },
+  {
+   "id": "plugs-camera-interface",
+   "label": "Camera interface plugs",
+   "group": "Camera interface",
+   "explode": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "file": "drone.glb",
+   "triangles": 128,
+   "bbox_mm": [
+    [
+     -73.0,
+     82.2,
+     78.4
+    ],
+    [
+     -62.0,
+     131.0,
+     92.47
+    ]
+   ],
+   "size_mm": [
+    11.0,
+    48.8,
+    14.1
+   ]
+  },
+  {
+   "id": "plugs-flight-controller",
+   "label": "Flight controller plugs",
+   "group": "Flight controller",
+   "explode": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "file": "drone.glb",
+   "triangles": 140,
+   "bbox_mm": [
+    [
+     -66.7,
+     92.88,
+     159.3
+    ],
+    [
+     63.0,
+     192.3,
+     221.5
+    ]
+   ],
+   "size_mm": [
+    129.7,
+    99.4,
+    62.2
+   ]
+  },
+  {
+   "id": "plugs-power",
+   "label": "Power plugs",
+   "group": "Power",
+   "explode": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "file": "drone.glb",
+   "triangles": 3432,
+   "bbox_mm": [
+    [
+     -41.3,
+     14.45,
+     72.4
+    ],
+    [
+     17.8,
+     109.62,
+     166.0
+    ]
+   ],
+   "size_mm": [
+    59.1,
+    95.2,
+    93.6
+   ]
+  },
+  {
+   "id": "cable-ethernet",
+   "label": "Ethernet: Orange Pi 5 -> GCU",
+   "group": "Wiring",
+   "explode": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "file": "drone.glb",
+   "triangles": 2352,
+   "bbox_mm": [
+    [
+     -110.85,
+     25.08,
+     76.0
+    ],
+    [
+     -68.15,
+     82.2,
+     91.35
+    ]
+   ],
+   "size_mm": [
+    42.7,
+    57.1,
+    15.3
+   ]
+  },
+  {
+   "id": "cable-gimbal",
+   "label": "Gimbal lead: GCU -> camera head",
+   "group": "Wiring",
+   "explode": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "file": "drone.glb",
+   "triangles": 1608,
+   "bbox_mm": [
+    [
+     -67.05,
+     61.65,
+     77.75
+    ],
+    [
+     -42.95,
+     90.81,
+     88.46
+    ]
+   ],
+   "size_mm": [
+    24.1,
+    29.2,
+    10.7
+   ]
+  },
+  {
+   "id": "cable-gcu-control",
+   "label": "Control: carrier J4 -> GCU",
+   "group": "Wiring",
+   "explode": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "file": "drone.glb",
+   "triangles": 3696,
+   "bbox_mm": [
+    [
+     -129.55,
+     117.8,
+     60.4
+    ],
+    [
+     -63.0,
+     193.92,
+     82.15
+    ]
+   ],
+   "size_mm": [
+    66.6,
+    76.1,
+    21.7
+   ]
+  },
+  {
+   "id": "cable-camera-power",
+   "label": "17 V: carrier J3 -> GCU",
+   "group": "Wiring",
+   "explode": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "file": "drone.glb",
+   "triangles": 2688,
+   "bbox_mm": [
+    [
+     -109.45,
+     130.97,
+     57.99
+    ],
+    [
+     -63.66,
+     187.03,
+     91.1
+    ]
+   ],
+   "size_mm": [
+    45.8,
+    56.1,
+    33.1
+   ]
+  },
+  {
+   "id": "cable-telem2",
+   "label": "TELEM2: carrier J5 -> Pixhawk 6C",
+   "group": "Wiring",
+   "explode": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "file": "drone.glb",
+   "triangles": 3312,
+   "bbox_mm": [
+    [
+     -77.85,
+     130.55,
+     60.5
+    ],
+    [
+     -55.3,
+     180.46,
+     162.95
+    ]
+   ],
+   "size_mm": [
+    22.6,
+    49.9,
+    102.4
+   ]
+  },
+  {
+   "id": "cable-gps",
+   "label": "GPS: module -> Pixhawk GPS1",
+   "group": "Wiring",
+   "explode": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "file": "drone.glb",
+   "triangles": 3216,
+   "bbox_mm": [
+    [
+     27.7,
+     97.75,
+     155.39
+    ],
+    [
+     77.6,
+     164.25,
+     217.21
+    ]
+   ],
+   "size_mm": [
+    49.9,
+    66.5,
+    61.8
+   ]
+  },
+  {
+   "id": "cable-fc-power",
+   "label": "Power: PM06 -> Pixhawk POWER1",
+   "group": "Wiring",
+   "explode": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "file": "drone.glb",
+   "triangles": 3048,
+   "bbox_mm": [
+    [
+     -53.37,
+     92.45,
+     123.25
+    ],
+    [
+     -41.3,
+     204.72,
+     163.05
+    ]
+   ],
+   "size_mm": [
+    12.1,
+    112.3,
+    39.8
+   ]
+  },
+  {
+   "id": "cable-fc-pwm",
+   "label": "PWM: Pixhawk I/O PWM OUT -> PM06 PWM IN",
+   "group": "Wiring",
+   "explode": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "file": "drone.glb",
+   "triangles": 3192,
+   "bbox_mm": [
+    [
+     -51.6,
+     102.85,
+     123.25
+    ],
+    [
+     -22.85,
+     204.96,
+     163.15
+    ]
+   ],
+   "size_mm": [
+    28.8,
+    102.1,
+    39.9
+   ]
+  },
+  {
+   "id": "cable-battery-discharge",
+   "label": "Battery discharge (12 AWG) -> XT60",
+   "group": "Wiring",
+   "explode": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "file": "drone.glb",
+   "triangles": 4448,
+   "bbox_mm": [
+    [
+     3.7,
+     17.82,
+     58.53
+    ],
+    [
+     20.9,
+     59.02,
+     165.08
+    ]
+   ],
+   "size_mm": [
+    17.2,
+    41.2,
+    106.5
+   ]
+  },
+  {
+   "id": "cable-battery-charge",
+   "label": "Battery charge (16 AWG) -> charge socket",
+   "group": "Wiring",
+   "explode": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "file": "drone.glb",
+   "triangles": 2016,
+   "bbox_mm": [
+    [
+     -24.98,
+     39.58,
+     159.73
+    ],
+    [
+     20.07,
+     59.02,
+     167.88
+    ]
+   ],
+   "size_mm": [
+    45.0,
+    19.4,
+    8.1
+   ]
+  },
+  {
+   "id": "cable-xt60-pm06",
+   "label": "Frame XT60 -> PM06 battery pads (14 AWG)",
+   "group": "Wiring",
+   "explode": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "file": "drone.glb",
+   "triangles": 2368,
+   "bbox_mm": [
+    [
+     -14.2,
+     51.2,
+     122.94
+    ],
+    [
+     15.3,
+     105.9,
+     137.97
+    ]
+   ],
+   "size_mm": [
+    29.5,
+    54.7,
+    15.0
+   ]
+  },
+  {
+   "id": "cable-carrier-power",
+   "label": "Battery: PM06 battery pads -> carrier J1",
+   "group": "Wiring",
+   "explode": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "file": "drone.glb",
+   "triangles": 6208,
+   "bbox_mm": [
+    [
+     -113.13,
+     20.83,
+     58.3
+    ],
+    [
+     -14.78,
+     104.92,
+     139.81
+    ]
+   ],
+   "size_mm": [
+    98.4,
+    84.1,
+    81.5
+   ]
+  },
+  {
+   "id": "cable-esc-rear-left",
+   "label": "ESC rear-left: power and signal from the PM06",
+   "group": "Wiring",
+   "explode": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "file": "drone.glb",
+   "triangles": 3024,
+   "bbox_mm": [
+    [
+     -52.77,
+     83.65,
+     120.29
+    ],
+    [
+     -22.85,
+     91.84,
+     132.49
+    ]
+   ],
+   "size_mm": [
+    29.9,
+    8.2,
+    12.2
+   ]
+  },
+  {
+   "id": "cable-motor-rear-left",
+   "label": "Motor rear-left: phase wires through the arm",
+   "group": "Wiring",
+   "explode": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "file": "drone.glb",
+   "triangles": 8208,
+   "bbox_mm": [
+    [
+     -192.86,
+     -73.86,
+     120.5
+    ],
+    [
+     -43.55,
+     61.35,
+     140.68
+    ]
+   ],
+   "size_mm": [
+    149.3,
+    135.2,
+    20.2
+   ]
+  },
+  {
+   "id": "cable-esc-rear-right",
+   "label": "ESC rear-right: power and signal from the PM06",
+   "group": "Wiring",
+   "explode": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "file": "drone.glb",
+   "triangles": 3024,
+   "bbox_mm": [
+    [
+     -52.77,
+     108.16,
+     120.29
+    ],
+    [
+     -22.85,
+     116.35,
+     132.49
+    ]
+   ],
+   "size_mm": [
+    29.9,
+    8.2,
+    12.2
+   ]
+  },
+  {
+   "id": "cable-motor-rear-right",
+   "label": "Motor rear-right: phase wires through the arm",
+   "group": "Wiring",
+   "explode": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "file": "drone.glb",
+   "triangles": 8256,
+   "bbox_mm": [
+    [
+     -192.83,
+     138.65,
+     120.5
+    ],
+    [
+     -43.55,
+     273.87,
+     140.51
+    ]
+   ],
+   "size_mm": [
+    149.3,
+    135.2,
+    20.0
+   ]
+  },
+  {
+   "id": "cable-esc-front-left",
+   "label": "ESC front-left: power and signal from the PM06",
+   "group": "Wiring",
+   "explode": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "file": "drone.glb",
+   "triangles": 3456,
+   "bbox_mm": [
+    [
+     -15.75,
+     83.65,
+     120.15
+    ],
+    [
+     18.78,
+     94.01,
+     128.95
+    ]
+   ],
+   "size_mm": [
+    34.5,
+    10.4,
+    8.8
+   ]
+  },
+  {
+   "id": "cable-motor-front-left",
+   "label": "Motor front-left: phase wires through the arm",
+   "group": "Wiring",
+   "explode": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "file": "drone.glb",
+   "triangles": 8016,
+   "bbox_mm": [
+    [
+     9.55,
+     -73.37,
+     120.5
+    ],
+    [
+     153.85,
+     63.35,
+     140.68
+    ]
+   ],
+   "size_mm": [
+    144.3,
+    136.7,
+    20.2
+   ]
+  },
+  {
+   "id": "cable-esc-front-right",
+   "label": "ESC front-right: power and signal from the PM06",
+   "group": "Wiring",
+   "explode": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "file": "drone.glb",
+   "triangles": 3456,
+   "bbox_mm": [
+    [
+     -15.75,
+     106.21,
+     120.15
+    ],
+    [
+     18.78,
+     116.35,
+     128.97
+    ]
+   ],
+   "size_mm": [
+    34.5,
+    10.1,
+    8.8
+   ]
+  },
+  {
+   "id": "cable-motor-front-right",
+   "label": "Motor front-right: phase wires through the arm",
+   "group": "Wiring",
+   "explode": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "file": "drone.glb",
+   "triangles": 7968,
+   "bbox_mm": [
+    [
+     9.55,
+     136.65,
+     120.5
+    ],
+    [
+     153.86,
+     273.87,
+     140.48
+    ]
+   ],
+   "size_mm": [
+    144.3,
+    137.2,
+    20.0
+   ]
+  },
+  {
+   "id": "cable-ties",
+   "label": "Cable ties and tie bases",
+   "group": "Wiring",
+   "explode": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "note": "",
+   "file": "drone.glb",
+   "triangles": 25296,
+   "bbox_mm": [
+    [
+     -76.03,
+     19.08,
+     81.97
+    ],
+    [
+     82.85,
+     159.64,
+     191.36
+    ]
+   ],
+   "size_mm": [
+    158.9,
+    140.6,
+    109.4
+   ]
+  }
+ ],
+ "stack_bytes": 887040,
+ "drone_bytes": 5100464
+}
