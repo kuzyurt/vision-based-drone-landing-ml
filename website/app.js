@@ -142,7 +142,7 @@ if ( player ) {
 	const loadingText = player.querySelector( '[data-load-text]' );
 	const spinner = player.querySelector( '.player-spinner' );
 	const canHide = matchMedia( '(hover: hover) and (pointer: fine)' ).matches;
-	let objectUrl = '', loading = null, attempt = 0, rate = 1, quietTimer = 0;
+	let objectUrl = '', loading = null, attempt = 0, rate = 4, quietTimer = 0;
 	video.muted = true;
 
 	const clock = ( seconds ) => {

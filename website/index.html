@@ -129,28 +129,28 @@
 <section class="band" id="electronics">
 	<div class="wrap">
 		<h2 data-i18n="elec.h2">Flight electronics</h2>
-		<p class="lead narrow" data-i18n="elec.lead">Three new parts turn the drone into a computer that can fly itself: a carrier board, a printed case and a LoRa radio. The board takes the 4S battery, protects it, and supplies the computer, the camera and the autopilot.</p>
+		<p class="lead narrow" data-i18n="elec.lead">The landing policy needs a computer on board: an Orange Pi 5, a carrier board, a printed case and a LoRa radio. The board takes the 4S pack, protects it, and feeds the computer, the camera and the radio. None of it has been built or flown yet.</p>
 
 		<div class="shots">
 			<figure class="shot full">
 				<img src="assets/drone-render.jpg" alt="The X500 drone with the printed case for the flight computer" loading="lazy" data-i18n-attr="alt:elec.drone.alt">
-				<figcaption><b data-i18n="elec.drone.t">The whole aircraft</b><span data-i18n="elec.drone.s">A Holybro X500 V2 with the printed case on the payload rails, next to the Pixhawk 6C and the GPS.</span></figcaption>
+				<figcaption><b data-i18n="elec.drone.t">The whole aircraft</b><span data-i18n="elec.drone.s">A Holybro X500 V2 with the printed case under its frame, below the Pixhawk 6C and the GPS.</span></figcaption>
 			</figure>
 			<figure class="shot half">
 				<img src="assets/electronics-frame.jpg" alt="The printed case mounted between the drone's rails" loading="lazy" data-i18n-attr="alt:elec.frame.alt">
-				<figcaption><b data-i18n="elec.frame.t">On the drone</b><span data-i18n="elec.frame.s">Four clamps hold the case to the rails; computer and board sit inside as one stack.</span></figcaption>
+				<figcaption><b data-i18n="elec.frame.t">Under the drone</b><span data-i18n="elec.frame.s">The case hangs from the rails below the frame; computer and board sit inside as one stack.</span></figcaption>
 			</figure>
 			<figure class="shot half">
 				<img src="assets/electronics-board.jpg" alt="Render of the FE-1 carrier board" loading="lazy" data-i18n-attr="alt:elec.board.alt">
-				<figcaption><b data-i18n="elec.board.t">The carrier board</b><span data-i18n="elec.board.s">FE-1 rev B, 100 × 62 mm on two layers: battery protection, 5 V for the computer, 17 V for the camera, and every connector.</span></figcaption>
+				<figcaption><b data-i18n="elec.board.t">The carrier board</b><span data-i18n="elec.board.s">FE-1 rev B, 100 × 62 mm on two layers: battery protection, 5 V for the computer, 17 V for the camera, the radio and every connector.</span></figcaption>
 			</figure>
 			<figure class="shot third">
 				<img src="assets/electronics-exploded.jpg" alt="Exploded view of the case, its lid, the Orange Pi 5 and the carrier board" loading="lazy" data-i18n-attr="alt:elec.stack.alt">
-				<figcaption><b data-i18n="elec.stack.t">The stack, apart</b><span data-i18n="elec.stack.s">Case, lid, Orange Pi 5, carrier board and screws.</span></figcaption>
+				<figcaption><b data-i18n="elec.stack.t">The stack, apart</b><span data-i18n="elec.stack.s">Case, Orange Pi 5, carrier board, lid, and the screws and standoffs between them.</span></figcaption>
 			</figure>
 			<figure class="shot wide">
 				<img src="assets/electronics-schematic.png" alt="Schematic of the FE-1 carrier board" loading="lazy" data-i18n-attr="alt:elec.schematic.alt">
-				<figcaption><b data-i18n="elec.schematic.t">The circuit</b><span data-i18n="elec.schematic.s">Power and signal paths in KiCad — the same file the board is made from.</span></figcaption>
+				<figcaption><b data-i18n="elec.schematic.t">The circuit</b><span data-i18n="elec.schematic.s">Power and signal paths in KiCad — the same project the board comes from.</span></figcaption>
 			</figure>
 		</div>
 
@@ -265,10 +265,10 @@
 						</button>
 						<span class="player-time">0:00 / 0:00</span>
 						<div class="player-speeds" role="group" aria-label="Playback speed" data-i18n-attr="aria-label:play.player.speed">
-							<button type="button" data-speed="1" aria-pressed="true">1×</button>
+							<button type="button" data-speed="1" aria-pressed="false">1×</button>
 							<button type="button" data-speed="2" aria-pressed="false">2×</button>
 							<button type="button" data-speed="3" aria-pressed="false">3×</button>
-							<button type="button" data-speed="4" aria-pressed="false">4×</button>
+							<button type="button" data-speed="4" aria-pressed="true">4×</button>
 						</div>
 						<button class="player-btn" type="button" data-player-fs aria-label="Fullscreen" data-i18n-attr="aria-label:play.player.fullscreen">
 							<svg class="i-fs" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M20 15v5h-5M4 15v5h5"/></svg>
