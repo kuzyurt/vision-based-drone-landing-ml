@@ -2,6 +2,8 @@
 
 The FreeCAD model combines a Holybro X500 V2, Khadas Edge2 Basic, XIAO/SX1262 assembly, Lumenier battery and ALLXF camera. The selected reference purchase configuration uses **Pixhawk 6C**; 6X is an alternative kit, not a second controller.
 
+*This page describes the simulated X500 baseline, with the Khadas Edge2 as payload computer; the updated Orange Pi 5 and FE-1 carrier architecture is in [flight_electronics](../../flight_electronics/README.md), and the masses and budget here are unchanged.*
+
 Prices checked **5 October 2026**. USD maker prices are converted with the [ECB reference rate](https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html), **1 EUR = 1.1204 USD**. They are EUR equivalents, not checkout quotes. The Edge2 retailer price already includes VAT; the other maker import offers do not establish import taxes or shipping. The €9 radio price is the user's approximation.
 
 | Purchase unit | Qty | Reference EUR | Source / scope |
