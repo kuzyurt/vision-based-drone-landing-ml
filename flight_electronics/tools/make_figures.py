@@ -32,9 +32,9 @@ plt.rcParams.update({
     'axes.titleweight': 'bold', 'axes.titlesize': 11, 'axes.titlelocation': 'left'})
 
 
-def _save(fig, name, rect=None):
+def _save(fig, name, rect=None, tight=False):
     fig.tight_layout(rect=rect)
-    fig.savefig(MEDIA / name, facecolor='white')
+    fig.savefig(MEDIA / name, facecolor='white', bbox_inches='tight' if tight else None)
     plt.close(fig)
 
 
@@ -172,7 +172,7 @@ def timing():
     fig.suptitle('Decision latency: network on the NPU (blue) + control code on one A76 core (orange)',
                  x=0.5, ha='center', fontweight='bold', fontsize=11, color=TEXT)
     ax.grid(axis='y', visible=False)
-    _save(fig, 'sim_timing.png', rect=(0, 0, 1, 0.92))
+    _save(fig, 'sim_timing.png', rect=(0, 0, 1, 0.92), tight=True)
     return {r[0]: dict(npu_ms=r[1], cpu_ms=r[2], total_ms=r[1] + r[2]) for r in rows}
 
 

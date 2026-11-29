@@ -18,7 +18,7 @@ BLOCKS = {  # name: (x, y, w, h, title, subtitle, highlighted)
     'xiao': (650, 200, 210, 80, 'XIAO ESP32S3', '+ Wio-SX1262 LoRa', True),
     'camera': (300, 330, 250, 80, 'D-80Pro + GCU', 'gimbal camera, 14-53 V', False),
     'pixhawk': (650, 330, 210, 80, 'Pixhawk 6C', 'PX4 flight controller', False),
-    'boat': (960, 200, 160, 80, 'Boat beacon', 'LoRa 868 MHz', False),
+    'boat': (974, 200, 160, 80, 'Boat beacon', 'LoRa 868 MHz', False),
 }
 INNER = [(315, 80, 220, 34, 'protection: fuse, reverse FET, TVS'), (315, 125, 220, 34, '5 V / 5 A buck (TPS54560B)'),
          (315, 170, 220, 34, '17 V boost (TPS55340)')]
@@ -28,13 +28,13 @@ ARROWS = [  # (points, color, label, label_xy)
     ([(115, 270), (115, 330)], POWER, '', None),
     ([(200, 250), (250, 250), (250, 470), (755, 470), (755, 410)], POWER, '5.2 V', (690, 463)),
     ([(535, 142), (650, 100)], POWER, '5 V, 26-pin', (560, 108)),
-    ([(535, 142), (650, 240)], POWER, '5 V', (575, 205)),
+    ([(535, 142), (650, 240)], POWER, '5 V', (558, 205)),
     ([(425, 204), (425, 330)], POWER, '17 V, XT30', (432, 300)),
     ([(550, 350), (590, 350), (590, 125), (650, 125)], DATA, 'Ethernet video', (472, 318)),
     ([(550, 395), (625, 395), (625, 140), (650, 140)], DATA, 'UART4 GCU', (558, 418)),
     ([(860, 85), (950, 85), (950, 360), (860, 360)], DATA, 'UART1 MAVLink', (958, 330)),
     ([(755, 150), (755, 200)], DATA, 'UART3', (762, 180)),
-    ([(860, 240), (960, 240)], RADIO, 'LoRa', (893, 232)),
+    ([(860, 240), (974, 240)], RADIO, 'LoRa', (893, 232)),
 ]
 
 
