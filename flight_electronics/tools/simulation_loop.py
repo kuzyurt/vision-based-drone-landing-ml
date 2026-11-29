@@ -11,17 +11,17 @@ MEDIA = Path(__file__).resolve().parents[1] / 'media'
 BLUE, ORANGE = '#257de0', '#f47230'
 INK, MUTED, BOX, BORDER, NEW = '#191919', '#666666', '#f7f7f7', '#b8b8b8', '#fff6e0'
 
-WIDTH, HEIGHT = 1000, 530
-WORLD = (30, 165, 210, 110)
-HARDWARE = (380, 65, 340, 300)
-POLICY = (850, 165, 120, 110)
+WIDTH, HEIGHT = 1000, 470
+WORLD = (30, 150, 210, 110)
+HARDWARE = (380, 55, 340, 300)
+POLICY = (850, 150, 120, 110)
 TILES = (  # (x, y, title, subtitle)
-    (395, 119, 'Power', 'ngspice lockstep'),
-    (555, 119, 'Camera', 'RTSP latency &amp; drops'),
-    (395, 195, 'PX4 link', 'MAVLink 2'),
-    (555, 195, 'GCU', 'private protocol'),
-    (395, 271, 'Radio', 'LoRa + ESP32 firmware'),
-    (555, 271, 'Compute', 'RK3588S timing'),
+    (395, 109, 'Power', 'ngspice lockstep'),
+    (555, 109, 'Camera', 'RTSP latency &amp; drops'),
+    (395, 185, 'PX4 link', 'MAVLink 2'),
+    (555, 185, 'GCU', 'private protocol'),
+    (395, 261, 'Radio', 'LoRa + ESP32 firmware'),
+    (555, 261, 'Compute', 'RK3588S timing'),
 )
 TILE_W, TILE_H = 150, 64
 
@@ -70,23 +70,23 @@ def svg():
     parts.append(box(x, y, w, h, BOX))
     parts.append(text(x + 16, y + 61, 'Policy', 16, weight='700'))
 
-    parts.append(arrow(240, 205, 380, 205, BLUE))
-    parts.append(arrow(380, 265, 240, 265, ORANGE))
-    parts.append(arrow(720, 205, 850, 205, BLUE))
-    parts.append(arrow(850, 265, 720, 265, ORANGE))
+    parts.append(arrow(240, 175, 380, 175, BLUE))
+    parts.append(arrow(380, 235, 240, 235, ORANGE))
+    parts.append(arrow(720, 175, 850, 175, BLUE))
+    parts.append(arrow(850, 235, 720, 235, ORANGE))
 
-    for value, baseline in (('frame, PX4 state,', 178), ('gimbal, radio', 191)):
-        parts.append(text(310, baseline, value, 11, anchor='middle'))
-    for value, baseline in (('executed PX4 &amp;', 284), ('gimbal commands', 297)):
-        parts.append(text(310, baseline, value, 11, anchor='middle'))
-    for value, baseline in (('delayed frame,', 165), ('telemetry, angles,', 178), ('beacon', 191)):
-        parts.append(text(785, baseline, value, 11, anchor='middle'))
-    parts.append(text(785, 284, '6 commands', 11, anchor='middle'))
+    for value, baseline in (('frame, PX4 state,', 148), ('gimbal, radio', 161)):
+        parts.append(text(310, baseline, value, 12, anchor='middle'))
+    for value, baseline in (('executed PX4 &amp;', 254), ('gimbal commands', 267)):
+        parts.append(text(310, baseline, value, 12, anchor='middle'))
+    for value, baseline in (('delayed frame,', 125), ('telemetry, angles,', 138), ('beacon', 151)):
+        parts.append(text(785, baseline, value, 12, anchor='middle'))
+    parts.append(text(785, 254, '6 commands', 12, anchor='middle'))
 
-    parts.append(f'<line x1="30" y1="470" x2="60" y2="470" stroke="{BLUE}" stroke-width="3"/>')
-    parts.append(text(68, 475, 'state and data', 11))
-    parts.append(f'<line x1="210" y1="470" x2="240" y2="470" stroke="{ORANGE}" stroke-width="3"/>')
-    parts.append(text(248, 475, 'commands', 11))
+    parts.append(f'<line x1="30" y1="415" x2="70" y2="415" stroke="{BLUE}" stroke-width="3"/>')
+    parts.append(text(78, 420, 'state and data', 13))
+    parts.append(f'<line x1="230" y1="415" x2="270" y2="415" stroke="{ORANGE}" stroke-width="3"/>')
+    parts.append(text(278, 420, 'commands', 13))
 
     parts.append('</svg>')
     return '\n'.join(parts)

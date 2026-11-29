@@ -1,49 +1,49 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 530" width="1000" height="530" font-family="Inter, Helvetica, Arial, sans-serif">
-<rect width="1000" height="530" fill="white"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 470" width="1000" height="470" font-family="Inter, Helvetica, Arial, sans-serif">
+<rect width="1000" height="470" fill="white"/>
 <defs>
 <marker id="a257de0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#257de0"/></marker>
 <marker id="af47230" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#f47230"/></marker>
 </defs>
-<rect x="30" y="165" width="210" height="110" rx="10" fill="#f7f7f7" stroke="#b8b8b8" stroke-width="1.5"/>
-<text x="44" y="205" font-size="16" fill="#191919" font-weight="700">World</text>
-<text x="44" y="227" font-size="12" fill="#666666">Realistic simulator,</text>
-<text x="44" y="245" font-size="12" fill="#666666">MuJoCo, or replay</text>
-<rect x="380" y="65" width="340" height="300" rx="10" fill="#fff6e0" stroke="#b8b8b8" stroke-width="1.5"/>
-<text x="396" y="93" font-size="15" fill="#191919" font-weight="700">Hardware simulation</text>
-<rect x="395" y="119" width="150" height="64" rx="6" fill="white" stroke="#b8b8b8"/>
-<text x="405" y="144" font-size="12.5" fill="#191919" font-weight="600">Power</text>
-<text x="405" y="163" font-size="10.5" fill="#666666">ngspice lockstep</text>
-<rect x="555" y="119" width="150" height="64" rx="6" fill="white" stroke="#b8b8b8"/>
-<text x="565" y="144" font-size="12.5" fill="#191919" font-weight="600">Camera</text>
-<text x="565" y="163" font-size="10.5" fill="#666666">RTSP latency &amp; drops</text>
-<rect x="395" y="195" width="150" height="64" rx="6" fill="white" stroke="#b8b8b8"/>
-<text x="405" y="220" font-size="12.5" fill="#191919" font-weight="600">PX4 link</text>
-<text x="405" y="239" font-size="10.5" fill="#666666">MAVLink 2</text>
-<rect x="555" y="195" width="150" height="64" rx="6" fill="white" stroke="#b8b8b8"/>
-<text x="565" y="220" font-size="12.5" fill="#191919" font-weight="600">GCU</text>
-<text x="565" y="239" font-size="10.5" fill="#666666">private protocol</text>
-<rect x="395" y="271" width="150" height="64" rx="6" fill="white" stroke="#b8b8b8"/>
-<text x="405" y="296" font-size="12.5" fill="#191919" font-weight="600">Radio</text>
-<text x="405" y="315" font-size="10.5" fill="#666666">LoRa + ESP32 firmware</text>
-<rect x="555" y="271" width="150" height="64" rx="6" fill="white" stroke="#b8b8b8"/>
-<text x="565" y="296" font-size="12.5" fill="#191919" font-weight="600">Compute</text>
-<text x="565" y="315" font-size="10.5" fill="#666666">RK3588S timing</text>
-<rect x="850" y="165" width="120" height="110" rx="10" fill="#f7f7f7" stroke="#b8b8b8" stroke-width="1.5"/>
-<text x="866" y="226" font-size="16" fill="#191919" font-weight="700">Policy</text>
-<line x1="240" y1="205" x2="380" y2="205" stroke="#257de0" stroke-width="2.2" marker-end="url(#a257de0)"/>
-<line x1="380" y1="265" x2="240" y2="265" stroke="#f47230" stroke-width="2.2" marker-end="url(#af47230)"/>
-<line x1="720" y1="205" x2="850" y2="205" stroke="#257de0" stroke-width="2.2" marker-end="url(#a257de0)"/>
-<line x1="850" y1="265" x2="720" y2="265" stroke="#f47230" stroke-width="2.2" marker-end="url(#af47230)"/>
-<text x="310" y="178" font-size="11" fill="#191919" text-anchor="middle">frame, PX4 state,</text>
-<text x="310" y="191" font-size="11" fill="#191919" text-anchor="middle">gimbal, radio</text>
-<text x="310" y="284" font-size="11" fill="#191919" text-anchor="middle">executed PX4 &amp;</text>
-<text x="310" y="297" font-size="11" fill="#191919" text-anchor="middle">gimbal commands</text>
-<text x="785" y="165" font-size="11" fill="#191919" text-anchor="middle">delayed frame,</text>
-<text x="785" y="178" font-size="11" fill="#191919" text-anchor="middle">telemetry, angles,</text>
-<text x="785" y="191" font-size="11" fill="#191919" text-anchor="middle">beacon</text>
-<text x="785" y="284" font-size="11" fill="#191919" text-anchor="middle">6 commands</text>
-<line x1="30" y1="470" x2="60" y2="470" stroke="#257de0" stroke-width="3"/>
-<text x="68" y="475" font-size="11" fill="#191919">state and data</text>
-<line x1="210" y1="470" x2="240" y2="470" stroke="#f47230" stroke-width="3"/>
-<text x="248" y="475" font-size="11" fill="#191919">commands</text>
+<rect x="30" y="150" width="210" height="110" rx="10" fill="#f7f7f7" stroke="#b8b8b8" stroke-width="1.5"/>
+<text x="44" y="190" font-size="16" fill="#191919" font-weight="700">World</text>
+<text x="44" y="212" font-size="12" fill="#666666">Realistic simulator,</text>
+<text x="44" y="230" font-size="12" fill="#666666">MuJoCo, or replay</text>
+<rect x="380" y="55" width="340" height="300" rx="10" fill="#fff6e0" stroke="#b8b8b8" stroke-width="1.5"/>
+<text x="396" y="83" font-size="15" fill="#191919" font-weight="700">Hardware simulation</text>
+<rect x="395" y="109" width="150" height="64" rx="6" fill="white" stroke="#b8b8b8"/>
+<text x="405" y="134" font-size="12.5" fill="#191919" font-weight="600">Power</text>
+<text x="405" y="153" font-size="10.5" fill="#666666">ngspice lockstep</text>
+<rect x="555" y="109" width="150" height="64" rx="6" fill="white" stroke="#b8b8b8"/>
+<text x="565" y="134" font-size="12.5" fill="#191919" font-weight="600">Camera</text>
+<text x="565" y="153" font-size="10.5" fill="#666666">RTSP latency &amp; drops</text>
+<rect x="395" y="185" width="150" height="64" rx="6" fill="white" stroke="#b8b8b8"/>
+<text x="405" y="210" font-size="12.5" fill="#191919" font-weight="600">PX4 link</text>
+<text x="405" y="229" font-size="10.5" fill="#666666">MAVLink 2</text>
+<rect x="555" y="185" width="150" height="64" rx="6" fill="white" stroke="#b8b8b8"/>
+<text x="565" y="210" font-size="12.5" fill="#191919" font-weight="600">GCU</text>
+<text x="565" y="229" font-size="10.5" fill="#666666">private protocol</text>
+<rect x="395" y="261" width="150" height="64" rx="6" fill="white" stroke="#b8b8b8"/>
+<text x="405" y="286" font-size="12.5" fill="#191919" font-weight="600">Radio</text>
+<text x="405" y="305" font-size="10.5" fill="#666666">LoRa + ESP32 firmware</text>
+<rect x="555" y="261" width="150" height="64" rx="6" fill="white" stroke="#b8b8b8"/>
+<text x="565" y="286" font-size="12.5" fill="#191919" font-weight="600">Compute</text>
+<text x="565" y="305" font-size="10.5" fill="#666666">RK3588S timing</text>
+<rect x="850" y="150" width="120" height="110" rx="10" fill="#f7f7f7" stroke="#b8b8b8" stroke-width="1.5"/>
+<text x="866" y="211" font-size="16" fill="#191919" font-weight="700">Policy</text>
+<line x1="240" y1="175" x2="380" y2="175" stroke="#257de0" stroke-width="2.2" marker-end="url(#a257de0)"/>
+<line x1="380" y1="235" x2="240" y2="235" stroke="#f47230" stroke-width="2.2" marker-end="url(#af47230)"/>
+<line x1="720" y1="175" x2="850" y2="175" stroke="#257de0" stroke-width="2.2" marker-end="url(#a257de0)"/>
+<line x1="850" y1="235" x2="720" y2="235" stroke="#f47230" stroke-width="2.2" marker-end="url(#af47230)"/>
+<text x="310" y="148" font-size="12" fill="#191919" text-anchor="middle">frame, PX4 state,</text>
+<text x="310" y="161" font-size="12" fill="#191919" text-anchor="middle">gimbal, radio</text>
+<text x="310" y="254" font-size="12" fill="#191919" text-anchor="middle">executed PX4 &amp;</text>
+<text x="310" y="267" font-size="12" fill="#191919" text-anchor="middle">gimbal commands</text>
+<text x="785" y="125" font-size="12" fill="#191919" text-anchor="middle">delayed frame,</text>
+<text x="785" y="138" font-size="12" fill="#191919" text-anchor="middle">telemetry, angles,</text>
+<text x="785" y="151" font-size="12" fill="#191919" text-anchor="middle">beacon</text>
+<text x="785" y="254" font-size="12" fill="#191919" text-anchor="middle">6 commands</text>
+<line x1="30" y1="415" x2="70" y2="415" stroke="#257de0" stroke-width="3"/>
+<text x="78" y="420" font-size="13" fill="#191919">state and data</text>
+<line x1="230" y1="415" x2="270" y2="415" stroke="#f47230" stroke-width="3"/>
+<text x="278" y="420" font-size="13" fill="#191919">commands</text>
 </svg>
