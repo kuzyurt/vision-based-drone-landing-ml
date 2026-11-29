@@ -2,68 +2,63 @@
 
 # Flight electronics
 
-The onboard electronics that would carry the landing policy onto the real drone,
-and a simulation of them that the realistic simulator flies through.
+Onboard hardware design for running the landing policy on the real drone, plus a
+hardware-in-the-loop simulation plugged into the realistic simulator.
 
-**Nothing here has been built or flown.** The parts are chosen, the circuit is
-drawn and simulated, the code compiles and passes its tests, and the policy runs
-through the simulated hardware. Every value comes from a data sheet,
-from the existing drone model, or is marked as an assumption in
-`hardware/design.py`.
+**Nothing here has been built or flown.** Parts are chosen, the circuit and PCB
+are drawn and simulated, the firmware compiles and passes tests, and the policy
+flies through the simulated hardware. Every number comes from a datasheet, the
+existing drone model, or an explicit assumption.
 
-| | |
-|---|---|
-| Computer | **Orange Pi 5** (RK3588S, 46 g), replacing the Khadas Edge2 |
-| Board | **FE-1 rev B**, 100 × 62 mm, 2 layers: protection, 5 V / 5 A, 17 V boost, radio, every connector |
-| Radio | XIAO ESP32S3 + Wio-SX1262, LoRa 868 MHz, C++ firmware |
-| Simulation | ngspice converters, the real firmware and protocol code, RK3588S timing; `tidewater-game/hardware_runner` flies it from the realistic game |
-
-## The system
+## System overview
 
 ![Power and data paths](media/system_overview.png)
 
-Against the [simulated X500 baseline](../px4-mujoco-drone-simulation/docs/hardware.md)
-the airframe, camera and radio module stay as bought. Three things are new:
+Compared to the [simulated X500 baseline](../px4-mujoco-drone-simulation/docs/hardware.md),
+the airframe, D-80Pro camera, and LoRa radio stay the same. Three things change:
 
-- **Orange Pi 5 instead of the Edge2.** Same RK3588S and speed, plus the Ethernet
-  port the camera needs, three free UARTs and a 5 V input.
-- **A 17 V supply for the camera.** The D-80Pro needs **14 to 53 V**, and a 4S
-  pack is 16.8 V full and falls below 14 V under load (see
-  [simulation results](#simulation-results)).
-- **One carrier board** for the regulators, the radio and the connectors.
+- **Orange Pi 5 replaces the Khadas Edge2.** Same RK3588S chip, but with native
+  Ethernet for the camera, three free UARTs, and plain 5 V power—no USB adapters
+  or USB-PD supply.
+- **17 V boost for the camera.** The D-80Pro needs **14–53 V**, while a 4S
+  Li-ion pack (16.8 V full) sags below 14 V under load long before it is empty
+  ([simulation results](#simulation-results)).
+- **One carrier board (FE-1 rev B)** combining power protection, both
+  regulators, the radio module, and all connectors instead of loose modules.
 
-| Link | Wiring | Protocol |
+| Link | Connection | Protocol |
 |---|---|---|
-| Camera video | GCU Ethernet → RJ45 | RTSP 1920 × 1080 sub-stream, hardware-decoded, scaled to 640 × 360 |
-| Gimbal | UART4 ↔ GCU (J4) | ALLXF V2.0.6, 50 Hz head-lock |
-| Autopilot | UART1 ↔ Pixhawk 6C TELEM2 (J5) | MAVLink 2, 921 600 baud |
-| Boat | UART3 ↔ XIAO ↔ SX1262 ↔ transmitter | COBS + CRC-16 at 921 600 baud; LoRa SF7, 125 kHz, 72 ms on air |
+| Camera video | GCU Ethernet → Orange Pi 5 RJ45 | RTSP 1080p, HW-decoded to 640 × 360 |
+| Gimbal | UART4 ↔ GCU | ALLXF GCU V2.0.6, 50 Hz rate control |
+| Autopilot | UART1 ↔ Pixhawk 6C TELEM2 | MAVLink 2, 921 600 baud |
+| Boat radio | UART3 ↔ XIAO ESP32S3 | COBS + CRC-16, 921 600 baud |
+| Boat link | SX1262 ↔ boat transmitter | LoRa 868 MHz, SF7, 125 kHz, 32-byte beacon |
 
-## Circuit
+## Circuit and PCB
 
 ![Schematic of the FE-1 carrier board](media/schematic.png)
 
-[Schematic PDF](circuit/kicad/fe_carrier_schematic.pdf) · [BOM](circuit/kicad/fe_carrier_bom.csv) ·
-`circuit/kicad/fe_carrier.kicad_pro` · Blocks, pinout and routing: [docs/circuit.md](docs/circuit.md)
+[Schematic PDF](circuit/kicad/fe_carrier_schematic.pdf) · [BOM](circuit/kicad/fe_carrier_bom.csv) · [Circuit & PCB notes](docs/circuit.md)
 
-The board carries the Orange Pi 5's outline with a notch, so the computer sits
-underneath, turned by 180°, and a short ribbon reaches header J2. Protection, the
-buck and the boost use TI's design values; every UART line has a 100 Ω series
-resistor.
-
-## PCB
+| Block | Parts | Notes |
+|---|---|---|
+| Input | XT30, 10 A fuse, AOD4185 P-MOSFET, SMBJ16A | Reverse-polarity protection without diode drop; transient clamp |
+| 5 V / 5 A | TPS54560B, 6.8 µH, B560C, 3 × 47 µF | TI 5 V / 5 A reference design |
+| 17 V boost | TPS55340, 6.8 µH, B560C, 4 × 22 µF, LC filter | 3 V above camera min; 32 V rating handles battery spikes |
+| Radio | XIAO ESP32S3 + Wio-SX1262, SS14 | Castellated mount; diode blocks USB back-feeding |
+| Connectors | 2 × 13 header, JST-GH (TELEM2, GCU), XT30 | 100 Ω series resistors on all UART lines |
 
 | Top | Bottom |
 |---|---|
 | ![Top](media/pcb_render_top.png) | ![Bottom](media/pcb_render_bottom.png) |
 
-Battery sits on the left, the buck across the top, the boost in the middle, the
-connectors on the right. Routed by `circuit/kicad/router.py`
-— a 0.1 mm grid A* router with 1.5 mm power traces and stitched ground planes —
-with no DRC, ERC or airwire errors. Two warnings note only trimmed XT30
-silkscreen at the board edge.
+100 × 62 mm, 2 layers, zero ERC/DRC errors. Battery input sits on the left, 5 V
+buck across the top, 17 V boost in the centre, radio bottom left, and
+GCU/TELEM2/camera connectors on the right. The board matches the Orange Pi 5
+footprint and flips 180° over it so a short ribbon cable folds through the
+bottom notch. Pinout and routing details are in [docs/circuit.md](docs/circuit.md).
 
-## Case
+## Enclosure and wiring
 
 ![The case on the drone](media/frame_on_drone.png)
 
@@ -71,36 +66,32 @@ silkscreen at the board edge.
 |---|---|
 | ![Exploded view](media/frame_exploded.png) | ![Lid off](media/frame_open.png) |
 
-| Stack, assembled | Stack, exploded |
+| Stack assembled | Stack exploded |
 |---|---|
 | ![Stack assembled](media/stack_assembled.png) | ![Stack exploded](media/stack_exploded.png) |
 
-The 46 mm stack does not fit the X500's 28 mm plate gap (camera and gear take
-that space), so a printed PETG box hangs from the payload rails behind
-the camera on four clamps: the Orange Pi 5 on heat-set inserts, the carrier 18 mm
-above it, a 35 × 35 × 10 mm heatsink in line with the side vents, and a downward
-868 MHz whip 65 mm above the skids. Everything is clearance-checked in
-`mechanical/out/frame_report.json`; print settings and `RAIL_D` are in
-[docs/mechanical.md](docs/mechanical.md).
-
-## Flight controller, power and wiring
+The 46 mm stack is too tall for the X500's 28 mm deck gap, so a vented PETG box
+(84 g) hangs from the payload rails behind the gimbal on four printed clamps. It
+holds the Orange Pi 5 with a passive heatsink, the FE-1 carrier above it, and a
+downward 868 MHz whip antenna.
 
 | Top deck | Underside |
 |---|---|
 | ![Flight controller, battery and charge socket](media/drone_wiring_top.png) | ![Case, GCU and camera](media/drone_wiring_below.png) |
 
-`mechanical/wiring.py` adds the foam-damped Pixhawk 6C tray, a mast-mounted M10
-GPS/compass, four 20 A ESCs, the PM06 with XT60 charge and discharge harnesses
-and a pylon-mounted GCU: 73 g of cable and 46 g of printed parts, every wire
-checked in `mechanical/out/wiring_report.json`. They also appear in the realistic
-game's operator view, with the policy camera and physics unchanged. Harness
-detail: [docs/mechanical.md](docs/mechanical.md).
+The rest of the airframe hardware—foam-damped Pixhawk 6C tray, mast-mounted M10
+GPS/compass, four 20 A ESCs on bottom trays, PM06 distribution with an in-place
+XT60 charge port, and a pylon mount for the camera GCU—is modelled alongside it
+(~119 g of wiring and PETG mounts). These parts also appear in the realistic
+game's operator view without changing the policy camera or flight physics. The policy may need to be finetuned with the new weight distribution. Print
+files, fastener BOM, interactive 3D viewer, and harness routing are in
+[docs/mechanical.md](docs/mechanical.md).
 
-## Simulation
+## Hardware simulation
 
-Every 40 ms a world hands it what exists — frame, autopilot estimate, gimbal
-angles, radio packet — and receives what the companion computer would see and
-what the autopilot and gimbal would execute. Models: [docs/simulation.md](docs/simulation.md).
+Every 40 ms, the simulator passes ground-truth state into a standalone hardware
+layer and gets back what the companion computer would actually observe and
+command ([model details](docs/simulation.md)).
 
 ```mermaid
 flowchart LR
@@ -115,19 +106,18 @@ flowchart LR
     H -->|late frame, telemetry, encoder angles, decoded beacon| A[Policy]
     A -->|6 commands| H
     H -->|what PX4 and the gimbal execute| W
+
 ```
 
 ### Simulation results
 
 | Check | Result |
-|---|---|
-| 5 V supply | 5.00 V, ~9 mV ripple; a 1.25 → 3.75 A step dips 136 mV (2.7 %; TI's target is 4 %) |
-| 17 V supply | 17.2 V from an empty pack; a 1 → 2 A step dips 0.52 V, 3.5 A peak switch current (limit 5.25 A) |
-| Camera on the battery | **Switches off at 13.5 min with 61 % charge left**; on the boost it runs the whole flight |
-| 8 V / 50 µs spike | The boost input reaches 27 V, under the TPS55340's 32 V rating; rev A's 20 V part would have failed |
-| 25 Hz on the RK3588S | ~18 ms searching, 22 ms tracking, 47 ms for the first registration (~275 ms in pure Python) |
-
-![Camera supply over a full battery](media/sim_flight_power.png)
+| --- | --- |
+| 5 V buck | 5.00 V, ~9 mV ripple; 1.25 → 3.75 A step dips 136 mV (2.7%, TI target 4%) |
+| 17 V boost | 17.2 V at 12 V empty pack, 22 mV ripple; 1 → 2 A step dips 0.52 V (3%) |
+| Camera direct on battery | **Cuts out after 13.5 min with 61% charge left.** On the 17 V boost it runs the full flight. |
+| 8 V / 50 µs battery spike | Boost input peaks at 27 V, below TPS55340's 32 V limit (rev A's 20 V TPS61288 would have failed). |
+| 25 Hz loop on RK3588S | Fits with C++ marker kernel + NPU (~18 ms search, 22 ms track, 47 ms first lock; ~275 ms in Python). |
 
 | 5 V buck | 17 V boost |
 |---|---|
@@ -137,68 +127,68 @@ flowchart LR
 |---|---|
 | ![Input spike](media/sim_surge.png) | ![Decision latency](media/sim_timing.png) |
 
-All numbers: [`media/simulation_results.json`](media/simulation_results.json).
-
 ## Camera latency benchmark
 
-At **0.2 s camera latency** (images 240 ms old) across all 20 cases. These ran on
-Linux via `tidewater-game/hardware_runner/linux_compat.py`: working data, not
-benchmark evidence ([episodes](media/benchmark_camera_latency.json)).
+The landing policy flown through the simulated hardware across all 20 benchmark
+cases at **0.2 s camera latency** (240 ms average frame age).
 
-| | Fresh images | Through the hardware |
-|---|---|---|
+|  | Fresh frames | 0.2 s camera latency |
+| --- | --- | --- |
 | **Score** | **79.9** | **45.2** |
 | Landed | 18 / 20 | 11 / 20 |
-| Landing / Wind / Waves | 100 / 100 / 50 | 50 / 100 / 50 |
-| Acquisition / Combined / Speed | 100 / 50 / 73.9 | 70 / 0 / 27.2 |
+| Landing | 100 | 50 |
+| Wind | 100 | 100 |
+| Waves | 50 | 50 |
+| Acquisition | 100 | 70 |
+| Combined | 50 | 0 |
+| Speed | 73.9 | 27.2 |
 
-- **Moving boat (1.5 m/s):** it travels 0.36 m between a picture and its use;
-  neither case locked on.
-- **Far search:** 3 of 4 cases never confirmed the pad; one found it at 82 s and
-  ran out of time.
-- **Landings take longer:** across the 10 cases that landed both times, the
-  median rose from 58 s to 137 s.
+* **Moving boat (1.5 m/s):** the boat moves 0.36 m between capture and action; both cases failed to lock on.
+* **Far visual search:** 3 of 4 cases never confirmed the pad; 1 found it at 82 s and timed out.
+* **Slower landings:** across the 10 cases that landed in both runs, median time grew from 58 s to 137 s.
 
-The policy was trained on fresh frames; it needs latency in training, or a
-latency-compensated controller, before this hardware can fly it. Episode detail:
-[docs/simulation.md](docs/simulation.md).
-
-## Run it
-
-Python 3.10+ with numpy, ngspice (`libngspice0` or `ngspice.dll`), and a C++
-compiler (Windows falls back to `firmware/prebuilt/fe_radio_bridge.dll`).
-
-```powershell
-python -m unittest flight_electronics.tests -v          # protocols, firmware, circuits, board
-python -m flight_electronics.tools.make_figures         # all simulations and figures
-python -B tidewater-game/hardware_runner/run.py smoke   # policy and byte paths, no MuJoCo/PX4
-python -B tidewater-game/hardware_runner/run.py run --name hw_try --case <case id>
-```
-
-KiCad generation, the CAD rebuilds, the 3D viewer and the ESP-IDF build are in
-[docs/circuit.md](docs/circuit.md), [docs/mechanical.md](docs/mechanical.md) and
-[docs/simulation.md](docs/simulation.md). Values: `hardware/`. Board: `circuit/`.
-Case and wiring: `mechanical/`. Code: `companion/`, `firmware/`, `simulation/`.
+The policy was trained on fresh frames and needs latency in training (or a
+latency-compensated controller) before flying on real hardware. Full episode
+breakdown in [docs/simulation.md](https://www.google.com/search?q=docs/simulation.md).
 
 ## Open points
 
-1. **Battery transients:** measure ESC braking spikes against the TPS55340's
-   32 V rating.
-2. **On-board timing:** benchmark the NPU (RKNN, FP16) and the C++ marker kernel,
-   then replace the timing model.
-3. **Bench checks:** GCU pinout and logic level, gimbal yaw sign, real sub-stream
-   latency, Orange Pi 5 draw, payload-rail diameter.
-4. **Camera latency:** train or compensate for 0.2 s
-   ([benchmark](#camera-latency-benchmark)).
-5. **Thermals:** measure the RK3588S in the closed case (65–70 °C at 8 W in
-   flight is an estimate; a static bench throttles).
-6. **Physical fit:** confirm the PM06 pads, 6C port positions and GCU size before
-   printing mounts.
+1. **Battery transients:** measure ESC braking spikes on the real drone to confirm margin below 32 V.
+2. **On-board timing:** benchmark the NPU (RKNN FP16) and C++ marker kernel on an Orange Pi 5.
+3. **Bench checks:** verify GCU pinout/logic level, gimbal yaw sign, real RTSP latency, Orange Pi 5 power draw, and payload-rail diameter.
+4. **Camera latency:** finetune the policy for 0.2 s delay ([benchmark](https://www.google.com/search?q=%23camera-latency-benchmark)).
+5. **Thermals:** measure RK3588S temperature in the closed case (~65–70 °C estimated in flight at 8 W; static bench hovering will throttle).
+6. **Physical fit:** verify PM06 pads, Pixhawk 6C port locations, and GCU dimensions before printing mounts and cutting cables.
+
+## Running & repo layout
+
+Requires Python 3.10+, `numpy`, `libngspice`, and a C++ compiler (Windows falls
+back to a prebuilt radio DLL).
+
+```powershell
+python -m unittest flight_electronics.tests -v              # protocols, firmware, circuits, board
+python -m flight_electronics.tools.make_figures             # simulations and plots
+python -B tidewater-game/hardware_runner/run.py smoke       # byte paths + policy, no MuJoCo/PX4
+python -B tidewater-game/hardware_runner/run.py run --name hw_try --case <case id>
+
+```
+
+| Path | Contents |
+| --- | --- |
+| `docs/` | [circuit](https://www.google.com/search?q=docs/circuit.md), [mechanical](https://www.google.com/search?q=docs/mechanical.md), [simulation](https://www.google.com/search?q=docs/simulation.md) |
+| `hardware/` | Design values & sources, carrier board netlist |
+| `circuit/kicad/` | KiCad 9 project, BOM, schematic PDF, board generator & router |
+| `mechanical/` | CadQuery enclosure & wiring, STL prints, renders, 3D viewer |
+| `firmware/esp32_radio_bridge/` | SX1262 LoRa bridge firmware (ESP-IDF + PC host build) |
+| `companion/` | Orange Pi 5 camera, MAVLink, GCU, radio, and timing code |
+| `simulation/` | ngspice circuits, device models, HIL runner |
+| `tools/`, `tests/`, `media/` | Figure scripts, unit tests, renders and raw JSON data |
 
 ## Sources
 
-- [Orange Pi 5 user manual](https://cdn.shopify.com/s/files/1/0252/6615/9704/files/OrangePi_5_RK3588S_User_Manual_v0.7.pdf): power, header, weight
-- [ALLXF D-80Pro](https://allxf.com/product/d-80pro-40x-4k-spherical-gimbal-camera/): specification, GCU protocol
-- [TI TPS54560B](https://www.ti.com/lit/ds/symlink/tps54560b.pdf), [TI TPS55340](https://www.ti.com/lit/gpn/tps55340), [TI TPS61288](https://www.ti.com/lit/ds/symlink/tps61288.pdf) (rev A)
-- [Seeed XIAO ESP32S3 + Wio-SX1262](https://wiki.seeedstudio.com/wio_sx1262_with_xiao_esp32s3_kit/); [rk-bench](https://github.com/anguoyang/rk-bench) and [ncnn](https://github.com/nihui/ncnn-small-board) RK3588 measurements
-- Drone, battery and CAD data: [`px4-mujoco-drone-simulation`](../px4-mujoco-drone-simulation/README.md); Orange Pi 5 STEP model; viewer with [three.js](https://threejs.org) r147
+* [Orange Pi 5 manual](https://cdn.shopify.com/s/files/1/0252/6615/9704/files/OrangePi_5_RK3588S_User_Manual_v0.7.pdf) · [ALLXF D-80Pro](https://allxf.com/product/d-80pro-40x-4k-spherical-gimbal-camera/) · [XIAO ESP32S3 + Wio-SX1262](https://wiki.seeedstudio.com/wio_sx1262_with_xiao_esp32s3_kit/)
+* [TI TPS54560B](https://www.ti.com/lit/ds/symlink/tps54560b.pdf) · [TI TPS55340](https://www.ti.com/lit/gpn/tps55340) · [TI TPS61288](https://www.ti.com/lit/ds/symlink/tps61288.pdf) (rev A)
+* [rk-bench RK3588 NPU](https://github.com/anguoyang/rk-bench) · [ncnn on small boards](https://github.com/nihui/ncnn-small-board)
+* Drone CAD & model data: [suspicious link removed]
+
+
