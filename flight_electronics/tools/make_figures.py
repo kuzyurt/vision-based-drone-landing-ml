@@ -32,8 +32,8 @@ plt.rcParams.update({
     'axes.titleweight': 'bold', 'axes.titlesize': 11, 'axes.titlelocation': 'left'})
 
 
-def _save(fig, name):
-    fig.tight_layout()
+def _save(fig, name, rect=None):
+    fig.tight_layout(rect=rect)
     fig.savefig(MEDIA / name, facecolor='white')
     plt.close(fig)
 
@@ -164,14 +164,15 @@ def timing():
         ax.text(min(total, 70) + 0.8, i, f'{total:.0f} ms' + ('  (off scale)' if total > 70 else ''),
                 va='center', color=TEXT, fontsize=9)
     ax.axvline(40, color=RED, lw=1, ls='--')
-    ax.text(40.5, 3.45, '40 ms = one 25 Hz tick', color=TEXT, fontsize=9)
+    ax.text(40.5, 1.0, '40 ms = one 25 Hz tick', color=TEXT, fontsize=9, va='center')
     ax.set_yticks(range(len(rows)), [r[0] for r in rows])
     ax.invert_yaxis()
     ax.set_xlim(0, 80)
     ax.set_xlabel('Milliseconds per decision on the RK3588S (model)')
-    ax.set_title('Decision latency: network on the NPU (blue) + control code on one A76 core (orange)')
+    fig.suptitle('Decision latency: network on the NPU (blue) + control code on one A76 core (orange)',
+                 x=0.5, ha='center', fontweight='bold', fontsize=11, color=TEXT)
     ax.grid(axis='y', visible=False)
-    _save(fig, 'sim_timing.png')
+    _save(fig, 'sim_timing.png', rect=(0, 0, 1, 0.92))
     return {r[0]: dict(npu_ms=r[1], cpu_ms=r[2], total_ms=r[1] + r[2]) for r in rows}
 
 
