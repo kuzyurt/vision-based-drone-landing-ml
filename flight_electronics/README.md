@@ -93,21 +93,7 @@ Every 40 ms, the simulator passes ground-truth state into a standalone hardware
 layer and gets back what the companion computer would actually observe and
 command ([model details](docs/simulation.md)).
 
-```mermaid
-flowchart LR
-    W[World: realistic simulator, MuJoCo, or a replay] -->|frame, PX4 state, gimbal, radio packet| H
-    subgraph H[flight_electronics.simulation]
-      P[Power: ngspice in lockstep] --- C[Camera: RTSP latency, compression, drops]
-      C --- M[PX4 link: MAVLink 2 bytes]
-      M --- G[GCU: private protocol bytes, limits]
-      G --- R[LoRa channel + ESP32 firmware]
-      R --- T[RK3588S compute timing]
-    end
-    H -->|late frame, telemetry, encoder angles, decoded beacon| A[Policy]
-    A -->|6 commands| H
-    H -->|what PX4 and the gimbal execute| W
-
-```
+![The hardware-simulation loop: the world feeds frames, PX4 state, gimbal and radio to the simulation; the simulation returns what PX4 and the gimbal execute and hands the policy delayed frames, telemetry, angles and the beacon](media/simulation_loop.png)
 
 ### Simulation results
 
