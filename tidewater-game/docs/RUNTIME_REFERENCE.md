@@ -119,10 +119,13 @@ notices accompany their models and textures.
 
 After taking off, press **L** to hand the drone to the policy. The button changes
 to **Manual control**; press it to resume piloting. **Land** also cancels ML
-control. Boat control is independent of ML: route following keeps its normal
-1.5 m/s target, and manual throttles, steering, stop and auto/manual selection
-remain available while the policy flies. The drone's horizontal speed is
-limited to about 2 m/s, so it cannot catch or land on a much faster boat.
+control. Boat control is independent of ML, but the hull is held to 1.4 m/s
+whenever the aircraft is off the deck or the telemetry link is down. On deck and
+linked, route following keeps its usual 1.5 m/s target and manual throttles,
+steering, stop and auto/manual selection remain available. A takeoff may start
+while the boat is moving; the governor takes over once the aircraft lifts. The
+drone's horizontal speed is limited to about 2 m/s, so it cannot catch or land on
+a much faster boat.
 
 The game runs the final version of the policy: `public/policy/student.onnx`
 (main network and search head, SHA-256 in `public/policy/manifest.json`),
@@ -182,7 +185,8 @@ bounded recovery exhaustion or the mission deadline restores manual hold.
 Handoff preserves the measured altitude even after a recovery above the normal
 8 m manual ceiling. The declared static map only vetoes unsafe upward recovery;
 the sea-level/nominal-deck prior supplies no dynamic boat position or touchdown
-truth. Independent boat controls and the 1.5 m/s cruise remain unchanged.
+truth. Independent boat controls remain, with the 1.4 m/s airborne/link-down
+governor and the normal 1.5 m/s cruise on deck.
 
 Developer preparation: build `wasm/build_marker.sh` with the pinned Emscripten
 runtime, run `app/tools/export-student-policy.py` with the training dependencies

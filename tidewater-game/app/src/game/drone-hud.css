@@ -269,8 +269,8 @@
 	letter-spacing: .18em;
 	color: var(--ink-3);
 }
-#drone-hud .foot .keys { text-transform: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-#drone-hud .foot .right { display: flex; align-items: center; gap: 16px; margin-left: auto; white-space: nowrap; }
+#drone-hud .foot .keys { flex: 1 1 auto; min-width: 0; text-transform: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#drone-hud .foot .right { flex: 0 0 auto; display: flex; align-items: center; gap: 16px; margin-left: auto; white-space: nowrap; }
 #drone-hud .foot b { font-weight: 400; color: var(--ink-2); }
 
 /* ---- transients -------------------------------------------------------- */

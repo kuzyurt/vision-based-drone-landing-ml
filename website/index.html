@@ -72,42 +72,64 @@
 		<p class="lead narrow" data-i18n="how.lead">Two neural networks look at the camera image and report what they see. Control code and the PX4 autopilot do the flying. An earlier network that flew the drone directly failed all 12 test flights.</p>
 
 		<div class="arch" id="arch">
-			<svg class="arch-svg" viewBox="0 0 1180 330" role="img" aria-label="Signal flow: camera and drone sensors feed learned perception, then geometric localization, then the landing controller, then PX4, which drives the motors and the camera gimbal. The camera sees the result and the loop repeats 25 times per second." data-i18n-attr="aria-label:how.archAria">
+			<svg class="arch-svg" viewBox="0 0 1180 320" role="group" aria-label="Signal flow: camera and drone sensors feed learned perception, then geometric localization, then the landing controller, then PX4, which drives the motors and the camera gimbal. The camera sees the result and the loop repeats 25 times per second." data-i18n-attr="aria-label:how.archAria">
 				<defs>
-					<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker>
+					<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#7d939d"/></marker>
 				</defs>
-				<g class="links" fill="none" stroke="currentColor" stroke-width="2.5">
-					<path d="M200 105H246" marker-end="url(#ah)"/>
-					<path d="M446 105H492" marker-end="url(#ah)"/>
-					<path d="M692 105H738" marker-end="url(#ah)"/>
-					<path d="M938 105H984" marker-end="url(#ah)"/>
-					<path class="loop" d="M1080 170V262H100V176" marker-end="url(#ah)" stroke-dasharray="7 7"/>
+				<g class="links" fill="none" stroke="currentColor" stroke-width="1.5">
+					<path d="M211 84H245" marker-end="url(#ah)"/>
+					<path d="M451 84H485" marker-end="url(#ah)"/>
+					<path d="M691 84H725" marker-end="url(#ah)"/>
+					<path d="M931 84H965" marker-end="url(#ah)"/>
+					<path class="loop" d="M1070 148V212Q1070 232 1050 232H130Q110 232 110 212V160" marker-end="url(#ah)" stroke-dasharray="5 7"/>
 				</g>
-				<text class="loop-label" x="590" y="296" text-anchor="middle" data-i18n="how.loop">The drone moves, the camera sees a new image — 25 times per second</text>
-				<g class="node" data-node="sense" tabindex="0" role="button" aria-label="Camera and sensors" data-i18n-attr="aria-label:how.ariaCamera">
-					<rect x="0" y="40" width="200" height="130" rx="14"/>
-					<text x="100" y="92" text-anchor="middle" class="t" data-i18n="how.camera">Camera</text>
-					<text x="100" y="122" text-anchor="middle" class="s" data-i18n="how.cameraS">+ drone sensors</text>
+				<text class="loop-label" x="590" y="276" text-anchor="middle" data-i18n="how.loop">The drone moves, the camera sees a new image — 25 times per second</text>
+				<g class="node" data-node="sense" tabindex="0" role="button" aria-label="Camera and sensors" data-i18n-attr="aria-label:how.ariaCamera" transform="translate(15 0)">
+					<rect x="0" y="24" width="190" height="120" rx="14"/>
+					<g class="icon" transform="translate(20 44)" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+						<path d="M2.5 8.5h4l1.7-2.5h7.6l1.7 2.5h4v10h-19z"/>
+						<circle cx="12" cy="13.5" r="3.4"/>
+					</g>
+					<text x="20" y="96" class="t" data-i18n="how.camera">Camera</text>
+					<text x="20" y="118" class="s" data-i18n="how.cameraS">+ drone sensors</text>
 				</g>
-				<g class="node" data-node="see" tabindex="0" role="button" aria-label="Learned perception" data-i18n-attr="aria-label:how.ariaSee">
-					<rect x="246" y="40" width="200" height="130" rx="14"/>
-					<text x="346" y="92" text-anchor="middle" class="t" data-i18n="how.see">See</text>
-					<text x="346" y="122" text-anchor="middle" class="s" data-i18n="how.seeS">neural network</text>
+				<g class="node" data-node="see" tabindex="0" role="button" aria-label="Learned perception" data-i18n-attr="aria-label:how.ariaSee" transform="translate(255 0)">
+					<rect x="0" y="24" width="190" height="120" rx="14"/>
+					<g class="icon" transform="translate(20 44)" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+						<path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6S2 12 2 12z"/>
+						<circle cx="12" cy="12" r="2.6"/>
+					</g>
+					<text x="20" y="96" class="t" data-i18n="how.see">See</text>
+					<text x="20" y="118" class="s" data-i18n="how.seeS">neural network</text>
 				</g>
-				<g class="node" data-node="measure" tabindex="0" role="button" aria-label="Geometric localization" data-i18n-attr="aria-label:how.ariaMeasure">
-					<rect x="492" y="40" width="200" height="130" rx="14"/>
-					<text x="592" y="92" text-anchor="middle" class="t" data-i18n="how.measure">Measure</text>
-					<text x="592" y="122" text-anchor="middle" class="s" data-i18n="how.measureS">pad geometry</text>
+				<g class="node" data-node="measure" tabindex="0" role="button" aria-label="Geometric localization" data-i18n-attr="aria-label:how.ariaMeasure" transform="translate(495 0)">
+					<rect x="0" y="24" width="190" height="120" rx="14"/>
+					<g class="icon" transform="translate(20 44)" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+						<circle cx="12" cy="12" r="7"/>
+						<path d="M12 2.5v4M12 17.5v4M2.5 12h4M17.5 12h4"/>
+						<circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/>
+					</g>
+					<text x="20" y="96" class="t" data-i18n="how.measure">Measure</text>
+					<text x="20" y="118" class="s" data-i18n="how.measureS">pad geometry</text>
 				</g>
-				<g class="node" data-node="decide" tabindex="0" role="button" aria-label="Landing controller" data-i18n-attr="aria-label:how.ariaDecide">
-					<rect x="738" y="40" width="200" height="130" rx="14"/>
-					<text x="838" y="92" text-anchor="middle" class="t" data-i18n="how.decide">Decide</text>
-					<text x="838" y="122" text-anchor="middle" class="s" data-i18n="how.decideS">landing controller</text>
+				<g class="node" data-node="decide" tabindex="0" role="button" aria-label="Landing controller" data-i18n-attr="aria-label:how.ariaDecide" transform="translate(735 0)">
+					<rect x="0" y="24" width="190" height="120" rx="14"/>
+					<g class="icon" transform="translate(20 44)" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+						<path d="M12 2.5 21.5 12 12 21.5 2.5 12z"/>
+						<path d="M8 12l3 3 5-6"/>
+					</g>
+					<text x="20" y="96" class="t" data-i18n="how.decide">Decide</text>
+					<text x="20" y="118" class="s" data-i18n="how.decideS">landing controller</text>
 				</g>
-				<g class="node" data-node="fly" tabindex="0" role="button" aria-label="PX4 flight control" data-i18n-attr="aria-label:how.ariaFly">
-					<rect x="984" y="40" width="196" height="130" rx="14"/>
-					<text x="1082" y="92" text-anchor="middle" class="t" data-i18n="how.fly">Fly</text>
-					<text x="1082" y="122" text-anchor="middle" class="s" data-i18n="how.flyS">PX4 autopilot</text>
+				<g class="node" data-node="fly" tabindex="0" role="button" aria-label="PX4 flight control" data-i18n-attr="aria-label:how.ariaFly" transform="translate(975 0)">
+					<rect x="0" y="24" width="190" height="120" rx="14"/>
+					<g class="icon" transform="translate(20 44)" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+						<circle cx="12" cy="12" r="2.6"/>
+						<path d="M6.2 6.2 9.6 9.6M17.8 6.2 14.4 9.6M6.2 17.8 9.6 14.4M17.8 17.8 14.4 14.4"/>
+						<circle cx="4.8" cy="4.8" r="1.8"/><circle cx="19.2" cy="4.8" r="1.8"/><circle cx="4.8" cy="19.2" r="1.8"/><circle cx="19.2" cy="19.2" r="1.8"/>
+					</g>
+					<text x="20" y="96" class="t" data-i18n="how.fly">Fly</text>
+					<text x="20" y="118" class="s" data-i18n="how.flyS">PX4 autopilot</text>
 				</g>
 			</svg>
 			<div class="arch-detail" id="arch-detail" aria-live="polite"></div>
@@ -248,7 +270,7 @@
 		</div>
 		<figure class="play-video" id="watch">
 			<div class="player" data-player>
-				<video preload="none" playsinline poster="assets/gameplay-poster.jpg" data-src="assets/gameplay.mp4"></video>
+				<video preload="none" playsinline poster="assets/gameplay-poster.jpg" data-src="assets/gameplay.json"></video>
 				<button class="player-big" type="button" tabindex="-1" aria-hidden="true" data-player-play>
 					<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
 				</button>
@@ -336,32 +358,26 @@
 		<h2 data-i18n="story.h2">How it got here</h2>
 		<ol class="story">
 			<li>
-				<span class="when" data-i18n="story.s1when">Step 1</span>
 				<h3 data-i18n="story.s1t">Build the world</h3>
 				<p data-i18n="story.s1p">Drone and boat from CAD, water and wind physics, and the real PX4 autopilot in the loop.</p>
 			</li>
 			<li>
-				<span class="when" data-i18n="story.s2when">Step 2</span>
 				<h3 data-i18n="story.s2t">Let a network fly</h3>
 				<p data-i18n="story.s2p">A network trained to copy the teacher's commands failed all 12 test flights. Every small mistake changed what it saw next.</p>
 			</li>
 			<li>
-				<span class="when" data-i18n="story.s3when">Step 3</span>
 				<h3 data-i18n="story.s3t">Networks estimate, code flies</h3>
 				<p data-i18n="story.s3p">From here on the networks only estimate where the boat and the pad are; control code flies. The first version relied on the boat's radio: 7 of 20 landings, and none of the six missions without radio succeeded.</p>
 			</li>
 			<li>
-				<span class="when" data-i18n="story.s4when">Step 4</span>
 				<h3 data-i18n="story.s4t">Position from the camera</h3>
 				<p data-i18n="story.s4p">Estimate position from the camera alone: 11 of 20 landings, but only half of the search missions succeeded.</p>
 			</li>
 			<li>
-				<span class="when" data-i18n="story.s5when">Step 5</span>
 				<h3 data-i18n="story.s5t">Add a boat detector</h3>
 				<p data-i18n="story.s5p">A small network that marks every boat and picks out the target, trained on top of the existing main network. 18 of 20, camera only.</p>
 			</li>
 			<li>
-				<span class="when" data-i18n="story.s6when">Step 6</span>
 				<h3 data-i18n="story.s6t">One final version</h3>
 				<p data-i18n="story.s6p">The drone flies toward the boat's radio position when available and lets the camera confirm and land it. 18 of 20 again, and the same build flies in the realistic simulator.</p>
 			</li>

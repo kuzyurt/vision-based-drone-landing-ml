@@ -5,6 +5,7 @@ import {PolicyTelemetry} from './PolicyTelemetry.js';
 import {PolicyLandingResult} from './PolicyLandingResult.js';
 const vector=(a,i)=>Array.from(a.subarray(i*3,i*3+3));
 const viewPosition=p=>[p[0],p[2],-p[1]];
+const BOAT_CRUISE_MPS=1.5,BOAT_LANDING_MPS=1.4;
 export function pose(p,R) {return [R[0],R[1],R[2],p[0],R[6],R[7],R[8],p[2],-R[3],-R[4],-R[5],-p[1],0,0,0,1];}
 
 export class BrowserGame {
@@ -82,7 +83,25 @@ export class BrowserGame {
    mechanism_busy:positions.some((p,i)=>Math.abs(p-this.f.boatTargets[i])>.004 || Math.abs(this.f.servos[i]-this.f.boatTargets[i])>.0005)};
  }
  boatSpeed() {const velocity=this.f.velocity(this.c.boat.body,vector(this.d.xipos,this.c.boat.body));return Math.hypot(velocity[3],velocity[4]);}
- routeControl(drive=true) {
+ // The hull is held at 1.4 m/s while the aircraft is off the deck, or while the telemetry link
+ // is down. On deck with a link, the usual 1.5 m/s route ceiling and the player's manual
+ // throttles apply. The pilot may take off while the boat is moving; the limit starts when the
+ // land detector sees the aircraft lift.
+ boatLimit() {
+  const p=this.px4||{},r=this.radio,flying=!!(p.armed&&!p.landed),linked=!r||(r.enabled!==false&&!!r.connected);
+  return flying||!linked?BOAT_LANDING_MPS:BOAT_CRUISE_MPS;
+ }
+ // The power the route law uses at the limit. Manual motors are scaled to it (keeping the
+ // port/starboard ratio, so steering still works) instead of being cut to one value.
+ governorPower(limit) {
+  const speed=this.boatSpeed();
+  return clamp(2.8*limit**3+4*limit+12*(limit-speed)-70*Math.max(0,speed-limit),0,100);
+ }
+ governedMotors(limit) {
+  const power=this.governorPower(limit),peak=Math.max(...this.motors,0);
+  return peak>power?this.motors.map(v=>v*power/peak):[...this.motors];
+ }
+ routeControl(drive=true,limit=this.boatLimit()) {
   const {points,arc,length}=this.route,p=vector(this.d.xpos,this.c.boat.body),speed=this.boatSpeed();let index=0;
   while(index<arc.length && arc[index]<=this.progress)index++;
   const count=points.length-1;let distance=Infinity,projected=this.progress;
@@ -94,20 +113,20 @@ export class BrowserGame {
   const target=(this.progress+Math.max(12,5*speed))%length;index=0;while(index<arc.length-2 && arc[index+1]<target)index++;
   const u=(target-arc[index])/(arc[index+1]-arc[index]),goal=points[index].map((v,i)=>v+u*(points[index+1][i]-v));
   const R=this.d.xmat.subarray(this.c.boat.body*9,this.c.boat.body*9+9),yaw=Math.atan2(R[3],R[0]),desired=Math.atan2(goal[1]-p[1],goal[0]-p[0]);
-  const error=Math.atan2(Math.sin(desired-yaw),Math.cos(desired-yaw)),targetSpeed=1.5*Math.max(.35,Math.cos(error));
+  const error=Math.atan2(Math.sin(desired-yaw),Math.cos(desired-yaw)),targetSpeed=limit*Math.max(.35,Math.cos(error));
   this.targetSpeed=targetSpeed;
   // Tracking always runs (cross-track error and route status stay live); only the motors are
-  // route-following when the player has asked for it. 1.5 m/s is the hard cruise ceiling and the
-  // term below sheds power above it.
+  // route-following when the player has asked for it. The limit is the hard cruise ceiling and
+  // the term below sheds power above it.
   if(!drive)return;
-  const base=clamp(2.8*targetSpeed**3+4*targetSpeed+12*(targetSpeed-speed)-70*Math.max(0,speed-1.5),0,78),turn=clamp(60*error-85*this.f.velocity(this.c.boat.body,vector(this.d.xipos,this.c.boat.body))[2],-base,base);
+  const base=clamp(2.8*targetSpeed**3+4*targetSpeed+12*(targetSpeed-speed)-70*Math.max(0,speed-limit),0,78),turn=clamp(60*error-85*this.f.velocity(this.c.boat.body,vector(this.d.xipos,this.c.boat.body))[2],-base,base);
   this.f.power=[clamp(base+turn,0,100),clamp(base-turn,0,100)];
  }
  control() {
-  const p=this.px4,obs=p.observation();
-  	  if(this.takeoffPending && obs[0]) {this.takeoffPending=false;p.landingRequested=false;p.flightRequested=true;p.targetHeight=1.5;p.armRequestTime=this.d.time;p.lastArmTry=0;}
-	  if(p.armed && this.d.xpos[this.c.drone.base*3+2]>this.d.site_xpos[this.c.pad_site*3+2]+1)this.launchComplete=true;
-	  if(!obs[0])this.f.power=[0,0];else{this.routeControl(this.automatic);if(!this.automatic)this.f.power=[...this.motors];}
+  const p=this.px4,obs=p.observation(),limit=this.boatLimit();
+  if(this.takeoffPending && obs[0]) {this.takeoffPending=false;p.landingRequested=false;p.flightRequested=true;p.targetHeight=1.5;p.armRequestTime=this.d.time;p.lastArmTry=0;}
+  if(p.armed && this.d.xpos[this.c.drone.base*3+2]>this.d.site_xpos[this.c.pad_site*3+2]+1)this.launchComplete=true;
+  if(!obs[0])this.f.power=[0,0];else{this.routeControl(this.automatic,limit);if(!this.automatic)this.f.power=limit<BOAT_CRUISE_MPS?this.governedMotors(limit):[...this.motors];}
   if(!this.ml.enabled)p.pilot(this.mode==='drone'?this.keys:[],this.mode==='drone'?this.lookX:0,this.mode==='drone'?this.lookY:0);this.lookX=this.lookY=0;
  }
  async advance() {

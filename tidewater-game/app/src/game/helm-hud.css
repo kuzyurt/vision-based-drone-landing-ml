@@ -420,7 +420,7 @@
 	position: absolute;
 	left: 50%;
 	bottom: 42px;
-	width: min(640px, 68vw);
+	width: min(720px, calc(100vw - 2 * var(--pad)));
 	height: 56px;
 	display: flex;
 	align-items: center;
@@ -446,8 +446,8 @@
 	letter-spacing: .18em;
 	color: var(--ink-3);
 }
-#helm-hud .foot .keys { overflow: hidden; text-overflow: ellipsis; text-transform: none; white-space: nowrap; }
-#helm-hud .foot .right { display: flex; align-items: center; gap: 16px; margin-left: auto; white-space: nowrap; }
+#helm-hud .foot .keys { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; text-transform: none; white-space: nowrap; }
+#helm-hud .foot .right { flex: 0 0 auto; display: flex; align-items: center; gap: 16px; margin-left: auto; white-space: nowrap; }
 #helm-hud .foot button { padding: 2px 0; font-size: 10.5px; letter-spacing: .18em; color: var(--ink-3); }
 #helm-hud .foot button:hover { color: var(--ink); }
 

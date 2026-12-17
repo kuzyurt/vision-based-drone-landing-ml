@@ -21,19 +21,21 @@ Open **http://127.0.0.1:8000/** to look at the page alone.
   computer, memory and a 0.5 s GPU test decide between "ready", "probably
   slow" and "cannot run". "Watch the video" is always offered. The GPU line
   (`GOOD_GFLOPS`) is set from one laptop with Intel UHD graphics.
-- The video in the Play section plays `assets/gameplay.mp4` with a custom
-  player: scrub bar, 1x / 2x / 3x / 4x speed and fullscreen. The browser's own
-  controls are off. The film is fetched in full and played from a blob, because
-  pages.dev answers Range requests with the whole file; the scrubber then works
-  for the whole length. The recording is silent, 1280x720 and about 23 MB; the
-  site build still makes a 720p copy if a replacement is over the 25 MiB limit.
+- The video in the Play section is a 1080p recording (about 121 MB) split into
+  byte-identical parts under `assets/`, listed in `assets/gameplay.json`. Each
+  part is under Cloudflare's 25 MiB file limit; the player joins them into a
+  blob so the scrubber works for the whole film (pages.dev answers Range
+  requests with the whole file). The film downloads in the background after the
+  rest of the page has loaded, except with Save-Data or reduced data; a progress
+  state shows while it loads. The player has 1x / 2x / 3x / 4x speed and
+  fullscreen.
 - The hero film `assets/hero.mp4` is rendered from the game by
   `tidewater-game/app/tools/hero/`, with `assets/hero-poster.jpg` as poster fallback.
 
 ## Publish on Cloudflare Pages
 
 The site is the website at `/` and the game at `/play/`, about 1,700 files and
-270 MB, all under Cloudflare's 25 MiB file limit. Free plan, no traffic limit.
+390 MB, all under Cloudflare's 25 MiB file limit. Free plan, no traffic limit.
 
 Build, from the repository root:
 

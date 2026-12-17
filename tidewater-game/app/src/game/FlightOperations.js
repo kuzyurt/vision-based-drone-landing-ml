@@ -236,17 +236,16 @@ export class FlightOperations {
 				<div class="bar-row"><span>Platform</span><div class="bar"><i data-bind="plat-bar"></i></div><b data-bind="plat">0%</b></div>
 				<div class="bar-row"><span>Lids</span><div class="bar"><i data-bind="lids-bar"></i></div><b data-bind="lids">0%</b></div>
 				<div class="panel-actions">
-					<button class="act" type="button" data-action="lid" data-bind="lid-btn">Open lids</button>
-					<button class="act" type="button" data-action="platform" data-bind="plat-btn">Raise platform</button>
+					<button class="act" type="button" data-action="lid" data-bind="lid-btn">Lids · K</button>
+					<button class="act" type="button" data-action="platform" data-bind="plat-btn">Platform · J</button>
 				</div>
 				<div class="bilge" data-bind="bilge"><span>Bilge <b data-bind="bilge-l">—</b> L</span><span>Flow <b data-bind="flow">—</b> L/min</span></div>
 			</section>
 
 			<nav class="actions" aria-label="Helm actions">
-				<svg class="actions-frame" viewBox="0 0 640 56" preserveAspectRatio="none" aria-hidden="true"><path d="M32 55 L82 1 H558 L608 55"></path></svg>
-				<button class="act is-on" type="button" data-action="automatic" data-bind="auto-btn">Auto route · P</button>
-				<button class="act" type="button" data-action="manual" data-bind="manual-btn">Manual</button>
-				<button class="act" type="button" data-action="stop">Stop</button>
+				<svg class="actions-frame" viewBox="0 0 640 56" preserveAspectRatio="none" aria-hidden="true"><path d="M20 55 L56 1 H584 L620 55"></path></svg>
+				<button class="act is-on" type="button" data-action="autopilot" data-bind="auto-btn">Auto route · P</button>
+				<button class="act" type="button" data-action="stop">Stop · Space</button>
 				<button class="act" type="button" data-action="reset">Reset · Home</button>
 			</nav>
 
@@ -275,7 +274,7 @@ export class FlightOperations {
 				<div class="brand"><b>AERODOCK</b></div>
 				<div class="stats" aria-label="Flight data">
 					<div class="stat"><label>ALT</label><b><span data-bind="alt">—</span><i>m</i></b></div>
-					<div class="stat"><label>SPD</label><b><span data-bind="spd">—</span><i>km/h</i></b></div>
+					<div class="stat"><label>SPD</label><b><span data-bind="spd">—</span><i>m/s</i></b></div>
 					<div class="stat"><label>HDG</label><b><span data-bind="hdg">—</span><i>°</i></b></div>
 					<div class="stat"><label>SEP</label><b><span data-bind="sep">—</span><i>m</i></b></div>
 					<div class="stat"><label>BAT</label><b><span data-bind="batt">—</span><i>%</i></b></div>
@@ -370,7 +369,7 @@ export class FlightOperations {
 
 			<nav class="actions" aria-label="Flight actions">
 				<svg class="actions-frame" viewBox="0 0 720 56" preserveAspectRatio="none" aria-hidden="true"><path d="M36 55 L92 1 H628 L684 55"></path></svg>
-				<button class="hit" type="button" data-action="flight" data-bind="flight-btn">Take off</button>
+				<button class="hit" type="button" data-action="flight" data-bind="flight-btn">Take off · T</button>
 				<button class="hit" type="button" data-action="ml" data-bind="ml-btn">Policy · L</button>
 				<button class="hit" type="button" data-action="switch">Helm · B</button>
 			</nav>
@@ -379,7 +378,7 @@ export class FlightOperations {
 
 			<footer class="foot">
 				<span class="keys" data-bind="keys">WASD fly · R/F altitude · Q/E yaw · Mouse look</span>
-				<span class="right"><button class="mini hit" type="button" data-action="timing" data-bind="timing-btn">Record 10 s · Y</button><button class="mini hit" type="button" data-action="freecam">Free cam · V</button><button class="mini hit" type="button" data-action="shot">Frame · G</button><button class="mini hit" type="button" data-action="reset">Reset · Home</button></span>
+				<span class="right"><button class="mini hit" type="button" data-action="timing" data-bind="timing-btn">Timing 10 s · Y</button><button class="mini hit" type="button" data-action="freecam">Free cam · V</button><button class="mini hit" type="button" data-action="shot">Frame · G</button><button class="mini hit" type="button" data-action="reset">Reset · Home</button></span>
 			</footer>
 
 			<div class="toast" data-bind="toast" role="status"></div>
@@ -437,11 +436,11 @@ export class FlightOperations {
 					<span><kbd>Mouse</kbd>Camera</span>
 					<span><kbd>B</kbd>Helm</span>
 					<span><kbd>U</kbd>Boat camera</span>
-					<span><kbd>P</kbd>Auto route</span>
+					<span><kbd>P</kbd>Auto / manual</span>
 					<span><kbd>V</kbd>Free camera</span>
 					<span><kbd>G</kbd>Frame</span>
 					<span><kbd>Home</kbd>Reset</span>
-					<span><kbd>Z</kbd>Record session</span>
+					<span><kbd>Z</kbd>Log session</span>
 				</div>
 				<button class="fs-go" type="button">Start flight operations</button>
 				<div class="fs-status" data-bind="start-status" role="status">Browser PX4 · MuJoCo · WebGPU</div>
@@ -628,14 +627,8 @@ export class FlightOperations {
 		else if ( action === 'autopilot' ) this.setAutopilot( ! this.autopilot );
 		else if ( action === 'manual' ) this.setAutopilot( false );
 		else if ( action === 'automatic' ) this.setAutopilot( true );
-		else if ( action === 'stop' ) {
-
-			this.setAutopilot( false );
-			this.manualMotors = [ 0, 0 ];
-			this.bridge?.send( { motors: [ 0, 0 ] } );
-			this._toast( 'Motors stopped' );
-
-		} else if ( action === 'camera' ) this.toggleBoatCamera();
+		else if ( action === 'stop' ) this.stopMotors();
+		else if ( action === 'camera' ) this.toggleBoatCamera();
 		else if ( action === 'lid' ) this.toggleLid();
 		else if ( action === 'platform' ) this.togglePlatform();
 
@@ -779,6 +772,15 @@ export class FlightOperations {
 
 	}
 
+	stopMotors() {
+
+		this.setAutopilot( false );
+		this.manualMotors = [ 0, 0 ];
+		this.bridge?.send( { motors: [ 0, 0 ] } );
+		this._toast( 'Motors stopped' );
+
+	}
+
 	toggleLid() {
 
 		const boat = this.state?.boat;
@@ -835,11 +837,11 @@ export class FlightOperations {
 		const label=text=>{for(const button of buttons)button.textContent=text;};
 		for(const button of buttons)button.disabled=true;
 		try {
-			const report=await recordPerformance(this.app,{onProgress:seconds=>label(`Recording ${seconds} s…`)});
+			const report=await recordPerformance(this.app,{onProgress:seconds=>label(`Timing ${seconds} s…`)});
 			const response=await fetch(new URL('__timing',location.href),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(report)}).catch(()=>null);
 			if(response?.ok){label('Timing saved locally');this._toast('Timing saved to the local server');}
 			else {const url=URL.createObjectURL(new Blob([JSON.stringify(report,null,2)],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download='flight-timing.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);label('Timing report downloaded');}
-		}catch(error){label('Record 10 s');this._toast(error.message);}
+		}catch(error){label('Timing 10 s · Y');this._toast(error.message);}
 		finally{for(const button of buttons)button.disabled=false;}
 	}
 
@@ -856,7 +858,7 @@ export class FlightOperations {
 		if ( drone?.takeoff_pending ) return { label: 'Preparing takeoff…', action: 'land', busy: true };
 		if ( drone?.landing_requested ) return { label: 'Landing…', action: 'land', busy: true };
 		if ( drone?.armed ) return { label: 'Land', action: 'land', busy: false };
-		if ( drone?.flight_requested ) return { label: 'Cancel', action: 'land', busy: false };
+		if ( drone?.flight_requested ) return { label: 'Cancel takeoff', action: 'land', busy: false };
 		return { label: 'Take off', action: 'takeoff', busy: false };
 
 	}
@@ -924,6 +926,7 @@ export class FlightOperations {
 		if ( input.hit( 'KeyB' ) ) this.switchVehicle();
 		if ( input.hit( 'KeyC' ) && this.radio?.connected === false ) this.reconnect();
 		if ( input.hit( 'KeyP' ) && this.mode === 'boat' ) this.setAutopilot( ! this.autopilot );
+		if ( input.hit( 'Space' ) && this.mode === 'boat' ) this.stopMotors();
 		if ( input.hit( 'KeyU' ) && this.mode === 'boat' ) this.toggleBoatCamera();
 		// Every console action has a key: no HUD element needs the mouse.
 		if ( input.hit( 'KeyT' ) && this.mode === 'drone' ) this.toggleFlight();
@@ -1182,9 +1185,8 @@ export class FlightOperations {
 		this._hText( 'plat', `${ Math.round( platform * 100 ) }%` );
 		if ( this._hBind( 'lids-bar' ) ) this._hBind( 'lids-bar' ).style.width = `${ lids * 100 }%`;
 		this._hText( 'lids', `${ Math.round( lids * 100 ) }%` );
-		const open = lids > .978;
-		this._hText( 'lid-btn', open ? 'Close lids' : 'Open lids' );
-		this._hText( 'plat-btn', platform > .92 ? 'Lower platform' : 'Raise platform' );
+		this._hText( 'lid-btn', 'Lids · K' );
+		this._hText( 'plat-btn', 'Platform · J' );
 		const busy = !! boat?.mechanism_busy;
 		if ( this._hBind( 'lid-btn' ) ) this._hBind( 'lid-btn' ).disabled = busy;
 		if ( this._hBind( 'plat-btn' ) ) this._hBind( 'plat-btn' ).disabled = busy;
@@ -1211,12 +1213,12 @@ export class FlightOperations {
 			slider.disabled = ! state.ready;
 
 		}
+		this._hText( 'auto-btn', this.autopilot ? 'Auto route · P' : 'Manual · P' );
 		this._hBind( 'auto-btn' )?.classList.toggle( 'is-on', this.autopilot );
-		this._hBind( 'manual-btn' )?.classList.toggle( 'is-on', ! this.autopilot );
 		this._hText( 'cam', this.boatCamera === 'boat_dock' ? 'CAM · DOCK' : 'CAM · NAV' );
 		this._hText( 'keys', this.freeCamera
-			? 'FREE CAMERA · WASD MOVE · Q/E HEIGHT · SHIFT FAST · V FLIGHT CAMERA'
-			: 'W/S throttle · A/D steer · K lids · J platform · X radio' );
+			? 'FREE CAM · WASD MOVE · Q/E HEIGHT · V RETURN'
+			: 'W/S throttle · A/D steer · P auto/manual · Space stop · K lids · J platform · X radio' );
 
 	}
 
@@ -1236,8 +1238,7 @@ export class FlightOperations {
 		const signed = value => `${ value < 0 ? '−' : '+' }${ String( Math.abs( Math.round( value ) ) ).padStart( 4, '0' ) }`;
 
 		this._dText( 'alt', position ? position[ 1 ].toFixed( 1 ).padStart( 5, '0' ) : '—' );
-		this._dText( 'spd', drone && Number.isFinite( drone.speed ) ? ( drone.speed * 3.6 ).toFixed( 1 ).padStart( 5, '0' ) : '—' );
-		this._dText( 'spd-ms', drone && Number.isFinite( drone.speed ) ? `${ drone.speed.toFixed( 2 ) } m/s` : '' );
+		this._dText( 'spd', drone && Number.isFinite( drone.speed ) ? drone.speed.toFixed( 1 ).padStart( 5, '0' ) : '—' );
 		this._dText( 'hdg', heading === null ? '—' : String( Math.round( heading ) ).padStart( 3, '0' ) );
 		this._dText( 'sep', separation === null ? '—' : separation.toFixed( 0 ).padStart( 3, '0' ) );
 		this._dText( 'batt', Number.isFinite( drone?.battery_pct ) ? String( Math.round( drone.battery_pct ) ).padStart( 2, '0' ) : '—' );
@@ -1319,7 +1320,7 @@ export class FlightOperations {
 		this._dText( 'policy-warning-text', warning );
 
 		this._dText( 'keys', this.freeCamera
-			? 'FREE CAMERA · WASD MOVE · Q/E HEIGHT · SHIFT FAST · V FLIGHT CAMERA'
+			? 'FREE CAM · WASD MOVE · Q/E HEIGHT · V RETURN'
 			: mlActive || ml.loading
 				? 'L manual control · T land'
 				: 'WASD fly · R/F altitude · Q/E yaw · Mouse look · X radio' );
@@ -1334,7 +1335,7 @@ export class FlightOperations {
 		const mlButton = this._dBind( 'ml-btn' );
 		if ( mlButton ) {
 
-			mlButton.textContent = ml.loading ? 'Cancel · L' : ml.enabled ? 'Manual · L' : 'Policy · L';
+			mlButton.textContent = ml.loading ? 'Cancel ML · L' : ml.enabled ? 'Manual · L' : 'Policy · L';
 			mlButton.setAttribute( 'aria-pressed', String( mlActive ) );
 			mlButton.disabled = ! ( ml.loading || ml.enabled ) && ( ! state.ready || ! this.bridge?.cameraView || ! drone?.armed || drone.landed || drone.landing_requested || !! state.error );
 

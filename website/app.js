@@ -37,12 +37,82 @@ if ( heroVideo ) {
 const detail = document.getElementById( 'arch-detail' );
 const nodes = Array.from( document.querySelectorAll( '.arch-svg .node' ) );
 let currentStage = 'see';
+function stageTitle( key ) {
+
+	const raw = t( `stage.${ key }.title` );
+	const parts = raw.split( /\s*[—–]\s*/ );
+	const verb = parts.shift() || raw;
+	const phrase = parts.join( ' — ' );
+	return `<h3 aria-label="${ raw }"><span class="stage-verb">${ verb }</span>${ phrase ? `<span class="stage-phrase">${ phrase }</span>` : '' }</h3>`;
+
+}
+
+function seeOut( labelKey, values ) {
+
+	return `<div><dt>${ t( `stage.see.${ labelKey }` ) }</dt><dd>${ values.map( ( key ) => `<span>${ t( `stage.see.${ key }` ) }</span>` ).join( '' ) }</dd></div>`;
+
+}
+
+function seeHead( labelKey, count, copyKey, rows ) {
+
+	return `<article class="see-head">
+		<div class="see-head-top">
+			<h4>${ t( `stage.see.${ labelKey }` ) }</h4>
+			<p class="see-params"><b>${ count }</b>${ t( 'stage.see.params' ) }</p>
+		</div>
+		<p class="see-head-copy">${ t( `stage.see.${ copyKey }` ) }</p>
+		<dl class="see-out">${ rows.map( ( [ label, values ] ) => seeOut( label, values ) ).join( '' ) }</dl>
+	</article>`;
+
+}
+
+function seeStage() {
+
+	return `<section class="stage stage-see">
+		<header class="stage-head">
+			<div class="stage-title">${ stageTitle( 'see' ) }</div>
+		</header>
+		<div class="see-body">
+			<figure class="see-frame">
+				<div class="see-view">
+					<img src="assets/tidewater-boat.jpg" alt="${ t( 'stage.see.frameAlt' ) }" width="1280" height="720" loading="lazy" decoding="async">
+					<svg class="see-overlay" viewBox="0 0 100 56.25" preserveAspectRatio="none" aria-hidden="true">
+						<path class="see-boat-box" d="M25.78 36.2V35h2M52.06 35h2v1.2M54.06 45.2v1.2h-2M27.8 46.4h-2v-1.2" vector-effect="non-scaling-stroke"/>
+						<rect class="see-pad-box" x="36.4" y="35.8" width="12.6" height="2.9" rx=".3" vector-effect="non-scaling-stroke"/>
+						<path class="see-leader" d="M49.3 37.2H61.8" vector-effect="non-scaling-stroke"/>
+						<circle class="see-dot" cx="49.3" cy="37.2" r=".45"/>
+					</svg>
+					<span class="see-tag see-tag-boat"><b>${ t( 'stage.see.boxBoat' ) }</b>${ t( 'stage.see.boxTarget' ) }</span>
+					<span class="see-tag see-tag-pad">${ t( 'stage.see.mainOut1' ) }</span>
+				</div>
+			</figure>
+			<div class="see-reports">
+				${ seeHead( 'search', '~45k', 'searchCopy', [ [ 'output', [ 'searchOut1', 'searchOut2' ] ] ] ) }
+				${ seeHead( 'main', '~1.55M', 'mainCopy', [ [ 'output', [ 'mainOut1', 'mainOut2', 'mainOut3' ] ], [ 'memory', [ 'mainOut4' ] ] ] ) }
+			</div>
+		</div>
+	</section>`;
+
+}
+
 function showStage( key ) {
 
 	currentStage = key;
 	nodes.forEach( ( node ) => node.classList.toggle( 'on', node.dataset.node === key ) );
+	if ( key === 'see' ) {
+
+		detail.innerHTML = seeStage();
+		return;
+
+	}
 	const facts = [ 1, 2, 3 ].map( ( n ) => [ t( `stage.${ key }.f${ n }k` ), t( `stage.${ key }.f${ n }v` ) ] );
-	detail.innerHTML = `<div><h3>${ t( `stage.${ key }.title` ) }</h3><p>${ t( `stage.${ key }.text` ) }</p></div><ul>${ facts.map( ( [ k, v ] ) => `<li><b>${ k }</b><span>${ v }</span></li>` ).join( '' ) }</ul>`;
+	detail.innerHTML = `<section class="stage stage-generic">
+		<header class="stage-head">
+			<div class="stage-title"><p class="stage-kicker">${ t( `stage.${ key }.kicker` ) }</p>${ stageTitle( key ) }</div>
+			<p class="stage-summary">${ t( `stage.${ key }.text` ) }</p>
+		</header>
+		<dl class="stage-specs">${ facts.map( ( [ k, v ] ) => `<div><dt>${ k }</dt><dd>${ v }</dd></div>` ).join( '' ) }</dl>
+	</section>`;
 
 }
 
@@ -192,31 +262,80 @@ if ( player ) {
 
 	};
 
+	const fetchPart = async ( url, tries = 2 ) => {
+
+		try {
+
+			const response = await fetch( url, { cache: 'force-cache' } );
+			if ( ! response.ok ) throw new Error( `HTTP ${ response.status }` );
+			return response;
+
+		} catch ( error ) {
+
+			if ( tries <= 1 ) throw error;
+			await new Promise( ( resolve ) => setTimeout( resolve, 700 ) );
+			return fetchPart( url, tries - 1 );
+
+		}
+
+	};
+
 	const load = () => {
 
 		if ( objectUrl ) return Promise.resolve();
 		if ( loading ) return loading;
 		const id = ++attempt;
+		let lastPercent = -1;
 		showLoading( true, t( 'play.player.loading' ) );
-		loading = fetch( source )
+		loading = fetch( source, { cache: 'no-cache' } )
 			.then( ( response ) => {
 
 				if ( ! response.ok ) throw new Error( `HTTP ${ response.status }` );
-				if ( ! response.body || ! response.body.getReader ) return response.blob();
-				const total = Number( response.headers.get( 'content-length' ) ) || 0;
-				const reader = response.body.getReader();
+				return response.json();
+
+			} )
+			.then( async ( manifest ) => {
+
+				const parts = Array.isArray( manifest.parts ) ? manifest.parts : [];
+				if ( ! parts.length ) throw new Error( 'No parts' );
+				const total = Number( manifest.bytes ) || 0;
 				const chunks = [];
 				let received = 0;
-				const pump = () => reader.read().then( ( { done, value } ) => {
+				const showProgress = () => {
 
-					if ( done ) return new Blob( chunks, { type: 'video/mp4' } );
-					chunks.push( value );
-					received += value.length;
-					if ( total && id === attempt ) loadingText.textContent = `${ t( 'play.player.loading' ) } ${ Math.round( received / total * 100 ) }%`;
-					return pump();
+					if ( id !== attempt || ! total ) return;
+					const percent = Math.min( 100, Math.round( received / total * 100 ) );
+					if ( percent === lastPercent ) return;
+					lastPercent = percent;
+					loadingText.textContent = `${ t( 'play.player.loading' ) } ${ percent }%`;
 
-				} );
-				return pump();
+				};
+				for ( const url of parts ) {
+
+					const response = await fetchPart( url );
+					if ( ! response.body || ! response.body.getReader ) {
+
+						const buffer = new Uint8Array( await response.arrayBuffer() );
+						chunks.push( buffer );
+						received += buffer.length;
+						showProgress();
+						continue;
+
+					}
+					const reader = response.body.getReader();
+					for ( ;; ) {
+
+						const { done, value } = await reader.read();
+						if ( done ) break;
+						chunks.push( value );
+						received += value.length;
+						showProgress();
+
+					}
+
+				}
+				if ( total && received !== total ) throw new Error( 'Incomplete film' );
+				return new Blob( chunks, { type: 'video/mp4' } );
 
 			} )
 			.then( ( blob ) => {
@@ -252,7 +371,7 @@ if ( player ) {
 
 	};
 
-	const toggle = () => {
+	const start = () => {
 
 		if ( ! objectUrl ) {
 
@@ -266,22 +385,39 @@ if ( player ) {
 			return;
 
 		}
-		if ( video.paused || video.ended ) {
+		if ( video.ended ) video.currentTime = 0;
+		if ( video.paused ) video.play().catch( () => {} );
+		wake();
 
-			if ( video.ended ) video.currentTime = 0;
-			video.play().catch( () => {} );
+	};
 
-		} else video.pause();
+	const toggle = () => {
+
+		if ( ! objectUrl || video.paused || video.ended ) start();
+		else video.pause();
 		wake();
 
 	};
 
 	toggles.forEach( ( button ) => button.addEventListener( 'click', toggle ) );
 	video.addEventListener( 'click', toggle );
+	// "Watch the video" links jump to the film; start it as well. Delegation also
+	// covers the links the computer check adds after the page has loaded.
+	document.addEventListener( 'click', ( event ) => {
+
+		if ( event.target.closest?.( 'a[href="#watch"]' ) ) start();
+
+	} );
 
 	seek.addEventListener( 'input', () => {
 
-		if ( video.duration ) video.currentTime = ( Number( seek.value ) / 1000 ) * video.duration;
+		if ( video.duration ) {
+
+			const target = ( Number( seek.value ) / 1000 ) * video.duration;
+			video.currentTime = target;
+			clockEl.textContent = `${ clock( target ) } / ${ clock( video.duration ) }`;
+
+		}
 		seek.style.setProperty( '--played', `${ Number( seek.value ) / 10 }%` );
 		wake();
 
@@ -313,6 +449,7 @@ if ( player ) {
 	video.addEventListener( 'loadedmetadata', paint );
 	video.addEventListener( 'durationchange', paint );
 	video.addEventListener( 'timeupdate', paint );
+	video.addEventListener( 'seeked', paint );
 	video.addEventListener( 'play', () => { paint(); wake(); } );
 	video.addEventListener( 'pause', () => { paint(); player.classList.remove( 'quiet' ); } );
 	video.addEventListener( 'ended', () => { paint(); player.classList.remove( 'quiet' ); } );
@@ -321,5 +458,23 @@ if ( player ) {
 	player.addEventListener( 'focusout', wake );
 	i18n.onChange( labels );
 	paint();
+
+	// Download the film after the rest of the page has loaded. Save-Data and
+	// reduced-data settings keep the download for the moment it is played.
+	const autoLoad = () => {
+
+		if ( navigator.connection?.saveData ) return;
+		if ( matchMedia( '(prefers-reduced-data: reduce)' ).matches ) return;
+		load();
+
+	};
+	const schedule = () => setTimeout( () => {
+
+		if ( 'requestIdleCallback' in window ) requestIdleCallback( autoLoad, { timeout: 3000 } );
+		else autoLoad();
+
+	}, 600 );
+	if ( document.readyState === 'complete' ) schedule();
+	else window.addEventListener( 'load', schedule, { once: true } );
 
 }

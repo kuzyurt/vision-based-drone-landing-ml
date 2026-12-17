@@ -30,10 +30,8 @@ await fs.rm(site, {recursive: true, force: true});
 await fs.cp(website, site, {recursive: true, filter: source => !/[\\/](\.cache|README\.md)$/.test(source)});
 await fs.cp(game, path.join(site, 'play'), {recursive: true});
 
-// 720p web copies of large videos (cached by content). The hero film plays in
-// the background for every visitor, so it is always made smaller; a gameplay
-// recording (assets/gameplay.mp4) only when it is over the file limit, and it
-// keeps its sound.
+// 720p web copy of the hero film (cached by content). The play film is served
+// as pre-split 1080p parts, so it needs no transcoding here.
 async function webVideo(name, {always, crf, audio}) {
 	const source = path.join(website, 'assets', name);
 	let bytes;
@@ -48,7 +46,6 @@ async function webVideo(name, {always, crf, audio}) {
 	await fs.copyFile(cache, path.join(site, 'assets', name));
 }
 await webVideo('hero.mp4', {always: true, crf: 28, audio: false});
-await webVideo('gameplay.mp4', {always: false, crf: 26, audio: true});
 
 // Without a 404 page Cloudflare Pages answers unknown paths with index.html and
 // status 200; a missing file must stay a real 404 (the video fallback relies on it).
@@ -63,6 +60,12 @@ await fs.writeFile(path.join(site, '_headers'), `/play/*
   Cross-Origin-Opener-Policy: same-origin
   Cross-Origin-Embedder-Policy: require-corp
   Cross-Origin-Resource-Policy: same-origin
+
+/assets/gameplay-*.part*.mp4
+  Cache-Control: public, max-age=31536000, immutable
+
+/assets/gameplay.json
+  Cache-Control: no-cache
 `);
 
 let count = 0, total = 0;
