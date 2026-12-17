@@ -61,7 +61,7 @@ await fs.writeFile(path.join(site, '_headers'), `/play/*
   Cross-Origin-Embedder-Policy: require-corp
   Cross-Origin-Resource-Policy: same-origin
 
-/assets/gameplay-*.part*.mp4
+/assets/gameplay-1080-*
   Cache-Control: public, max-age=31536000, immutable
 
 /assets/gameplay.json
