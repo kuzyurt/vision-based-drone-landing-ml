@@ -35,7 +35,7 @@ Open **http://127.0.0.1:8000/** to look at the page alone.
 ## Publish on Cloudflare Pages
 
 The site is the website at `/` and the game at `/play/`, about 1,700 files and
-390 MB, all under Cloudflare's 25 MiB file limit. Free plan, no traffic limit.
+400 MB, all under Cloudflare's 25 MiB file limit. Free plan, no traffic limit.
 
 Build, from the repository root:
 
