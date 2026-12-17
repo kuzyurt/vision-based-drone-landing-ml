@@ -26,11 +26,14 @@ desktop.ini
 .idea/
 .vscode/
 
-# Local secrets and imported conversation artifacts
+# Local secrets, agent scratch and imported conversation artifacts
 .env
 .env.*
 !.env.example
 /.cloud-attachments/
+/.claude/
+/.freebuff/
+/.worktrees/
 
 # Raw experiment evidence: keep code and notes, not media/replays.
 /artifacts/**
