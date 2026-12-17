@@ -5,37 +5,96 @@
 
 const i18n = window.AERODOCK_I18N;
 const t = i18n.t;
+// Keep these two queries in sync with the matching media queries in styles.css.
+const DESKTOP_NAV_QUERY = '(min-width: 1024px)';
+const COMPACT_HERO_QUERY = '(max-width: 1023px), (max-aspect-ratio: 4/3)';
 
 // ---- navigation bar turns solid after the hero
 const nav = document.getElementById( 'nav' );
 const hero = document.querySelector( '.hero' );
-const onScroll = () => nav.classList.toggle( 'solid', window.scrollY > hero.offsetHeight - 80 );
+const onScroll = () => nav.classList.toggle( 'solid', window.scrollY >= hero.offsetHeight - nav.offsetHeight );
 window.addEventListener( 'scroll', onScroll, { passive: true } );
 onScroll();
 
-// ---- hero video: the cut hero film when present, otherwise optional fallback or poster
+// ---- mobile section menu
+const menuToggle = document.getElementById( 'menu-toggle' );
+const mobileMenu = document.getElementById( 'mobile-menu' );
+const desktopNav = matchMedia( DESKTOP_NAV_QUERY );
+const menuOpen = () => nav.classList.contains( 'menu-open' );
+const menuLabel = () => {
+
+	if ( menuToggle ) menuToggle.setAttribute( 'aria-label', t( menuOpen() ? 'nav.closeMenu' : 'nav.menu' ) );
+
+};
+const setMenu = ( open ) => {
+
+	if ( ! menuToggle || ! mobileMenu ) return;
+	nav.classList.toggle( 'menu-open', open );
+	mobileMenu.hidden = ! open;
+	menuToggle.setAttribute( 'aria-expanded', String( open ) );
+	document.body.classList.toggle( 'mobile-menu-open', open );
+	menuLabel();
+
+};
+if ( menuToggle && mobileMenu ) {
+
+	menuToggle.addEventListener( 'click', () => setMenu( ! menuOpen() ) );
+	mobileMenu.addEventListener( 'click', ( event ) => {
+
+		if ( event.target.closest( 'a' ) ) setMenu( false );
+
+	} );
+	document.addEventListener( 'click', ( event ) => {
+
+		if ( menuOpen() && ! nav.contains( event.target ) ) setMenu( false );
+
+	} );
+	document.addEventListener( 'keydown', ( event ) => {
+
+		if ( event.key === 'Escape' && menuOpen() ) {
+
+			setMenu( false );
+			menuToggle.focus();
+
+		}
+
+	} );
+	desktopNav.addEventListener( 'change', ( event ) => { if ( event.matches ) setMenu( false ); } );
+	menuLabel();
+
+}
+
+// ---- hero video: poster for reduced motion or data saver, lighter copy on phones and portrait screens
+const lightData = Boolean( navigator.connection?.saveData ) || matchMedia( '(prefers-reduced-data: reduce)' ).matches;
 const heroVideo = document.querySelector( '.hero-media' );
 if ( heroVideo ) {
 
-	if ( heroVideo.dataset.fallback ) {
+	if ( matchMedia( '(prefers-reduced-motion: reduce)' ).matches || lightData ) {
 
+		heroVideo.removeAttribute( 'autoplay' );
+
+	} else {
+
+		const compactHero = matchMedia( COMPACT_HERO_QUERY ).matches;
+		const sources = [ compactHero && heroVideo.dataset.srcMobile, heroVideo.dataset.src, heroVideo.dataset.fallback ]
+			.filter( ( source, index, list ) => source && list.indexOf( source ) === index );
+		let sourceIndex = 0;
 		heroVideo.onerror = () => {
 
-			heroVideo.onerror = null;
-			heroVideo.src = heroVideo.dataset.fallback;
-			heroVideo.play().catch( () => {} );
+			sourceIndex++;
+			if ( sourceIndex < sources.length ) heroVideo.src = sources[ sourceIndex ];
+			else heroVideo.onerror = null;
 
 		};
+		if ( sources.length ) heroVideo.src = sources[ 0 ];
 
 	}
-	heroVideo.src = heroVideo.dataset.src;
-	if ( matchMedia( '(prefers-reduced-motion: reduce)' ).matches ) heroVideo.removeAttribute( 'autoplay' );
 
 }
 
 // ---- architecture diagram
 const detail = document.getElementById( 'arch-detail' );
-const nodes = Array.from( document.querySelectorAll( '.arch-svg .node' ) );
+const nodes = Array.from( document.querySelectorAll( '.arch-svg .node, .arch-mobile .arch-step' ) );
 let currentStage = 'see';
 function stageTitle( key ) {
 
@@ -70,7 +129,7 @@ function seeStage() {
 
 	return `<section class="stage stage-see">
 		<header class="stage-head">
-			<div class="stage-title">${ stageTitle( 'see' ) }</div>
+			<div class="stage-title"><p class="stage-kicker">${ t( 'stage.see.kicker' ) }</p>${ stageTitle( 'see' ) }</div>
 		</header>
 		<div class="see-body">
 			<figure class="see-frame">
@@ -87,7 +146,7 @@ function seeStage() {
 				</div>
 			</figure>
 			<div class="see-reports">
-				${ seeHead( 'search', '~45k', 'searchCopy', [ [ 'output', [ 'searchOut1', 'searchOut2' ] ] ] ) }
+				${ seeHead( 'search', '~45K', 'searchCopy', [ [ 'output', [ 'searchOut1', 'searchOut2' ] ] ] ) }
 				${ seeHead( 'main', '~1.55M', 'mainCopy', [ [ 'output', [ 'mainOut1', 'mainOut2', 'mainOut3' ] ], [ 'memory', [ 'mainOut4' ] ] ] ) }
 			</div>
 		</div>
@@ -98,7 +157,13 @@ function seeStage() {
 function showStage( key ) {
 
 	currentStage = key;
-	nodes.forEach( ( node ) => node.classList.toggle( 'on', node.dataset.node === key ) );
+	nodes.forEach( ( node ) => {
+
+		const on = node.dataset.node === key;
+		node.classList.toggle( 'on', on );
+		if ( node.classList.contains( 'arch-step' ) ) node.setAttribute( 'aria-pressed', String( on ) );
+
+	} );
 	if ( key === 'see' ) {
 
 		detail.innerHTML = seeStage();
@@ -119,6 +184,7 @@ function showStage( key ) {
 nodes.forEach( ( node ) => {
 
 	node.addEventListener( 'click', () => showStage( node.dataset.node ) );
+	if ( node.classList.contains( 'arch-step' ) ) return;
 	node.addEventListener( 'keydown', ( event ) => {
 
 		if ( event.key === 'Enter' || event.key === ' ' ) {
@@ -160,6 +226,7 @@ i18n.onChange( () => {
 
 	showStage( currentStage );
 	swapLabels.forEach( ( label ) => label() );
+	menuLabel();
 
 } );
 
@@ -185,7 +252,7 @@ const clips = new IntersectionObserver( ( entries ) => {
 
 	for ( const entry of entries ) {
 
-		if ( entry.isIntersecting && ! still ) entry.target.play().catch( () => {} );
+		if ( entry.isIntersecting && ! still && ! lightData ) entry.target.play().catch( () => {} );
 		else entry.target.pause();
 
 	}
@@ -459,12 +526,12 @@ if ( player ) {
 	i18n.onChange( labels );
 	paint();
 
-	// Download the film after the rest of the page has loaded. Save-Data and
-	// reduced-data settings keep the download for the moment it is played.
+	// Download the film in the background only on wide desktop screens with a
+	// mouse. Touch devices, Save-Data and reduced-data wait for the play button.
 	const autoLoad = () => {
 
-		if ( navigator.connection?.saveData ) return;
-		if ( matchMedia( '(prefers-reduced-data: reduce)' ).matches ) return;
+		if ( ! canHide || ! desktopNav.matches ) return;
+		if ( lightData ) return;
 		load();
 
 	};

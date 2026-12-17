@@ -25,12 +25,16 @@ Open **http://127.0.0.1:8000/** to look at the page alone.
   byte-identical parts under `assets/`, listed in `assets/gameplay.json`. Each
   part is under Cloudflare's 25 MiB file limit; the player joins them into a
   blob so the scrubber works for the whole film (pages.dev answers Range
-  requests with the whole file). The film downloads in the background after the
-  rest of the page has loaded, except with Save-Data or reduced data; a progress
+  requests with the whole file). On a wide desktop screen with a mouse the film
+  downloads in the background after the rest of the page has loaded; touch
+  devices, Save-Data and reduced data wait for the play button. A progress
   state shows while it loads. The player has 1x / 2x / 3x / 4x speed and
   fullscreen.
 - The hero film `assets/hero.mp4` is rendered from the game by
   `tidewater-game/app/tools/hero/`, with `assets/hero-poster.jpg` as poster fallback.
+  `build-site.mjs` makes a 720p copy for desktop and a 540p copy for phones and
+  portrait screens, which show the whole 16:9 frame. Reduced-motion and data-saver
+  settings show the poster instead.
 
 ## Publish on Cloudflare Pages
 
@@ -48,8 +52,8 @@ node tools/build-site.mjs
 visitor download everything) and loads the one file over 25 MiB, the WebGPU
 runtime of onnxruntime-web, from jsDelivr with a checksum. `build-site.mjs`
 puts website and game together in `site/`, writes `site/_headers` (the game
-needs cross-origin isolation, the website does not) and makes a 720p copy of
-the hero film.
+needs cross-origin isolation, the website does not) and makes 720p and mobile
+540p copies of the hero film.
 
 Test locally with the same headers, then open http://127.0.0.1:8788/:
 

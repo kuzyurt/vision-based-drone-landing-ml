@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title data-i18n="meta.title">AERODOCK — a drone that lands itself on a moving boat</title>
 <meta name="description" content="A camera-guided drone finds a moving boat, matches its deck and lands on it. Trained only in simulation, flown by PX4." data-i18n-attr="content:meta.description">
 <meta property="og:title" content="AERODOCK — a drone that lands itself on a moving boat" data-i18n-attr="content:meta.title">
@@ -22,7 +22,7 @@
 
 <header class="nav" id="nav">
 	<a class="brand" href="#top">AERODOCK</a>
-	<nav aria-label="Sections" data-i18n-attr="aria-label:nav.sections">
+	<nav class="nav-links" aria-label="Sections" data-i18n-attr="aria-label:nav.sections">
 		<a href="#how" data-i18n="nav.how">How it works</a>
 		<a href="#vehicles" data-i18n="nav.vehicles">Vehicles</a>
 		<a href="#worlds" data-i18n="nav.simulation">Simulation</a>
@@ -30,10 +30,25 @@
 		<a href="#results" data-i18n="nav.results">Results</a>
 		<a href="#story" data-i18n="nav.development">Development</a>
 	</nav>
-	<a class="button small" href="https://github.com/kuzyurt/vision-based-drone-landing-ml">GitHub</a>
+	<a class="button small nav-github" href="https://github.com/kuzyurt/vision-based-drone-landing-ml">GitHub</a>
 	<div class="lang-switch" role="group" aria-label="Language" data-i18n-attr="aria-label:nav.language">
 		<button type="button" data-set-lang="en" aria-pressed="true">EN</button>
 		<button type="button" data-set-lang="de" aria-pressed="false">DE</button>
+	</div>
+	<button class="nav-toggle" id="menu-toggle" type="button" aria-controls="mobile-menu" aria-expanded="false" aria-label="Menu">
+		<svg class="i-open" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+		<svg class="i-close" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+	</button>
+	<div class="mobile-menu" id="mobile-menu" hidden>
+		<nav class="mobile-links" aria-label="Sections" data-i18n-attr="aria-label:nav.sections">
+			<a href="#how" data-i18n="nav.how">How it works</a>
+			<a href="#vehicles" data-i18n="nav.vehicles">Vehicles</a>
+			<a href="#worlds" data-i18n="nav.simulation">Simulation</a>
+			<a href="#play" data-i18n="nav.play">Play</a>
+			<a href="#results" data-i18n="nav.results">Results</a>
+			<a href="#story" data-i18n="nav.development">Development</a>
+		</nav>
+		<a class="button small" href="https://github.com/kuzyurt/vision-based-drone-landing-ml">GitHub</a>
 	</div>
 </header>
 
@@ -41,7 +56,7 @@
 
 <!-- ------------------------------------------------------------------ hero -->
 <section class="hero">
-	<video class="hero-media" autoplay muted loop playsinline poster="assets/hero-poster.jpg" data-src="assets/hero.mp4"></video>
+	<video class="hero-media" autoplay muted loop playsinline poster="assets/hero-poster.jpg" data-src="assets/hero.mp4" data-src-mobile="assets/hero-mobile.mp4"></video>
 	<div class="hero-shade"></div>
 	<dl class="hero-facts">
 		<div><dt data-i18n="hero.f1t">18 of 20</dt><dd data-i18n="hero.f1x">benchmark missions landed</dd></div>
@@ -72,6 +87,28 @@
 		<p class="lead narrow" data-i18n="how.lead">Two neural networks look at the camera image and report what they see. Control code and the PX4 autopilot do the flying. An earlier network that flew the drone directly failed all 12 test flights.</p>
 
 		<div class="arch" id="arch">
+			<div class="arch-mobile" role="group" aria-label="Landing system steps" data-i18n-attr="aria-label:how.archSteps">
+				<button type="button" class="arch-step" data-node="sense" aria-controls="arch-detail" aria-pressed="false">
+					<span class="n" aria-hidden="true">1</span>
+					<span class="arch-step-text"><b data-i18n="how.camera">Camera</b><small data-i18n="how.cameraS">+ drone sensors</small></span>
+				</button>
+				<button type="button" class="arch-step" data-node="see" aria-controls="arch-detail" aria-pressed="false">
+					<span class="n" aria-hidden="true">2</span>
+					<span class="arch-step-text"><b data-i18n="how.see">See</b><small data-i18n="how.seeS">neural network</small></span>
+				</button>
+				<button type="button" class="arch-step" data-node="measure" aria-controls="arch-detail" aria-pressed="false">
+					<span class="n" aria-hidden="true">3</span>
+					<span class="arch-step-text"><b data-i18n="how.measure">Measure</b><small data-i18n="how.measureS">pad geometry</small></span>
+				</button>
+				<button type="button" class="arch-step" data-node="decide" aria-controls="arch-detail" aria-pressed="false">
+					<span class="n" aria-hidden="true">4</span>
+					<span class="arch-step-text"><b data-i18n="how.decide">Decide</b><small data-i18n="how.decideS">landing controller</small></span>
+				</button>
+				<button type="button" class="arch-step" data-node="fly" aria-controls="arch-detail" aria-pressed="false">
+					<span class="n" aria-hidden="true">5</span>
+					<span class="arch-step-text"><b data-i18n="how.fly">Fly</b><small data-i18n="how.flyS">PX4 autopilot</small></span>
+				</button>
+			</div>
 			<svg class="arch-svg" viewBox="0 0 1180 320" role="group" aria-label="Signal flow: camera and drone sensors feed learned perception, then geometric localization, then the landing controller, then PX4, which drives the motors and the camera gimbal. The camera sees the result and the loop repeats 25 times per second." data-i18n-attr="aria-label:how.archAria">
 				<defs>
 					<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#7d939d"/></marker>
@@ -270,13 +307,15 @@
 		</div>
 		<figure class="play-video" id="watch">
 			<div class="player" data-player>
-				<video preload="none" playsinline poster="assets/gameplay-poster.jpg" data-src="assets/gameplay.json"></video>
-				<button class="player-big" type="button" tabindex="-1" aria-hidden="true" data-player-play>
-					<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
-				</button>
-				<div class="player-loading" data-player-loading hidden>
-					<span class="player-spinner" aria-hidden="true"></span>
-					<span class="player-load-text" data-load-text data-i18n="play.player.loading">Loading film</span>
+				<div class="player-stage">
+					<video preload="none" playsinline poster="assets/gameplay-poster.jpg" data-src="assets/gameplay.json"></video>
+					<button class="player-big" type="button" tabindex="-1" aria-hidden="true" data-player-play>
+						<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+					</button>
+					<div class="player-loading" data-player-loading hidden>
+						<span class="player-spinner" aria-hidden="true"></span>
+						<span class="player-load-text" data-load-text data-i18n="play.player.loading">Loading film</span>
+					</div>
 				</div>
 				<div class="player-ui">
 					<input class="player-seek" type="range" min="0" max="1000" step="1" value="0" aria-label="Seek" data-i18n-attr="aria-label:play.player.seek" disabled>

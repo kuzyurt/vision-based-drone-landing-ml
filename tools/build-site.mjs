@@ -10,8 +10,9 @@
 //                MuJoCo workers need SharedArrayBuffer, the website does not
 //
 // Cloudflare Pages serves files up to 25 MiB and 20,000 files per site. The
-// website's 1080p hero film is larger, so the site gets a 720p copy (cached in
-// website/.cache/); the original in website/assets/ stays as it is.
+// website's 1080p hero film is larger, so the site gets a 720p copy and a
+// lighter 540p copy for phones (cached in website/.cache/); the original in
+// website/assets/ stays as it is.
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import {createHash} from 'node:crypto';
@@ -30,22 +31,23 @@ await fs.rm(site, {recursive: true, force: true});
 await fs.cp(website, site, {recursive: true, filter: source => !/[\\/](\.cache|README\.md)$/.test(source)});
 await fs.cp(game, path.join(site, 'play'), {recursive: true});
 
-// 720p web copy of the hero film (cached by content). The play film is served
+// Web copies of the hero film (cached by content). The play film is served
 // as pre-split 1080p parts, so it needs no transcoding here.
-async function webVideo(name, {always, crf, audio}) {
+async function webVideo(name, {always, crf, audio, output = name, scale = '1280:-2', tag = '720p'}) {
 	const source = path.join(website, 'assets', name);
 	let bytes;
 	try { bytes = await fs.readFile(source); } catch { return; }
 	if (!always && bytes.length <= LIMIT * 0.95) return;
-	const cache = path.join(website, '.cache', `${path.parse(name).name}-720p-crf${crf}-${createHash('sha256').update(bytes).digest('hex').slice(0, 12)}.mp4`);
+	const cache = path.join(website, '.cache', `${path.parse(output).name}-${tag}-crf${crf}-${createHash('sha256').update(bytes).digest('hex').slice(0, 12)}.mp4`);
 	try { await fs.access(cache); } catch {
 		await fs.mkdir(path.dirname(cache), {recursive: true});
-		execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', source, '-vf', 'scale=1280:-2', '-c:v', 'libx264', '-preset', 'slow', '-crf', String(crf),
+		execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', source, '-vf', `scale=${scale}`, '-c:v', 'libx264', '-preset', 'slow', '-crf', String(crf),
 			'-pix_fmt', 'yuv420p', ...(audio ? ['-c:a', 'aac', '-b:a', '128k'] : ['-an']), '-movflags', '+faststart', cache], {stdio: 'inherit'});
 	}
-	await fs.copyFile(cache, path.join(site, 'assets', name));
+	await fs.copyFile(cache, path.join(site, 'assets', output));
 }
 await webVideo('hero.mp4', {always: true, crf: 28, audio: false});
+await webVideo('hero.mp4', {always: true, crf: 30, audio: false, output: 'hero-mobile.mp4', scale: '960:-2', tag: '540p'});
 
 // Without a 404 page Cloudflare Pages answers unknown paths with index.html and
 // status 200; a missing file must stay a real 404 (the video fallback relies on it).
